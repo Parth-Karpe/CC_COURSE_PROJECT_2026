@@ -198,12 +198,5 @@ Live Kubernetes run (Dec 13, 7 Jobs through `cc-gpu-scheduler`):
 
 ---
 
-## Team
-
-| Sl. No | Name | USN |
-|---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
 
 Guide: Dheeraj Kumar
