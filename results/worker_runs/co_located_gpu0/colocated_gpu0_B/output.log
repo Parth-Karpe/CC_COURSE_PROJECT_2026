@@ -1,0 +1,29 @@
+.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:307: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+=======================================================
+GPU SCHEDULER - WORKLOAD PROFILER
+=======================================================
+Workload: colocated_gpu0_B
+Physical GPU: 0
+GPU: NVIDIA RTX 4500 Ada Generation
+Requested memory: 512 MiB
+Duration: 15 seconds
+
+Workload started. Collecting measurements...
+Elapsed: 5.0s | Operations: 1410 | Latest latency: 3.109 ms
+Elapsed: 10.0s | Operations: 2810 | Latest latency: 2.702 ms
+
+=======================================================
+EXPERIMENT RESULTS
+=======================================================
+Operations completed : 4203
+Execution duration   : 15.00 seconds
+Average latency      : 2.9643 ms
+p50 operation latency: 2.8252 ms
+p95 operation latency: 3.3505 ms
+Throughput           : 280.17 operations/sec
+Peak allocated VRAM  : 648.12 MiB
+Note: These are matrix-operation measurements, not application request latency.
+
+Result saved to: CC_COURSE_PROJECT_2026/results/worker_runs/co_located_gpu0/colocated_gpu0_B/results/experiments.csv
+WORKLOAD COMPLETED

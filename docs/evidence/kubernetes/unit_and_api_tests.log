@@ -1,0 +1,45 @@
+test_get_endpoints_and_dashboard_html (test_api.TestRunApiIntegration.test_get_endpoints_and_dashboard_html) ... .venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:307: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+ok
+test_missing_telemetry_and_validation_errors (test_api.TestRunApiIntegration.test_missing_telemetry_and_validation_errors) ... ok
+test_predict_and_schedule_with_mocked_telemetry (test_api.TestRunApiIntegration.test_predict_and_schedule_with_mocked_telemetry) ... ok
+test_exclusivity_queueing_and_binding_across_two_workers (test_k8s_scheduler.TestCCKubeScheduler.test_exclusivity_queueing_and_binding_across_two_workers) ... ok
+test_tight_slo_rejection_emits_warning_and_skips_reeval (test_k8s_scheduler.TestCCKubeScheduler.test_tight_slo_rejection_emits_warning_and_skips_reeval) ... ok
+test_k8s_endpoints_and_submission_routing (test_k8s_scheduler.TestKubernetesApiRoutes.test_k8s_endpoints_and_submission_routing) ... ok
+test_telemetry_unavailable_and_vram_reserve_enforced (test_scheduler.TestAdmissionAndPlacement.test_telemetry_unavailable_and_vram_reserve_enforced) ... ok
+test_uncertainty_aware_prefers_tighter_bound_and_rejects_infeasible_slo (test_scheduler.TestAdmissionAndPlacement.test_uncertainty_aware_prefers_tighter_bound_and_rejects_infeasible_slo) ... ok
+test_workload_and_cluster_features_alignment (test_scheduler.TestCharacterization.test_workload_and_cluster_features_alignment) ... ok
+test_kubeconfig_parser_and_job_manifest_generation (test_scheduler.TestKubernetesOfflineIntegration.test_kubeconfig_parser_and_job_manifest_generation) ... ok
+test_group_split_has_zero_scenario_leakage (test_scheduler.TestPredictionAndConformal.test_group_split_has_zero_scenario_leakage) ... ok
+test_predictors_learn_colocation_signal (test_scheduler.TestPredictionAndConformal.test_predictors_learn_colocation_signal) ... ok
+test_split_conformal_finite_sample_coverage (test_scheduler.TestPredictionAndConformal.test_split_conformal_finite_sample_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.971s
+
+OK
+[HTTP] "GET / HTTP/1.1" 200 -
+[HTTP] "GET /api/health HTTP/1.1" 200 -
+[HTTP] "GET /api/gpus HTTP/1.1" 200 -
+[HTTP] "GET /api/workload-types HTTP/1.1" 200 -
+[HTTP] "GET /api/workloads HTTP/1.1" 200 -
+[HTTP] "GET /api/workload-executions HTTP/1.1" 200 -
+[HTTP] "GET /api/experiments HTTP/1.1" 200 -
+[HTTP] "GET /api/analysis HTTP/1.1" 200 -
+[HTTP] "GET /api/model HTTP/1.1" 200 -
+[HTTP] "GET /api/evaluation HTTP/1.1" 200 -
+[HTTP] "GET /api/dataset/summary HTTP/1.1" 200 -
+[HTTP] "GET /api/k8s/status HTTP/1.1" 200 -
+[HTTP] "GET /api/history HTTP/1.1" 200 -
+[HTTP] "GET /api/jobs HTTP/1.1" 200 -
+[HTTP] "POST /api/predict HTTP/1.1" 200 -
+[HTTP] "POST /api/predict HTTP/1.1" 400 -
+[HTTP] "POST /api/predict HTTP/1.1" 200 -
+[HTTP] "POST /api/predict HTTP/1.1" 200 -
+[HTTP] "POST /api/k8s/manifest HTTP/1.1" 200 -
+[HTTP] "GET /api/k8s/cluster HTTP/1.1" 200 -
+[HTTP] "GET /api/k8s/scheduler/status HTTP/1.1" 200 -
+[HTTP] "GET /api/k8s/workloads HTTP/1.1" 200 -
+[HTTP] "POST /api/workloads/submit HTTP/1.1" 202 -
+[HTTP] "GET /api/k8s/workloads/p1/logs HTTP/1.1" 200 -
+[HTTP] "DELETE /api/k8s/workloads/p1 HTTP/1.1" 200 -

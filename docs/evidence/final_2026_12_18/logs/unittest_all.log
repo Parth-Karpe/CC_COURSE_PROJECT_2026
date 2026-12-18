@@ -1,0 +1,75 @@
+test_generator_plan_and_history_weights_endpoints (test_api.TestRunApiIntegration.test_generator_plan_and_history_weights_endpoints) ... ok
+test_get_endpoints_and_dashboard_html (test_api.TestRunApiIntegration.test_get_endpoints_and_dashboard_html) ... .venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:307: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+ok
+test_missing_telemetry_and_validation_errors (test_api.TestRunApiIntegration.test_missing_telemetry_and_validation_errors) ... ok
+test_predict_and_schedule_with_mocked_telemetry (test_api.TestRunApiIntegration.test_predict_and_schedule_with_mocked_telemetry) ... ok
+test_exclusivity_queueing_and_binding_across_two_workers (test_k8s_scheduler.TestCCKubeScheduler.test_exclusivity_queueing_and_binding_across_two_workers) ... ok
+test_tight_slo_rejection_emits_warning_and_skips_reeval (test_k8s_scheduler.TestCCKubeScheduler.test_tight_slo_rejection_emits_warning_and_skips_reeval) ... ok
+test_k8s_endpoints_and_submission_routing (test_k8s_scheduler.TestKubernetesApiRoutes.test_k8s_endpoints_and_submission_routing) ... ok
+test_telemetry_unavailable_and_vram_reserve_enforced (test_scheduler.TestAdmissionAndPlacement.test_telemetry_unavailable_and_vram_reserve_enforced) ... ok
+test_uncertainty_aware_prefers_tighter_bound_and_rejects_infeasible_slo (test_scheduler.TestAdmissionAndPlacement.test_uncertainty_aware_prefers_tighter_bound_and_rejects_infeasible_slo) ... ok
+test_workload_and_cluster_features_alignment (test_scheduler.TestCharacterization.test_workload_and_cluster_features_alignment) ... ok
+test_causal_history_cutoff_and_missing_fallback (test_scheduler.TestHistoryAndGenerator.test_causal_history_cutoff_and_missing_fallback) ... ok
+test_generator_campaign_determinism (test_scheduler.TestHistoryAndGenerator.test_generator_campaign_determinism) ... ok
+test_heuristic_fallback_index_and_engine_summary (test_scheduler.TestHistoryAndGenerator.test_heuristic_fallback_index_and_engine_summary) ... ok
+test_history_category_distribution_vram_and_six_presets (test_scheduler.TestHistoryAndGenerator.test_history_category_distribution_vram_and_six_presets) ... ok
+test_kubeconfig_parser_and_job_manifest_generation (test_scheduler.TestKubernetesOfflineIntegration.test_kubeconfig_parser_and_job_manifest_generation) ... ok
+test_group_split_has_zero_scenario_leakage (test_scheduler.TestPredictionAndConformal.test_group_split_has_zero_scenario_leakage) ... ok
+test_predictors_learn_colocation_signal (test_scheduler.TestPredictionAndConformal.test_predictors_learn_colocation_signal) ... ok
+test_split_conformal_finite_sample_coverage (test_scheduler.TestPredictionAndConformal.test_split_conformal_finite_sample_coverage) ... ok
+test_all_available_workloads_execute_real_cuda (test_workloads.TestRealCudaWorkloadExecution.test_all_available_workloads_execute_real_cuda) ... ok
+test_runner_cli_executes_llm_inference_real_cuda (test_workloads.TestRealCudaWorkloadExecution.test_runner_cli_executes_llm_inference_real_cuda) ... ok
+test_campaign_presets_and_cli_dry_run (test_workloads.TestWorkloadGeneratorCampaigns.test_campaign_presets_and_cli_dry_run) ... ok
+test_deterministic_campaign_plan_all_patterns (test_workloads.TestWorkloadGeneratorCampaigns.test_deterministic_campaign_plan_all_patterns) ... ok
+test_end_to_end_generator_submit_and_poll_in_process (test_workloads.TestWorkloadGeneratorCampaigns.test_end_to_end_generator_submit_and_poll_in_process) ... ok
+test_available_generator_types_excludes_unavailable (test_workloads.TestWorkloadRegistryAndValidation.test_available_generator_types_excludes_unavailable) ... ok
+test_distilbert_clean_unavailability_when_dependencies_missing (test_workloads.TestWorkloadRegistryAndValidation.test_distilbert_clean_unavailability_when_dependencies_missing) ... ok
+test_list_workload_types_schemas_and_vram_estimates (test_workloads.TestWorkloadRegistryAndValidation.test_list_workload_types_schemas_and_vram_estimates) ... ok
+test_registry_completeness_and_lookup (test_workloads.TestWorkloadRegistryAndValidation.test_registry_completeness_and_lookup) ... ok
+test_validate_estimate_and_availability_for_all_seven_types (test_workloads.TestWorkloadRegistryAndValidation.test_validate_estimate_and_availability_for_all_seven_types) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 8.757s
+
+OK
+[HTTP] "POST /api/generator/plan HTTP/1.1" 200 -
+[HTTP] "POST /api/history/weights HTTP/1.1" 200 -
+[HTTP] "GET / HTTP/1.1" 200 -
+[HTTP] "GET /api/health HTTP/1.1" 200 -
+[HTTP] "GET /api/gpus HTTP/1.1" 200 -
+[HTTP] "GET /api/workload-types HTTP/1.1" 200 -
+[HTTP] "GET /api/workloads HTTP/1.1" 200 -
+[HTTP] "GET /api/workload-executions HTTP/1.1" 200 -
+[HTTP] "GET /api/experiments HTTP/1.1" 200 -
+[HTTP] "GET /api/analysis HTTP/1.1" 200 -
+[HTTP] "GET /api/model HTTP/1.1" 200 -
+[HTTP] "GET /api/evaluation HTTP/1.1" 200 -
+[HTTP] "GET /api/dataset/summary HTTP/1.1" 200 -
+[HTTP] "GET /api/k8s/status HTTP/1.1" 200 -
+[HTTP] "GET /api/history HTTP/1.1" 200 -
+[HTTP] "GET /api/history/telemetry HTTP/1.1" 200 -
+[HTTP] "GET /api/generator/status HTTP/1.1" 200 -
+[HTTP] "GET /api/generator/presets HTTP/1.1" 200 -
+[HTTP] "GET /api/overview/live HTTP/1.1" 200 -
+[HTTP] "GET /api/jobs HTTP/1.1" 200 -
+[HTTP] "POST /api/predict HTTP/1.1" 200 -
+[HTTP] "POST /api/predict HTTP/1.1" 400 -
+[HTTP] "POST /api/predict HTTP/1.1" 200 -
+[HTTP] "POST /api/predict HTTP/1.1" 200 -
+[HTTP] "POST /api/k8s/manifest HTTP/1.1" 200 -
+[HTTP] "GET /api/k8s/cluster HTTP/1.1" 200 -
+[HTTP] "GET /api/k8s/scheduler/status HTTP/1.1" 200 -
+[HTTP] "GET /api/k8s/workloads HTTP/1.1" 200 -
+[HTTP] "POST /api/workloads/submit HTTP/1.1" 202 -
+[HTTP] "GET /api/k8s/workloads/p1/logs HTTP/1.1" 200 -
+[HTTP] "DELETE /api/k8s/workloads/p1 HTTP/1.1" 200 -
+ResNet-18 (random_init_benchmark) completed 6 batches (24 images) in 0.038s | p95=1.554 ms
+Epoch 1/1 | Train loss: 2.30873 | Duration: 0.24s
+Allocated tensor 1/2 (64 MiB); free before run: 23131 MiB
+Allocated tensor 2/2 (64 MiB); free before run: 23131 MiB
+Sweep 1/5 | Step latency: 1.160 ms
+Sweep 2/5 | Step latency: 1.128 ms
+Sweep 3/5 | Step latency: 1.104 ms
+Sweep 4/5 | Step latency: 1.099 ms
+Sweep 5/5 | Step latency: 1.097 ms

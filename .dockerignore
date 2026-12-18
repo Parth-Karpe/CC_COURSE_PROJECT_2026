@@ -1,0 +1,13 @@
+.git
+backups
+results
+data/metadata
+experiments
+tests
+k8s/.cc-kubeconfig.yaml
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+*.log

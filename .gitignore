@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Model checkpoints and large generated artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+
+# Local Kubernetes credentials
+k8s/.cc-kubeconfig.yaml
+
+# Keep evidence and experiment logs (they are part of the proof package)
+!docs/evidence/**/*.log
+!results/**/*.log
+
+# Local-only files removed from the public repository
+backups/
+er.name
+.pytest_cache/

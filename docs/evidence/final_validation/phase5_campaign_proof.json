@@ -1,0 +1,1532 @@
+{
+  "plans": {
+    "random": {
+      "count": 6,
+      "preset": null,
+      "plan": [
+        {
+          "seq_index": 0,
+          "workload_name": "Auto-matrix-01-s2026",
+          "workload_type": "matrix",
+          "config": {
+            "matrix_dim": 4096,
+            "iterations": 800,
+            "duration_seconds": 3,
+            "requested_vram_mb": 2048
+          },
+          "requested_vram_mb": 2048,
+          "slo_ms": 3.27,
+          "slo_multiplier": 2.3,
+          "delay_before_s": 0.0,
+          "scheduled_offset_s": 0.0,
+          "burst_group": null
+        },
+        {
+          "seq_index": 1,
+          "workload_name": "Auto-llm_inference-02-s2026",
+          "workload_type": "llm_inference",
+          "config": {
+            "batch_size": 2,
+            "prompt_length": 64,
+            "gen_tokens": 12,
+            "hidden_dim": 512,
+            "num_layers": 6,
+            "iterations": 20,
+            "requested_vram_mb": 1536
+          },
+          "requested_vram_mb": 1536,
+          "slo_ms": 26.62,
+          "slo_multiplier": 1.2,
+          "delay_before_s": 0.185,
+          "scheduled_offset_s": 0.185,
+          "burst_group": null
+        },
+        {
+          "seq_index": 2,
+          "workload_name": "Auto-llm_inference-03-s2026",
+          "workload_type": "llm_inference",
+          "config": {
+            "batch_size": 4,
+            "prompt_length": 128,
+            "gen_tokens": 16,
+            "hidden_dim": 512,
+            "num_layers": 6,
+            "iterations": 15,
+            "requested_vram_mb": 2560
+          },
+          "requested_vram_mb": 2560,
+          "slo_ms": 71.48,
+          "slo_multiplier": 2.3,
+          "delay_before_s": 1.003,
+          "scheduled_offset_s": 1.188,
+          "burst_group": null
+        },
+        {
+          "seq_index": 3,
+          "workload_name": "Auto-memory-04-s2026",
+          "workload_type": "memory",
+          "config": {
+            "tensor_size_mb": 1024,
+            "num_tensors": 3,
+            "iterations": 90,
+            "requested_vram_mb": 3328
+          },
+          "requested_vram_mb": 3328,
+          "slo_ms": 55.06,
+          "slo_multiplier": 2.3,
+          "delay_before_s": 1.364,
+          "scheduled_offset_s": 2.552,
+          "burst_group": null
+        },
+        {
+          "seq_index": 4,
+          "workload_name": "Auto-matrix-05-s2026",
+          "workload_type": "matrix",
+          "config": {
+            "matrix_dim": 2048,
+            "iterations": 600,
+            "duration_seconds": 2,
+            "requested_vram_mb": 512
+          },
+          "requested_vram_mb": 512,
+          "slo_ms": 0.14,
+          "slo_multiplier": 0.75,
+          "delay_before_s": 2.079,
+          "scheduled_offset_s": 4.631,
+          "burst_group": null
+        },
+        {
+          "seq_index": 5,
+          "workload_name": "Auto-matrix-06-s2026",
+          "workload_type": "matrix",
+          "config": {
+            "matrix_dim": 4096,
+            "iterations": 800,
+            "duration_seconds": 3,
+            "requested_vram_mb": 2048
+          },
+          "requested_vram_mb": 2048,
+          "slo_ms": 1.06,
+          "slo_multiplier": 0.75,
+          "delay_before_s": 0.341,
+          "scheduled_offset_s": 4.972,
+          "burst_group": null
+        }
+      ]
+    },
+    "periodic": {
+      "count": 6,
+      "preset": null,
+      "plan": [
+        {
+          "seq_index": 0,
+          "workload_name": "Auto-matrix-01-s2026",
+          "workload_type": "matrix",
+          "config": {
+            "matrix_dim": 2048,
+            "iterations": 600,
+            "duration_seconds": 2,
+            "requested_vram_mb": 512
+          },
+          "requested_vram_mb": 512,
+          "slo_ms": 0.28,
+          "slo_multiplier": 1.45,
+          "delay_before_s": 0.0,
+          "scheduled_offset_s": 0.0,
+          "burst_group": null
+        },
+        {
+          "seq_index": 1,
+          "workload_name": "Auto-resnet18-02-s2026",
+          "workload_type": "resnet18",
+          "config": {
+            "batch_size": 48,
+            "iterations": 70,
+            "image_source": "sample",
+            "image_data": "",
+            "requested_vram_mb": 2048
+          },
+          "requested_vram_mb": 2048,
+          "slo_ms": 23.85,
+          "slo_multiplier": 2.3,
+          "delay_before_s": 1.667,
+          "scheduled_offset_s": 1.667,
+          "burst_group": null
+        },
+        {
+          "seq_index": 2,
+          "workload_name": "Auto-mnist_training-03-s2026",
+          "workload_type": "mnist_training",
+          "config": {
+            "batch_size": 32,
+            "epochs": 6,
+            "learning_rate": 0.001,
+            "requested_vram_mb": 1024
+          },
+          "requested_vram_mb": 1024,
+          "slo_ms": 1.82,
+          "slo_multiplier": 1.2,
+          "delay_before_s": 1.667,
+          "scheduled_offset_s": 3.334,
+          "burst_group": null
+        },
+        {
+          "seq_index": 3,
+          "workload_name": "Auto-transformer_nlp-04-s2026",
+          "workload_type": "transformer_nlp",
+          "config": {
+            "batch_size": 16,
+            "sequence_length": 256,
+            "hidden_dim": 512,
+            "num_layers": 6,
+            "iterations": 80,
+            "requested_vram_mb": 2560
+          },
+          "requested_vram_mb": 2560,
+          "slo_ms": 6.03,
+          "slo_multiplier": 2.3,
+          "delay_before_s": 1.667,
+          "scheduled_offset_s": 5.001,
+          "burst_group": null
+        },
+        {
+          "seq_index": 4,
+          "workload_name": "Auto-llm_inference-05-s2026",
+          "workload_type": "llm_inference",
+          "config": {
+            "batch_size": 4,
+            "prompt_length": 128,
+            "gen_tokens": 16,
+            "hidden_dim": 512,
+            "num_layers": 6,
+            "iterations": 15,
+            "requested_vram_mb": 2560
+          },
+          "requested_vram_mb": 2560,
+          "slo_ms": 71.48,
+          "slo_multiplier": 2.3,
+          "delay_before_s": 1.667,
+          "scheduled_offset_s": 6.668,
+          "burst_group": null
+        },
+        {
+          "seq_index": 5,
+          "workload_name": "Auto-memory-06-s2026",
+          "workload_type": "memory",
+          "config": {
+            "tensor_size_mb": 1024,
+            "num_tensors": 3,
+            "iterations": 90,
+            "requested_vram_mb": 3328
+          },
+          "requested_vram_mb": 3328,
+          "slo_ms": 28.73,
+          "slo_multiplier": 1.2,
+          "delay_before_s": 1.667,
+          "scheduled_offset_s": 8.335,
+          "burst_group": null
+        }
+      ]
+    },
+    "bursty": {
+      "count": 6,
+      "preset": null,
+      "plan": [
+        {
+          "seq_index": 0,
+          "workload_name": "Auto-matrix-01-s2026",
+          "workload_type": "matrix",
+          "config": {
+            "matrix_dim": 4096,
+            "iterations": 800,
+            "duration_seconds": 3,
+            "requested_vram_mb": 2048
+          },
+          "requested_vram_mb": 2048,
+          "slo_ms": 3.27,
+          "slo_multiplier": 2.3,
+          "delay_before_s": 0.0,
+          "scheduled_offset_s": 0.0,
+          "burst_group": null
+        },
+        {
+          "seq_index": 1,
+          "workload_name": "Auto-llm_inference-02-s2026",
+          "workload_type": "llm_inference",
+          "config": {
+            "batch_size": 2,
+            "prompt_length": 64,
+            "gen_tokens": 12,
+            "hidden_dim": 512,
+            "num_layers": 6,
+            "iterations": 20,
+            "requested_vram_mb": 1536
+          },
+          "requested_vram_mb": 1536,
+          "slo_ms": 26.62,
+          "slo_multiplier": 1.2,
+          "delay_before_s": 1.995,
+          "scheduled_offset_s": 1.995,
+          "burst_group": null
+        },
+        {
+          "seq_index": 2,
+          "workload_name": "Auto-transformer_nlp-03-s2026",
+          "workload_type": "transformer_nlp",
+          "config": {
+            "batch_size": 16,
+            "sequence_length": 256,
+            "hidden_dim": 512,
+            "num_layers": 6,
+            "iterations": 80,
+            "requested_vram_mb": 2560
+          },
+          "requested_vram_mb": 2560,
+          "slo_ms": 6.03,
+          "slo_multiplier": 2.3,
+          "delay_before_s": 1.17,
+          "scheduled_offset_s": 3.165,
+          "burst_group": null
+        },
+        {
+          "seq_index": 3,
+          "workload_name": "Auto-matrix-04-s2026",
+          "workload_type": "matrix",
+          "config": {
+            "matrix_dim": 2048,
+            "iterations": 600,
+            "duration_seconds": 2,
+            "requested_vram_mb": 512
+          },
+          "requested_vram_mb": 512,
+          "slo_ms": 0.28,
+          "slo_multiplier": 1.45,
+          "delay_before_s": 1.766,
+          "scheduled_offset_s": 4.931,
+          "burst_group": null
+        },
+        {
+          "seq_index": 4,
+          "workload_name": "Auto-memory-05-s2026",
+          "workload_type": "memory",
+          "config": {
+            "tensor_size_mb": 1024,
+            "num_tensors": 3,
+            "iterations": 90,
+            "requested_vram_mb": 3328
+          },
+          "requested_vram_mb": 3328,
+          "slo_ms": 34.71,
+          "slo_multiplier": 1.45,
+          "delay_before_s": 2.669,
+          "scheduled_offset_s": 7.6,
+          "burst_group": 1
+        },
+        {
+          "seq_index": 5,
+          "workload_name": "Auto-mnist_training-06-s2026",
+          "workload_type": "mnist_training",
+          "config": {
+            "batch_size": 64,
+            "epochs": 6,
+            "learning_rate": 0.001,
+            "requested_vram_mb": 1024
+          },
+          "requested_vram_mb": 1024,
+          "slo_ms": 3.56,
+          "slo_multiplier": 2.3,
+          "delay_before_s": 0.178,
+          "scheduled_offset_s": 7.778,
+          "burst_group": 1
+        }
+      ]
+    }
+  },
+  "bursty_campaign": {
+    "running": false,
+    "campaign_id": "camp-bursty-s2026-1797505524",
+    "started_at": "2026-12-17T11:05:24+00:00",
+    "finished_at": "2026-12-17T11:05:35+00:00",
+    "config": {
+      "total_jobs": 6,
+      "arrival_rate_per_min": 40.0,
+      "pattern": "bursty",
+      "workload_types": [
+        "matrix",
+        "resnet18",
+        "mnist_training",
+        "transformer_nlp",
+        "llm_inference",
+        "memory"
+      ],
+      "slo_mode": "mixed",
+      "seed": 2026,
+      "policy": "uncertainty_aware",
+      "execution_backend": "local"
+    },
+    "planned_total": 6,
+    "submitted_count": 6,
+    "records": [
+      {
+        "seq_index": 0,
+        "id": "599a7788bf",
+        "job_name": null,
+        "workload": "Auto-matrix-01-s2026",
+        "workload_type": "matrix",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 3.27,
+        "requested_vram_mb": 2048,
+        "admission_decision": "ADMIT",
+        "status": "COMPLETED",
+        "gpu_index": 1,
+        "predicted_p95_ms": 1.8717,
+        "interval_upper_ms": 2.6941,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": 1.40902,
+        "slo_violated": false,
+        "submitted_at": "2026-12-17T11:05:25+00:00",
+        "queue_delay_s": 0.0,
+        "reason": "uncertainty_aware admitted 'Auto-matrix-01-s2026' on GPU 1 (optimal candidate): pred p95=1.8717 ms, 90% CI=[1.0492, 2.6941] ms (uncertainty=HIGH, hist_risk=0.037, SLO=3.27 ms)."
+      },
+      {
+        "seq_index": 1,
+        "id": "8df923a04b",
+        "job_name": null,
+        "workload": "Auto-llm_inference-02-s2026",
+        "workload_type": "llm_inference",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 26.62,
+        "requested_vram_mb": 1536,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 29.0648,
+        "interval_upper_ms": 43.7655,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-17T11:05:27+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=43.7655 ms exceeds latency SLO 26.62 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 2,
+        "id": "b89020090c",
+        "job_name": null,
+        "workload": "Auto-transformer_nlp-03-s2026",
+        "workload_type": "transformer_nlp",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 6.03,
+        "requested_vram_mb": 2560,
+        "admission_decision": "ADMIT",
+        "status": "COMPLETED",
+        "gpu_index": 1,
+        "predicted_p95_ms": 3.4698,
+        "interval_upper_ms": 5.0634,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": 2.53235,
+        "slo_violated": false,
+        "submitted_at": "2026-12-17T11:05:28+00:00",
+        "queue_delay_s": 0.0,
+        "reason": "uncertainty_aware admitted 'Auto-transformer_nlp-03-s2026' on GPU 1 (optimal candidate): pred p95=3.4698 ms, 90% CI=[1.8761, 5.0634] ms (uncertainty=HIGH, hist_risk=0.036, SLO=6.03 ms)."
+      },
+      {
+        "seq_index": 3,
+        "id": "d6e783d147",
+        "job_name": null,
+        "workload": "Auto-matrix-04-s2026",
+        "workload_type": "matrix",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 0.28,
+        "requested_vram_mb": 512,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 0.2512,
+        "interval_upper_ms": 0.3594,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-17T11:05:30+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3594 ms exceeds latency SLO 0.28 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 4,
+        "id": "3c8f38829b",
+        "job_name": null,
+        "workload": "Auto-memory-05-s2026",
+        "workload_type": "memory",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 34.71,
+        "requested_vram_mb": 3328,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 32.5302,
+        "interval_upper_ms": 49.045,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-17T11:05:32+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.045 ms exceeds latency SLO 34.71 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 5,
+        "id": "63613ef627",
+        "job_name": null,
+        "workload": "Auto-mnist_training-06-s2026",
+        "workload_type": "mnist_training",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 3.56,
+        "requested_vram_mb": 1024,
+        "admission_decision": "ADMIT",
+        "status": "COMPLETED",
+        "gpu_index": 1,
+        "predicted_p95_ms": 1.9878,
+        "interval_upper_ms": 2.8766,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": 2.1852,
+        "slo_violated": false,
+        "submitted_at": "2026-12-17T11:05:32+00:00",
+        "queue_delay_s": 0.0,
+        "reason": "uncertainty_aware admitted 'Auto-mnist_training-06-s2026' on GPU 1 (optimal candidate): pred p95=1.9878 ms, 90% CI=[1.0989, 2.8766] ms (uncertainty=HIGH, hist_risk=0.035, SLO=3.56 ms)."
+      }
+    ],
+    "summary": {
+      "total": 6,
+      "done": 6,
+      "completed": 3,
+      "running": 0,
+      "queued": 0,
+      "rejected": 3,
+      "failed": 0,
+      "admission_rate": 0.5,
+      "slo_violations": 0,
+      "slo_violation_rate": 0.0,
+      "mean_actual_p95_ms": 2.0422,
+      "mean_queue_delay_s": 0.0
+    },
+    "error": null
+  },
+  "periodic_campaign": {
+    "running": false,
+    "campaign_id": "camp-periodic-s77-1797505536",
+    "started_at": "2026-12-17T11:05:36+00:00",
+    "finished_at": "2026-12-17T11:05:39+00:00",
+    "config": {
+      "total_jobs": 3,
+      "arrival_rate_per_min": 60.0,
+      "pattern": "periodic",
+      "workload_types": [
+        "transformer_nlp",
+        "llm_inference",
+        "mnist_training"
+      ],
+      "slo_mode": "moderate",
+      "seed": 77,
+      "policy": "uncertainty_aware",
+      "execution_backend": "local"
+    },
+    "planned_total": 3,
+    "submitted_count": 3,
+    "records": [
+      {
+        "seq_index": 0,
+        "id": "1a781c0433",
+        "job_name": null,
+        "workload": "Auto-transformer_nlp-01-s77",
+        "workload_type": "transformer_nlp",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 3.93,
+        "requested_vram_mb": 2560,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 3.4698,
+        "interval_upper_ms": 5.0634,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-17T11:05:36+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=5.0634 ms exceeds latency SLO 3.93 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 1,
+        "id": "d2f7857be6",
+        "job_name": null,
+        "workload": "Auto-llm_inference-02-s77",
+        "workload_type": "llm_inference",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 29.94,
+        "requested_vram_mb": 1536,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 28.8279,
+        "interval_upper_ms": 41.8859,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-17T11:05:38+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=41.8859 ms exceeds latency SLO 29.94 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 2,
+        "id": "3f7a652f27",
+        "job_name": null,
+        "workload": "Auto-mnist_training-03-s77",
+        "workload_type": "mnist_training",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 2.05,
+        "requested_vram_mb": 1024,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 1.9797,
+        "interval_upper_ms": 2.8649,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-17T11:05:39+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8649 ms exceeds latency SLO 2.05 ms (uncertainty=HIGH)."
+      }
+    ],
+    "summary": {
+      "total": 3,
+      "done": 3,
+      "completed": 0,
+      "running": 0,
+      "queued": 0,
+      "rejected": 3,
+      "failed": 0,
+      "admission_rate": 0.0,
+      "slo_violations": 0,
+      "slo_violation_rate": 0.0,
+      "mean_actual_p95_ms": null,
+      "mean_queue_delay_s": 0.0
+    },
+    "error": null
+  },
+  "random_campaign": {
+    "running": false,
+    "campaign_id": "camp-random-s99-1797505539",
+    "started_at": "2026-12-17T11:05:39+00:00",
+    "finished_at": "2026-12-17T11:05:42+00:00",
+    "config": {
+      "total_jobs": 3,
+      "arrival_rate_per_min": 60.0,
+      "pattern": "random",
+      "workload_types": [
+        "matrix",
+        "resnet18",
+        "memory"
+      ],
+      "slo_mode": "mixed",
+      "seed": 99,
+      "policy": "uncertainty_aware",
+      "execution_backend": "local"
+    },
+    "planned_total": 3,
+    "submitted_count": 3,
+    "records": [
+      {
+        "seq_index": 0,
+        "id": "683f49472d",
+        "job_name": null,
+        "workload": "Auto-resnet18-01-s99",
+        "workload_type": "resnet18",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 5.78,
+        "requested_vram_mb": 1088,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 6.4029,
+        "interval_upper_ms": 9.3316,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-17T11:05:39+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=9.3316 ms exceeds latency SLO 5.78 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 1,
+        "id": "9beb7be975",
+        "job_name": null,
+        "workload": "Auto-memory-02-s99",
+        "workload_type": "memory",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 10.79,
+        "requested_vram_mb": 1280,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 11.7024,
+        "interval_upper_ms": 16.9777,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-17T11:05:41+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9777 ms exceeds latency SLO 10.79 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 2,
+        "id": "a94dac7f0d",
+        "job_name": null,
+        "workload": "Auto-matrix-03-s99",
+        "workload_type": "matrix",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 2.63,
+        "requested_vram_mb": 2048,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 1.8717,
+        "interval_upper_ms": 2.6941,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-17T11:05:42+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.6941 ms exceeds latency SLO 2.63 ms (uncertainty=HIGH)."
+      }
+    ],
+    "summary": {
+      "total": 3,
+      "done": 3,
+      "completed": 0,
+      "running": 0,
+      "queued": 0,
+      "rejected": 3,
+      "failed": 0,
+      "admission_rate": 0.0,
+      "slo_violations": 0,
+      "slo_violation_rate": 0.0,
+      "mean_actual_p95_ms": null,
+      "mean_queue_delay_s": 0.0
+    },
+    "error": null
+  },
+  "history_before": {
+    "total_telemetry_samples": 8702,
+    "total_run_records": 271
+  },
+  "history_after": {
+    "total_telemetry_samples": 8716,
+    "total_run_records": 274
+  },
+  "overview_snapshot": {
+    "counts": {
+      "submitted": 0,
+      "queued": 0,
+      "running": 0,
+      "completed": 3,
+      "rejected": 10,
+      "failed": 0,
+      "cancelled": 0,
+      "total": 13
+    },
+    "admission_counts": {
+      "ADMIT": 3,
+      "RECONSIDER_OTHER_GPU": 0,
+      "QUEUE": 0,
+      "REJECT": 10
+    },
+    "metrics": {
+      "completed_with_metrics": 3,
+      "mean_abs_error_ms": 0.5325,
+      "ci90_coverage_pct": 100.0,
+      "slo_checked": 3,
+      "slo_violations": 0,
+      "slo_violation_rate": 0.0,
+      "test_mae_ms": 2.3803,
+      "test_mae_n": 38
+    },
+    "pipeline_sample": [
+      {
+        "source": "local",
+        "id": "a94dac7f0d",
+        "job_name": "a94dac7f0d",
+        "workload": "Auto-matrix-03-s99",
+        "workload_type": "matrix",
+        "status": "REJECTED",
+        "stage": "REJECTED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:42+00:00",
+            "detail": "Auto-matrix-03-s99"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:42+00:00",
+            "detail": "vram=2048 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:42+00:00",
+            "detail": "pred=1.8717 ms"
+          },
+          {
+            "stage": "REJECTED",
+            "at": "2026-12-17T11:05:42+00:00",
+            "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.6941 ms exceeds latency SLO 2.63 ms (uncertainty=HIGH)."
+          }
+        ],
+        "admission_decision": "REJECT",
+        "policy": "uncertainty_aware",
+        "node": null,
+        "gpu_slot": null,
+        "gpu_uuid": null,
+        "requested_vram_mb": 2048,
+        "peak_vram_mb": null,
+        "predicted_p95_ms": 1.8717,
+        "interval_lower_ms": 1.0492,
+        "interval_upper_ms": 2.6941,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_ms": 2.63,
+        "slo_violated": null,
+        "prediction_error_ms": null,
+        "in_ci90": null,
+        "execution_duration_s": 0.0,
+        "throughput": null,
+        "throughput_unit": null,
+        "created_at": "2026-12-17T11:05:42+00:00",
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.6941 ms exceeds latency SLO 2.63 ms (uncertainty=HIGH).",
+        "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.6941 ms exceeds latency SLO 2.63 ms (uncertainty=HIGH).",
+        "can_logs": false,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "local",
+        "id": "9beb7be975",
+        "job_name": "9beb7be975",
+        "workload": "Auto-memory-02-s99",
+        "workload_type": "memory",
+        "status": "REJECTED",
+        "stage": "REJECTED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:41+00:00",
+            "detail": "Auto-memory-02-s99"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:41+00:00",
+            "detail": "vram=1280 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:41+00:00",
+            "detail": "pred=11.7024 ms"
+          },
+          {
+            "stage": "REJECTED",
+            "at": "2026-12-17T11:05:41+00:00",
+            "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9777 ms exceeds latency SLO 10.79 ms (uncertainty=HIGH)."
+          }
+        ],
+        "admission_decision": "REJECT",
+        "policy": "uncertainty_aware",
+        "node": null,
+        "gpu_slot": null,
+        "gpu_uuid": null,
+        "requested_vram_mb": 1280,
+        "peak_vram_mb": null,
+        "predicted_p95_ms": 11.7024,
+        "interval_lower_ms": 6.427,
+        "interval_upper_ms": 16.9777,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_ms": 10.79,
+        "slo_violated": null,
+        "prediction_error_ms": null,
+        "in_ci90": null,
+        "execution_duration_s": 0.0,
+        "throughput": null,
+        "throughput_unit": null,
+        "created_at": "2026-12-17T11:05:41+00:00",
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9777 ms exceeds latency SLO 10.79 ms (uncertainty=HIGH).",
+        "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9777 ms exceeds latency SLO 10.79 ms (uncertainty=HIGH).",
+        "can_logs": false,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "local",
+        "id": "683f49472d",
+        "job_name": "683f49472d",
+        "workload": "Auto-resnet18-01-s99",
+        "workload_type": "resnet18",
+        "status": "REJECTED",
+        "stage": "REJECTED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:39+00:00",
+            "detail": "Auto-resnet18-01-s99"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:39+00:00",
+            "detail": "vram=1088 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:39+00:00",
+            "detail": "pred=6.4029 ms"
+          },
+          {
+            "stage": "REJECTED",
+            "at": "2026-12-17T11:05:39+00:00",
+            "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=9.3316 ms exceeds latency SLO 5.78 ms (uncertainty=HIGH)."
+          }
+        ],
+        "admission_decision": "REJECT",
+        "policy": "uncertainty_aware",
+        "node": null,
+        "gpu_slot": null,
+        "gpu_uuid": null,
+        "requested_vram_mb": 1088,
+        "peak_vram_mb": null,
+        "predicted_p95_ms": 6.4029,
+        "interval_lower_ms": 3.4741,
+        "interval_upper_ms": 9.3316,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_ms": 5.78,
+        "slo_violated": null,
+        "prediction_error_ms": null,
+        "in_ci90": null,
+        "execution_duration_s": 0.0,
+        "throughput": null,
+        "throughput_unit": null,
+        "created_at": "2026-12-17T11:05:39+00:00",
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=9.3316 ms exceeds latency SLO 5.78 ms (uncertainty=HIGH).",
+        "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=9.3316 ms exceeds latency SLO 5.78 ms (uncertainty=HIGH).",
+        "can_logs": false,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "local",
+        "id": "3f7a652f27",
+        "job_name": "3f7a652f27",
+        "workload": "Auto-mnist_training-03-s77",
+        "workload_type": "mnist_training",
+        "status": "REJECTED",
+        "stage": "REJECTED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:39+00:00",
+            "detail": "Auto-mnist_training-03-s77"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:39+00:00",
+            "detail": "vram=1024 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:39+00:00",
+            "detail": "pred=1.9797 ms"
+          },
+          {
+            "stage": "REJECTED",
+            "at": "2026-12-17T11:05:39+00:00",
+            "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8649 ms exceeds latency SLO 2.05 ms (uncertainty=HIGH)."
+          }
+        ],
+        "admission_decision": "REJECT",
+        "policy": "uncertainty_aware",
+        "node": null,
+        "gpu_slot": null,
+        "gpu_uuid": null,
+        "requested_vram_mb": 1024,
+        "peak_vram_mb": null,
+        "predicted_p95_ms": 1.9797,
+        "interval_lower_ms": 1.0944,
+        "interval_upper_ms": 2.8649,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_ms": 2.05,
+        "slo_violated": null,
+        "prediction_error_ms": null,
+        "in_ci90": null,
+        "execution_duration_s": 0.0,
+        "throughput": null,
+        "throughput_unit": null,
+        "created_at": "2026-12-17T11:05:39+00:00",
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8649 ms exceeds latency SLO 2.05 ms (uncertainty=HIGH).",
+        "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8649 ms exceeds latency SLO 2.05 ms (uncertainty=HIGH).",
+        "can_logs": false,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "local",
+        "id": "d2f7857be6",
+        "job_name": "d2f7857be6",
+        "workload": "Auto-llm_inference-02-s77",
+        "workload_type": "llm_inference",
+        "status": "REJECTED",
+        "stage": "REJECTED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:38+00:00",
+            "detail": "Auto-llm_inference-02-s77"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:38+00:00",
+            "detail": "vram=1536 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:38+00:00",
+            "detail": "pred=28.8279 ms"
+          },
+          {
+            "stage": "REJECTED",
+            "at": "2026-12-17T11:05:38+00:00",
+            "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=41.8859 ms exceeds latency SLO 29.94 ms (uncertainty=HIGH)."
+          }
+        ],
+        "admission_decision": "REJECT",
+        "policy": "uncertainty_aware",
+        "node": null,
+        "gpu_slot": null,
+        "gpu_uuid": null,
+        "requested_vram_mb": 1536,
+        "peak_vram_mb": null,
+        "predicted_p95_ms": 28.8279,
+        "interval_lower_ms": 15.7696,
+        "interval_upper_ms": 41.8859,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_ms": 29.94,
+        "slo_violated": null,
+        "prediction_error_ms": null,
+        "in_ci90": null,
+        "execution_duration_s": 0.0,
+        "throughput": null,
+        "throughput_unit": null,
+        "created_at": "2026-12-17T11:05:38+00:00",
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=41.8859 ms exceeds latency SLO 29.94 ms (uncertainty=HIGH).",
+        "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=41.8859 ms exceeds latency SLO 29.94 ms (uncertainty=HIGH).",
+        "can_logs": false,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "local",
+        "id": "1a781c0433",
+        "job_name": "1a781c0433",
+        "workload": "Auto-transformer_nlp-01-s77",
+        "workload_type": "transformer_nlp",
+        "status": "REJECTED",
+        "stage": "REJECTED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:36+00:00",
+            "detail": "Auto-transformer_nlp-01-s77"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:36+00:00",
+            "detail": "vram=2560 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:36+00:00",
+            "detail": "pred=3.4698 ms"
+          },
+          {
+            "stage": "REJECTED",
+            "at": "2026-12-17T11:05:36+00:00",
+            "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=5.0634 ms exceeds latency SLO 3.93 ms (uncertainty=HIGH)."
+          }
+        ],
+        "admission_decision": "REJECT",
+        "policy": "uncertainty_aware",
+        "node": null,
+        "gpu_slot": null,
+        "gpu_uuid": null,
+        "requested_vram_mb": 2560,
+        "peak_vram_mb": null,
+        "predicted_p95_ms": 3.4698,
+        "interval_lower_ms": 1.8761,
+        "interval_upper_ms": 5.0634,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_ms": 3.93,
+        "slo_violated": null,
+        "prediction_error_ms": null,
+        "in_ci90": null,
+        "execution_duration_s": 0.0,
+        "throughput": null,
+        "throughput_unit": null,
+        "created_at": "2026-12-17T11:05:36+00:00",
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=5.0634 ms exceeds latency SLO 3.93 ms (uncertainty=HIGH).",
+        "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=5.0634 ms exceeds latency SLO 3.93 ms (uncertainty=HIGH).",
+        "can_logs": false,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "local",
+        "id": "63613ef627",
+        "job_name": "63613ef627",
+        "workload": "Auto-mnist_training-06-s2026",
+        "workload_type": "mnist_training",
+        "status": "COMPLETED",
+        "stage": "COMPLETED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:32+00:00",
+            "detail": "Auto-mnist_training-06-s2026"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:32+00:00",
+            "detail": "vram=1024 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:32+00:00",
+            "detail": "pred=1.9878 ms"
+          },
+          {
+            "stage": "ADMITTED",
+            "at": "2026-12-17T11:05:32+00:00",
+            "detail": "ADMIT"
+          },
+          {
+            "stage": "ALLOCATED",
+            "at": "2026-12-17T11:05:32+00:00",
+            "detail": "local-host GPU 1"
+          },
+          {
+            "stage": "RUNNING",
+            "at": "2026-12-17T11:05:32+00:00",
+            "detail": "Executing on GPU 1"
+          },
+          {
+            "stage": "COMPLETED",
+            "at": "2026-12-17T11:05:35+00:00",
+            "detail": "p95=2.1852 ms"
+          }
+        ],
+        "admission_decision": "ADMIT",
+        "policy": "uncertainty_aware",
+        "node": "local-host",
+        "gpu_slot": 1,
+        "gpu_uuid": null,
+        "requested_vram_mb": 1024,
+        "peak_vram_mb": 45.13,
+        "predicted_p95_ms": 1.9878,
+        "interval_lower_ms": 1.0989,
+        "interval_upper_ms": 2.8766,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": 2.1852,
+        "slo_ms": 3.56,
+        "slo_violated": false,
+        "prediction_error_ms": 0.1974,
+        "in_ci90": true,
+        "execution_duration_s": 0.9282,
+        "throughput": 26475.99,
+        "throughput_unit": "samples/sec",
+        "created_at": "2026-12-17T11:05:32+00:00",
+        "reason": "uncertainty_aware admitted 'Auto-mnist_training-06-s2026' on GPU 1 (optimal candidate): pred p95=1.9878 ms, 90% CI=[1.0989, 2.8766] ms (uncertainty=HIGH, hist_risk=0.035, SLO=3.56 ms).",
+        "failure_reason": null,
+        "can_logs": true,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "local",
+        "id": "3c8f38829b",
+        "job_name": "3c8f38829b",
+        "workload": "Auto-memory-05-s2026",
+        "workload_type": "memory",
+        "status": "REJECTED",
+        "stage": "REJECTED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:32+00:00",
+            "detail": "Auto-memory-05-s2026"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:32+00:00",
+            "detail": "vram=3328 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:32+00:00",
+            "detail": "pred=32.5302 ms"
+          },
+          {
+            "stage": "REJECTED",
+            "at": "2026-12-17T11:05:32+00:00",
+            "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.045 ms exceeds latency SLO 34.71 ms (uncertainty=HIGH)."
+          }
+        ],
+        "admission_decision": "REJECT",
+        "policy": "uncertainty_aware",
+        "node": null,
+        "gpu_slot": null,
+        "gpu_uuid": null,
+        "requested_vram_mb": 3328,
+        "peak_vram_mb": null,
+        "predicted_p95_ms": 32.5302,
+        "interval_lower_ms": 16.0152,
+        "interval_upper_ms": 49.045,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_ms": 34.71,
+        "slo_violated": null,
+        "prediction_error_ms": null,
+        "in_ci90": null,
+        "execution_duration_s": 0.0,
+        "throughput": null,
+        "throughput_unit": null,
+        "created_at": "2026-12-17T11:05:32+00:00",
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.045 ms exceeds latency SLO 34.71 ms (uncertainty=HIGH).",
+        "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.045 ms exceeds latency SLO 34.71 ms (uncertainty=HIGH).",
+        "can_logs": false,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "local",
+        "id": "d6e783d147",
+        "job_name": "d6e783d147",
+        "workload": "Auto-matrix-04-s2026",
+        "workload_type": "matrix",
+        "status": "REJECTED",
+        "stage": "REJECTED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:30+00:00",
+            "detail": "Auto-matrix-04-s2026"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:30+00:00",
+            "detail": "vram=512 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:30+00:00",
+            "detail": "pred=0.2512 ms"
+          },
+          {
+            "stage": "REJECTED",
+            "at": "2026-12-17T11:05:30+00:00",
+            "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3594 ms exceeds latency SLO 0.28 ms (uncertainty=HIGH)."
+          }
+        ],
+        "admission_decision": "REJECT",
+        "policy": "uncertainty_aware",
+        "node": null,
+        "gpu_slot": null,
+        "gpu_uuid": null,
+        "requested_vram_mb": 512,
+        "peak_vram_mb": null,
+        "predicted_p95_ms": 0.2512,
+        "interval_lower_ms": 0.143,
+        "interval_upper_ms": 0.3594,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_ms": 0.28,
+        "slo_violated": null,
+        "prediction_error_ms": null,
+        "in_ci90": null,
+        "execution_duration_s": 0.0,
+        "throughput": null,
+        "throughput_unit": null,
+        "created_at": "2026-12-17T11:05:30+00:00",
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3594 ms exceeds latency SLO 0.28 ms (uncertainty=HIGH).",
+        "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3594 ms exceeds latency SLO 0.28 ms (uncertainty=HIGH).",
+        "can_logs": false,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "local",
+        "id": "b89020090c",
+        "job_name": "b89020090c",
+        "workload": "Auto-transformer_nlp-03-s2026",
+        "workload_type": "transformer_nlp",
+        "status": "COMPLETED",
+        "stage": "COMPLETED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:28+00:00",
+            "detail": "Auto-transformer_nlp-03-s2026"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:28+00:00",
+            "detail": "vram=2560 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:28+00:00",
+            "detail": "pred=3.4698 ms"
+          },
+          {
+            "stage": "ADMITTED",
+            "at": "2026-12-17T11:05:28+00:00",
+            "detail": "ADMIT"
+          },
+          {
+            "stage": "ALLOCATED",
+            "at": "2026-12-17T11:05:28+00:00",
+            "detail": "local-host GPU 1"
+          },
+          {
+            "stage": "RUNNING",
+            "at": "2026-12-17T11:05:28+00:00",
+            "detail": "Executing on GPU 1"
+          },
+          {
+            "stage": "COMPLETED",
+            "at": "2026-12-17T11:05:30+00:00",
+            "detail": "p95=2.5324 ms"
+          }
+        ],
+        "admission_decision": "ADMIT",
+        "policy": "uncertainty_aware",
+        "node": "local-host",
+        "gpu_slot": 1,
+        "gpu_uuid": null,
+        "requested_vram_mb": 2560,
+        "peak_vram_mb": 2349.2,
+        "predicted_p95_ms": 3.4698,
+        "interval_lower_ms": 1.8761,
+        "interval_upper_ms": 5.0634,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": 2.5324,
+        "slo_ms": 6.03,
+        "slo_violated": false,
+        "prediction_error_ms": 0.9375,
+        "in_ci90": true,
+        "execution_duration_s": 0.1923,
+        "throughput": 6654.679,
+        "throughput_unit": "samples/sec",
+        "created_at": "2026-12-17T11:05:28+00:00",
+        "reason": "uncertainty_aware admitted 'Auto-transformer_nlp-03-s2026' on GPU 1 (optimal candidate): pred p95=3.4698 ms, 90% CI=[1.8761, 5.0634] ms (uncertainty=HIGH, hist_risk=0.036, SLO=6.03 ms).",
+        "failure_reason": null,
+        "can_logs": true,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "local",
+        "id": "8df923a04b",
+        "job_name": "8df923a04b",
+        "workload": "Auto-llm_inference-02-s2026",
+        "workload_type": "llm_inference",
+        "status": "REJECTED",
+        "stage": "REJECTED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:27+00:00",
+            "detail": "Auto-llm_inference-02-s2026"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:27+00:00",
+            "detail": "vram=1536 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:27+00:00",
+            "detail": "pred=29.0648 ms"
+          },
+          {
+            "stage": "REJECTED",
+            "at": "2026-12-17T11:05:27+00:00",
+            "detail": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=43.7655 ms exceeds latency SLO 26.62 ms (uncertainty=HIGH)."
+          }
+        ],
+        "admission_decision": "REJECT",
+        "policy": "uncertainty_aware",
+        "node": null,
+        "gpu_slot": null,
+        "gpu_uuid": null,
+        "requested_vram_mb": 1536,
+        "peak_vram_mb": null,
+        "predicted_p95_ms": 29.0648,
+        "interval_lower_ms": 14.364,
+        "interval_upper_ms": 43.7655,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_ms": 26.62,
+        "slo_violated": null,
+        "prediction_error_ms": null,
+        "in_ci90": null,
+        "execution_duration_s": 0.0,
+        "throughput": null,
+        "throughput_unit": null,
+        "created_at": "2026-12-17T11:05:27+00:00",
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=43.7655 ms exceeds latency SLO 26.62 ms (uncertainty=HIGH).",
+        "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=43.7655 ms exceeds latency SLO 26.62 ms (uncertainty=HIGH).",
+        "can_logs": false,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "local",
+        "id": "599a7788bf",
+        "job_name": "599a7788bf",
+        "workload": "Auto-matrix-01-s2026",
+        "workload_type": "matrix",
+        "status": "COMPLETED",
+        "stage": "COMPLETED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-17T11:05:25+00:00",
+            "detail": "Auto-matrix-01-s2026"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-17T11:05:25+00:00",
+            "detail": "vram=2048 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-17T11:05:25+00:00",
+            "detail": "pred=1.8717 ms"
+          },
+          {
+            "stage": "ADMITTED",
+            "at": "2026-12-17T11:05:25+00:00",
+            "detail": "ADMIT"
+          },
+          {
+            "stage": "ALLOCATED",
+            "at": "2026-12-17T11:05:25+00:00",
+            "detail": "local-host GPU 1"
+          },
+          {
+            "stage": "RUNNING",
+            "at": "2026-12-17T11:05:25+00:00",
+            "detail": "Executing on GPU 1"
+          },
+          {
+            "stage": "COMPLETED",
+            "at": "2026-12-17T11:05:28+00:00",
+            "detail": "p95=1.409 ms"
+          }
+        ],
+        "admission_decision": "ADMIT",
+        "policy": "uncertainty_aware",
+        "node": "local-host",
+        "gpu_slot": 1,
+        "gpu_uuid": null,
+        "requested_vram_mb": 2048,
+        "peak_vram_mb": 1992.12,
+        "predicted_p95_ms": 1.8717,
+        "interval_lower_ms": 1.0492,
+        "interval_upper_ms": 2.6941,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": 1.409,
+        "slo_ms": 3.27,
+        "slo_violated": false,
+        "prediction_error_ms": 0.4627,
+        "in_ci90": true,
+        "execution_duration_s": 1.1332,
+        "throughput": 705.976,
+        "throughput_unit": "ops/sec",
+        "created_at": "2026-12-17T11:05:25+00:00",
+        "reason": "uncertainty_aware admitted 'Auto-matrix-01-s2026' on GPU 1 (optimal candidate): pred p95=1.8717 ms, 90% CI=[1.0492, 2.6941] ms (uncertainty=HIGH, hist_risk=0.037, SLO=3.27 ms).",
+        "failure_reason": null,
+        "can_logs": true,
+        "can_cancel": false,
+        "can_delete": false,
+        "delete_ref": null
+      },
+      {
+        "source": "kubernetes",
+        "id": "cc-resnet18-1a8bb0ae-xx2ps",
+        "job_name": "cc-resnet18-1a8bb0ae",
+        "workload": "Auto-resnet18-09-s42",
+        "workload_type": "resnet18",
+        "status": "REJECTED",
+        "stage": "REJECTED",
+        "stage_history": [],
+        "admission_decision": "REJECTED",
+        "policy": "uncertainty_aware",
+        "node": null,
+        "gpu_slot": null,
+        "gpu_uuid": null,
+        "requested_vram_mb": 1024,
+        "peak_vram_mb": null,
+        "predicted_p95_ms": 7.5771,
+        "interval_lower_ms": 7.0095,
+        "interval_upper_ms": 8.1447,
+        "uncertainty_tier": "LOW",
+        "actual_p95_ms": null,
+        "slo_ms": 6.09,
+        "slo_violated": null,
+        "prediction_error_ms": null,
+        "in_ci90": null,
+        "execution_duration_s": null,
+        "throughput": null,
+        "throughput_unit": null,
+        "created_at": "2026-12-16T17:28:40Z",
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=8.1447 ms exceeds latency SLO 6.09 ms (uncertainty=LOW).",
+        "failure_reason": null,
+        "can_logs": false,
+        "can_cancel": false,
+        "can_delete": true,
+        "delete_ref": "cc-resnet18-1a8bb0ae"
+      }
+    ]
+  }
+}

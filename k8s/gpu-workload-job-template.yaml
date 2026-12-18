@@ -1,0 +1,59 @@
+# Template Kubernetes Job for dispatching a single GPU-bound CC workload.
+# Production placement metadata (policy, predicted p95, conformal upper bound,
+# uncertainty tier, and admission decision) and custom scheduler routing
+# (schedulerName: cc-gpu-scheduler) are populated dynamically via
+# scheduler/k8s.py:build_k8s_gpu_job_manifest().
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cc-gpu-workload-sample
+  namespace: gpu-cc-scheduler
+  labels:
+    app: gpu-cc-workload
+    workload-type: matrix
+  annotations:
+    cc-scheduler.research/policy: "uncertainty_aware"
+    cc-scheduler.research/admission-decision: "ADMIT"
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app: gpu-cc-workload
+        workload-type: matrix
+      annotations:
+        cc-gpu/workload-type: "matrix"
+        cc-gpu/workload-name: "Matrix Sample"
+        cc-gpu/policy: "uncertainty_aware"
+        cc-gpu/requested-vram-mb: "512"
+        cc-gpu/config-json: '{"matrix_dim": 2048, "duration_seconds": 3, "requested_vram_mb": 512}'
+    spec:
+      schedulerName: cc-gpu-scheduler
+      restartPolicy: Never
+      containers:
+        - name: gpu-workload-runner
+          image: gpu-interference-scheduler:latest
+          imagePullPolicy: IfNotPresent
+          command:
+            - "python3"
+            - "-u"
+            - "-m"
+            - "workloads.runner"
+            - "--job-id"
+            - "k8s-sample"
+            - "--workload-type"
+            - "matrix"
+            - "--config-json"
+            - '{"matrix_dim": 2048, "duration_seconds": 3, "requested_vram_mb": 512}'
+            - "--result-file"
+            - "/tmp/result.json"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "2"
+              memory: "4Gi"
+              nvidia.com/gpu: "1"

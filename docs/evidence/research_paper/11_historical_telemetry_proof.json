@@ -1,0 +1,236 @@
+{
+  "as_of": "2026-12-16T06:11:24+00:00",
+  "configured_weights": {
+    "w_24h": 0.5,
+    "w_7d": 0.3,
+    "w_30d": 0.2
+  },
+  "source_counts": {
+    "data/raw/live_telemetry_history.csv": 88,
+    "data/raw/cc_telemetry.csv": 2492,
+    "results/campaign_2026_12_13/campaign_telemetry.csv": 624,
+    "results/telemetry.csv": 136,
+    "data/raw/cc_runs.csv": 182,
+    "results/campaign_2026_12_13/campaign_runs.csv": 42,
+    "results/workload_executions.csv": 15
+  },
+  "total_telemetry_samples": 3816,
+  "total_run_records": 239,
+  "gpus": {
+    "0": {
+      "gpu_index": 0,
+      "as_of": "2026-12-16T06:11:24+00:00",
+      "configured_weights": {
+        "w_24h": 0.5,
+        "w_7d": 0.3,
+        "w_30d": 0.2
+      },
+      "effective_weights": {
+        "24h": 0.5,
+        "7d": 0.3,
+        "30d": 0.2
+      },
+      "history_status": "full",
+      "missing_windows": [],
+      "windows": {
+        "24h": {
+          "window_hours": 24,
+          "available": true,
+          "telemetry_samples": 596,
+          "run_count": 37,
+          "mean_gpu_util_pct": 18.878,
+          "p95_gpu_util_pct": 95.0,
+          "mean_vram_pressure_ratio": 0.057,
+          "mean_mem_util_pct": 8.443,
+          "mean_power_w": 29.803,
+          "mean_temp_c": 44.41,
+          "max_temp_c": 68.0,
+          "arrival_rate_per_hour": 37.0,
+          "colocation_frequency": 0.6486,
+          "mean_historical_slowdown": 1.482,
+          "slo_violation_rate": null,
+          "availability_ratio": 0.9161
+        },
+        "7d": {
+          "window_hours": 168,
+          "available": true,
+          "telemetry_samples": 1908,
+          "run_count": 107,
+          "mean_gpu_util_pct": 31.028,
+          "p95_gpu_util_pct": 100.0,
+          "mean_vram_pressure_ratio": 0.0682,
+          "mean_mem_util_pct": 21.259,
+          "mean_power_w": 52.243,
+          "mean_temp_c": 50.67,
+          "max_temp_c": 77.0,
+          "arrival_rate_per_hour": 1.1898,
+          "colocation_frequency": 0.5234,
+          "mean_historical_slowdown": 1.6098,
+          "slo_violation_rate": null,
+          "availability_ratio": 0.7521
+        },
+        "30d": {
+          "window_hours": 720,
+          "available": true,
+          "telemetry_samples": 1908,
+          "run_count": 107,
+          "mean_gpu_util_pct": 31.028,
+          "p95_gpu_util_pct": 100.0,
+          "mean_vram_pressure_ratio": 0.0682,
+          "mean_mem_util_pct": 21.259,
+          "mean_power_w": 52.243,
+          "mean_temp_c": 50.67,
+          "max_temp_c": 77.0,
+          "arrival_rate_per_hour": 1.1898,
+          "colocation_frequency": 0.5234,
+          "mean_historical_slowdown": 1.6098,
+          "slo_violation_rate": null,
+          "availability_ratio": 0.7521
+        }
+      },
+      "weighted": {
+        "hist_gpu_util_pct": 24.953,
+        "hist_vram_pressure_ratio": 0.0626,
+        "hist_power_w": 41.023,
+        "hist_temp_c": 47.54,
+        "hist_arrival_rate_hr": 19.0949,
+        "hist_coloc_freq": 0.586,
+        "hist_interference_slowdown": 1.5459,
+        "hist_availability_score": 0.8341,
+        "hist_slo_violation_rate": 0.0
+      }
+    },
+    "1": {
+      "gpu_index": 1,
+      "as_of": "2026-12-16T06:11:24+00:00",
+      "configured_weights": {
+        "w_24h": 0.5,
+        "w_7d": 0.3,
+        "w_30d": 0.2
+      },
+      "effective_weights": {
+        "24h": 0.5,
+        "7d": 0.3,
+        "30d": 0.2
+      },
+      "history_status": "full",
+      "missing_windows": [],
+      "windows": {
+        "24h": {
+          "window_hours": 24,
+          "available": true,
+          "telemetry_samples": 596,
+          "run_count": 29,
+          "mean_gpu_util_pct": 16.867,
+          "p95_gpu_util_pct": 99.0,
+          "mean_vram_pressure_ratio": 0.0233,
+          "mean_mem_util_pct": 12.359,
+          "mean_power_w": 32.156,
+          "mean_temp_c": 42.75,
+          "max_temp_c": 63.0,
+          "arrival_rate_per_hour": 29.0,
+          "colocation_frequency": 0.5517,
+          "mean_historical_slowdown": 1.4554,
+          "slo_violation_rate": null,
+          "availability_ratio": 0.854
+        },
+        "7d": {
+          "window_hours": 168,
+          "available": true,
+          "telemetry_samples": 1908,
+          "run_count": 132,
+          "mean_gpu_util_pct": 34.635,
+          "p95_gpu_util_pct": 100.0,
+          "mean_vram_pressure_ratio": 0.0373,
+          "mean_mem_util_pct": 21.507,
+          "mean_power_w": 62.428,
+          "mean_temp_c": 50.68,
+          "max_temp_c": 76.0,
+          "arrival_rate_per_hour": 1.4663,
+          "colocation_frequency": 0.4091,
+          "mean_historical_slowdown": 1.5036,
+          "slo_violation_rate": null,
+          "availability_ratio": 0.6887
+        },
+        "30d": {
+          "window_hours": 720,
+          "available": true,
+          "telemetry_samples": 1908,
+          "run_count": 132,
+          "mean_gpu_util_pct": 34.635,
+          "p95_gpu_util_pct": 100.0,
+          "mean_vram_pressure_ratio": 0.0373,
+          "mean_mem_util_pct": 21.507,
+          "mean_power_w": 62.428,
+          "mean_temp_c": 50.68,
+          "max_temp_c": 76.0,
+          "arrival_rate_per_hour": 1.4663,
+          "colocation_frequency": 0.4091,
+          "mean_historical_slowdown": 1.5036,
+          "slo_violation_rate": null,
+          "availability_ratio": 0.6887
+        }
+      },
+      "weighted": {
+        "hist_gpu_util_pct": 25.751,
+        "hist_vram_pressure_ratio": 0.0303,
+        "hist_power_w": 47.292,
+        "hist_temp_c": 46.715,
+        "hist_arrival_rate_hr": 15.2332,
+        "hist_coloc_freq": 0.4804,
+        "hist_interference_slowdown": 1.4795,
+        "hist_availability_score": 0.7713,
+        "hist_slo_violation_rate": 0.0
+      }
+    }
+  },
+  "weight_evaluation": {
+    "evaluated_runs": 182,
+    "presets": {
+      "balanced_50_30_20": {
+        "weights": {
+          "w_24h": 0.5,
+          "w_7d": 0.3,
+          "w_30d": 0.2
+        },
+        "evaluated_runs": 182,
+        "runs_with_prior_history": 182,
+        "prior_slowdown_mae": 0.6171,
+        "prior_slowdown_rmse": 0.7401
+      },
+      "recency_70_20_10": {
+        "weights": {
+          "w_24h": 0.7,
+          "w_7d": 0.2,
+          "w_30d": 0.1
+        },
+        "evaluated_runs": 182,
+        "runs_with_prior_history": 182,
+        "prior_slowdown_mae": 0.6187,
+        "prior_slowdown_rmse": 0.742
+      },
+      "uniform_34_33_33": {
+        "weights": {
+          "w_24h": 0.34,
+          "w_7d": 0.33,
+          "w_30d": 0.33
+        },
+        "evaluated_runs": 182,
+        "runs_with_prior_history": 182,
+        "prior_slowdown_mae": 0.6158,
+        "prior_slowdown_rmse": 0.739
+      },
+      "recent_only_100_0_0": {
+        "weights": {
+          "w_24h": 1.0,
+          "w_7d": 0.0,
+          "w_30d": 0.0
+        },
+        "evaluated_runs": 182,
+        "runs_with_prior_history": 182,
+        "prior_slowdown_mae": 0.6228,
+        "prior_slowdown_rmse": 0.7468
+      }
+    }
+  }
+}

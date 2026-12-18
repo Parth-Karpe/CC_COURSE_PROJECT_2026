@@ -1,0 +1,490 @@
+{
+  "admit_preview": {
+    "status": "PLACEMENT_RECOMMENDED",
+    "admission_decision": "ADMIT",
+    "policy": "uncertainty_aware",
+    "gpu_index": 1,
+    "gpu_name": "NVIDIA RTX 4500 Ada Generation",
+    "available_vram_mb": 24193,
+    "gpu_utilization": 0.0,
+    "predicted_slowdown": 1.3214,
+    "predicted_p95_ms": 6.3707,
+    "interval_lower_ms": 3.4184,
+    "interval_upper_ms": 9.3229,
+    "uncertainty_tier": "HIGH",
+    "historical_risk_score": 0.0536,
+    "historical_summary": {
+      "history_status": "full",
+      "missing_windows": [],
+      "effective_weights": {
+        "24h": 0.5,
+        "7d": 0.3,
+        "30d": 0.2
+      },
+      "weighted": {
+        "hist_gpu_util_pct": 5.1745,
+        "hist_vram_pressure_ratio": 0.0056,
+        "hist_power_w": 12.262,
+        "hist_temp_c": 37.695,
+        "hist_arrival_rate_hr": 1.1151,
+        "hist_coloc_freq": 0.3354,
+        "hist_interference_slowdown": 1.4675,
+        "hist_availability_score": 0.9536,
+        "hist_slo_violation_rate": 0.0476,
+        "hist_mean_requested_vram_mb": 1803.13
+      }
+    },
+    "reason": "uncertainty_aware admitted 'Predict-ResNet18-Feasible' on GPU 1 (optimal candidate): pred p95=6.3707 ms, 90% CI=[3.4184, 9.3229] ms (uncertainty=HIGH, hist_risk=0.054, SLO=15.0 ms).",
+    "slo_note": "Satisfies 15.0 ms SLO under uncertainty_aware (interval_upper_ms=9.3229 ms).",
+    "candidates": [
+      {
+        "gpu_index": 0,
+        "gpu_name": "NVIDIA RTX 4500 Ada Generation",
+        "vram_free_mb": 23225,
+        "gpu_utilization_pct": 7.0,
+        "mem_utilization_pct": 3.0,
+        "active_jobs": 0,
+        "isolated_p95_ms": 4.8213,
+        "baseline_source": "measured_profile",
+        "predicted_slowdown": 1.3346,
+        "predicted_p95_ms": 6.4346,
+        "interval_lower_ms": 3.3281,
+        "interval_upper_ms": 9.5412,
+        "uncertainty_tier": "HIGH",
+        "prediction_source": "trained_random_forest_conformal",
+        "historical_risk_score": 0.06986,
+        "historical_summary": {
+          "history_status": "full",
+          "missing_windows": [],
+          "effective_weights": {
+            "24h": 0.5,
+            "7d": 0.3,
+            "30d": 0.2
+          },
+          "weighted": {
+            "hist_gpu_util_pct": 7.7605,
+            "hist_vram_pressure_ratio": 0.0413,
+            "hist_power_w": 11.19,
+            "hist_temp_c": 38.74,
+            "hist_arrival_rate_hr": 0.8039,
+            "hist_coloc_freq": 0.4828,
+            "hist_interference_slowdown": 1.6045,
+            "hist_availability_score": 0.9635,
+            "hist_slo_violation_rate": 0.25,
+            "hist_mean_requested_vram_mb": 1931.03
+          }
+        },
+        "characterization": {
+          "workload_type": "resnet18",
+          "workload_name": "Predict-ResNet18-Feasible",
+          "category": "vision_inference",
+          "category_code": 1,
+          "requested_vram_mb": 1088,
+          "slo_ms": 15.0,
+          "compute_intensity": 0.75,
+          "memory_bw_intensity": 0.55,
+          "training_flag": 0,
+          "work_scale": 1.5,
+          "isolated_baseline_p95_ms": 4.8213,
+          "baseline_source": "measured_profile",
+          "config": {
+            "batch_size": 24,
+            "iterations": 80,
+            "image_source": "sample",
+            "image_data": "",
+            "requested_vram_mb": 1024
+          }
+        },
+        "vram_feasible": true,
+        "concurrency_feasible": true
+      },
+      {
+        "gpu_index": 1,
+        "gpu_name": "NVIDIA RTX 4500 Ada Generation",
+        "vram_free_mb": 24193,
+        "gpu_utilization_pct": 0.0,
+        "mem_utilization_pct": 0.0,
+        "active_jobs": 0,
+        "isolated_p95_ms": 4.8213,
+        "baseline_source": "measured_profile",
+        "predicted_slowdown": 1.3214,
+        "predicted_p95_ms": 6.3707,
+        "interval_lower_ms": 3.4184,
+        "interval_upper_ms": 9.3229,
+        "uncertainty_tier": "HIGH",
+        "prediction_source": "trained_random_forest_conformal",
+        "historical_risk_score": 0.0536,
+        "historical_summary": {
+          "history_status": "full",
+          "missing_windows": [],
+          "effective_weights": {
+            "24h": 0.5,
+            "7d": 0.3,
+            "30d": 0.2
+          },
+          "weighted": {
+            "hist_gpu_util_pct": 5.1745,
+            "hist_vram_pressure_ratio": 0.0056,
+            "hist_power_w": 12.262,
+            "hist_temp_c": 37.695,
+            "hist_arrival_rate_hr": 1.1151,
+            "hist_coloc_freq": 0.3354,
+            "hist_interference_slowdown": 1.4675,
+            "hist_availability_score": 0.9536,
+            "hist_slo_violation_rate": 0.0476,
+            "hist_mean_requested_vram_mb": 1803.13
+          }
+        },
+        "characterization": {
+          "workload_type": "resnet18",
+          "workload_name": "Predict-ResNet18-Feasible",
+          "category": "vision_inference",
+          "category_code": 1,
+          "requested_vram_mb": 1088,
+          "slo_ms": 15.0,
+          "compute_intensity": 0.75,
+          "memory_bw_intensity": 0.55,
+          "training_flag": 0,
+          "work_scale": 1.5,
+          "isolated_baseline_p95_ms": 4.8213,
+          "baseline_source": "measured_profile",
+          "config": {
+            "batch_size": 24,
+            "iterations": 80,
+            "image_source": "sample",
+            "image_data": "",
+            "requested_vram_mb": 1024
+          }
+        },
+        "vram_feasible": true,
+        "concurrency_feasible": true
+      }
+    ],
+    "history_weights": {
+      "w_24h": 0.5,
+      "w_7d": 0.3,
+      "w_30d": 0.2
+    },
+    "preview_only": true,
+    "allow_colocation_preview": false
+  },
+  "reject_preview": {
+    "status": "REJECTED",
+    "admission_decision": "REJECT",
+    "policy": "uncertainty_aware",
+    "gpu_index": null,
+    "predicted_slowdown": 1.2953,
+    "predicted_p95_ms": 28.7298,
+    "interval_lower_ms": 15.619,
+    "interval_upper_ms": 41.8407,
+    "uncertainty_tier": "HIGH",
+    "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=41.8407 ms exceeds latency SLO 5.0 ms (uncertainty=HIGH).",
+    "slo_note": "Rejected: predicted bound exceeds 5.0 ms SLO.",
+    "candidates": [
+      {
+        "gpu_index": 0,
+        "gpu_name": "NVIDIA RTX 4500 Ada Generation",
+        "vram_free_mb": 23225,
+        "gpu_utilization_pct": 7.0,
+        "mem_utilization_pct": 3.0,
+        "active_jobs": 0,
+        "isolated_p95_ms": 22.1804,
+        "baseline_source": "measured_profile",
+        "predicted_slowdown": 1.3062,
+        "predicted_p95_ms": 28.9718,
+        "interval_lower_ms": 15.0288,
+        "interval_upper_ms": 42.9149,
+        "uncertainty_tier": "HIGH",
+        "prediction_source": "trained_random_forest_conformal",
+        "historical_risk_score": 0.06986,
+        "historical_summary": {
+          "history_status": "full",
+          "missing_windows": [],
+          "effective_weights": {
+            "24h": 0.5,
+            "7d": 0.3,
+            "30d": 0.2
+          },
+          "weighted": {
+            "hist_gpu_util_pct": 7.7605,
+            "hist_vram_pressure_ratio": 0.0413,
+            "hist_power_w": 11.19,
+            "hist_temp_c": 38.74,
+            "hist_arrival_rate_hr": 0.8039,
+            "hist_coloc_freq": 0.4828,
+            "hist_interference_slowdown": 1.6045,
+            "hist_availability_score": 0.9635,
+            "hist_slo_violation_rate": 0.25,
+            "hist_mean_requested_vram_mb": 1931.03
+          }
+        },
+        "characterization": {
+          "workload_type": "llm_inference",
+          "workload_name": "Predict-LLM-TightSLO",
+          "category": "llm_inference",
+          "category_code": 6,
+          "requested_vram_mb": 2048,
+          "slo_ms": 5.0,
+          "compute_intensity": 0.8,
+          "memory_bw_intensity": 0.85,
+          "training_flag": 0,
+          "work_scale": 0.475,
+          "isolated_baseline_p95_ms": 22.1804,
+          "baseline_source": "measured_profile",
+          "config": {
+            "batch_size": 2,
+            "prompt_length": 64,
+            "gen_tokens": 12,
+            "hidden_dim": 512,
+            "num_layers": 6,
+            "iterations": 20,
+            "requested_vram_mb": 2048
+          }
+        },
+        "vram_feasible": true,
+        "concurrency_feasible": true
+      },
+      {
+        "gpu_index": 1,
+        "gpu_name": "NVIDIA RTX 4500 Ada Generation",
+        "vram_free_mb": 24193,
+        "gpu_utilization_pct": 0.0,
+        "mem_utilization_pct": 0.0,
+        "active_jobs": 0,
+        "isolated_p95_ms": 22.1804,
+        "baseline_source": "measured_profile",
+        "predicted_slowdown": 1.2953,
+        "predicted_p95_ms": 28.7298,
+        "interval_lower_ms": 15.619,
+        "interval_upper_ms": 41.8407,
+        "uncertainty_tier": "HIGH",
+        "prediction_source": "trained_random_forest_conformal",
+        "historical_risk_score": 0.0536,
+        "historical_summary": {
+          "history_status": "full",
+          "missing_windows": [],
+          "effective_weights": {
+            "24h": 0.5,
+            "7d": 0.3,
+            "30d": 0.2
+          },
+          "weighted": {
+            "hist_gpu_util_pct": 5.1745,
+            "hist_vram_pressure_ratio": 0.0056,
+            "hist_power_w": 12.262,
+            "hist_temp_c": 37.695,
+            "hist_arrival_rate_hr": 1.1151,
+            "hist_coloc_freq": 0.3354,
+            "hist_interference_slowdown": 1.4675,
+            "hist_availability_score": 0.9536,
+            "hist_slo_violation_rate": 0.0476,
+            "hist_mean_requested_vram_mb": 1803.13
+          }
+        },
+        "characterization": {
+          "workload_type": "llm_inference",
+          "workload_name": "Predict-LLM-TightSLO",
+          "category": "llm_inference",
+          "category_code": 6,
+          "requested_vram_mb": 2048,
+          "slo_ms": 5.0,
+          "compute_intensity": 0.8,
+          "memory_bw_intensity": 0.85,
+          "training_flag": 0,
+          "work_scale": 0.475,
+          "isolated_baseline_p95_ms": 22.1804,
+          "baseline_source": "measured_profile",
+          "config": {
+            "batch_size": 2,
+            "prompt_length": 64,
+            "gen_tokens": 12,
+            "hidden_dim": 512,
+            "num_layers": 6,
+            "iterations": 20,
+            "requested_vram_mb": 2048
+          }
+        },
+        "vram_feasible": true,
+        "concurrency_feasible": true
+      }
+    ],
+    "history_weights": {
+      "w_24h": 0.5,
+      "w_7d": 0.3,
+      "w_30d": 0.2
+    },
+    "preview_only": true,
+    "allow_colocation_preview": false
+  },
+  "coloc_preview": {
+    "status": "PLACEMENT_RECOMMENDED",
+    "admission_decision": "ADMIT",
+    "policy": "uncertainty_aware",
+    "gpu_index": 1,
+    "gpu_name": "NVIDIA RTX 4500 Ada Generation",
+    "available_vram_mb": 24193,
+    "gpu_utilization": 0.0,
+    "predicted_slowdown": 1.3106,
+    "predicted_p95_ms": 2.1788,
+    "interval_lower_ms": 1.2071,
+    "interval_upper_ms": 3.1504,
+    "uncertainty_tier": "HIGH",
+    "historical_risk_score": 0.0536,
+    "historical_summary": {
+      "history_status": "full",
+      "missing_windows": [],
+      "effective_weights": {
+        "24h": 0.5,
+        "7d": 0.3,
+        "30d": 0.2
+      },
+      "weighted": {
+        "hist_gpu_util_pct": 5.1745,
+        "hist_vram_pressure_ratio": 0.0056,
+        "hist_power_w": 12.262,
+        "hist_temp_c": 37.695,
+        "hist_arrival_rate_hr": 1.1151,
+        "hist_coloc_freq": 0.3354,
+        "hist_interference_slowdown": 1.4675,
+        "hist_availability_score": 0.9536,
+        "hist_slo_violation_rate": 0.0476,
+        "hist_mean_requested_vram_mb": 1803.13
+      }
+    },
+    "reason": "uncertainty_aware admitted 'Predict-Transformer-ColocPreview' on GPU 1 (optimal candidate): pred p95=2.1788 ms, 90% CI=[1.2071, 3.1504] ms (uncertainty=HIGH, hist_risk=0.054, SLO=10.0 ms).",
+    "slo_note": "Satisfies 10.0 ms SLO under uncertainty_aware (interval_upper_ms=3.1504 ms).",
+    "candidates": [
+      {
+        "gpu_index": 0,
+        "gpu_name": "NVIDIA RTX 4500 Ada Generation",
+        "vram_free_mb": 23225,
+        "gpu_utilization_pct": 7.0,
+        "mem_utilization_pct": 3.0,
+        "active_jobs": 0,
+        "isolated_p95_ms": 1.6624,
+        "baseline_source": "measured_profile",
+        "predicted_slowdown": 1.3114,
+        "predicted_p95_ms": 2.1801,
+        "interval_lower_ms": 1.1485,
+        "interval_upper_ms": 3.2117,
+        "uncertainty_tier": "HIGH",
+        "prediction_source": "trained_random_forest_conformal",
+        "historical_risk_score": 0.06986,
+        "historical_summary": {
+          "history_status": "full",
+          "missing_windows": [],
+          "effective_weights": {
+            "24h": 0.5,
+            "7d": 0.3,
+            "30d": 0.2
+          },
+          "weighted": {
+            "hist_gpu_util_pct": 7.7605,
+            "hist_vram_pressure_ratio": 0.0413,
+            "hist_power_w": 11.19,
+            "hist_temp_c": 38.74,
+            "hist_arrival_rate_hr": 0.8039,
+            "hist_coloc_freq": 0.4828,
+            "hist_interference_slowdown": 1.6045,
+            "hist_availability_score": 0.9635,
+            "hist_slo_violation_rate": 0.25,
+            "hist_mean_requested_vram_mb": 1931.03
+          }
+        },
+        "characterization": {
+          "workload_type": "transformer_nlp",
+          "workload_name": "Predict-Transformer-ColocPreview",
+          "category": "transformer_nlp",
+          "category_code": 5,
+          "requested_vram_mb": 1536,
+          "slo_ms": 10.0,
+          "compute_intensity": 0.85,
+          "memory_bw_intensity": 0.65,
+          "training_flag": 0,
+          "work_scale": 1.0,
+          "isolated_baseline_p95_ms": 1.6624,
+          "baseline_source": "measured_profile",
+          "config": {
+            "batch_size": 8,
+            "sequence_length": 128,
+            "hidden_dim": 512,
+            "num_layers": 6,
+            "iterations": 100,
+            "requested_vram_mb": 1536
+          }
+        },
+        "vram_feasible": true,
+        "concurrency_feasible": true
+      },
+      {
+        "gpu_index": 1,
+        "gpu_name": "NVIDIA RTX 4500 Ada Generation",
+        "vram_free_mb": 24193,
+        "gpu_utilization_pct": 0.0,
+        "mem_utilization_pct": 0.0,
+        "active_jobs": 0,
+        "isolated_p95_ms": 1.6624,
+        "baseline_source": "measured_profile",
+        "predicted_slowdown": 1.3106,
+        "predicted_p95_ms": 2.1788,
+        "interval_lower_ms": 1.2071,
+        "interval_upper_ms": 3.1504,
+        "uncertainty_tier": "HIGH",
+        "prediction_source": "trained_random_forest_conformal",
+        "historical_risk_score": 0.0536,
+        "historical_summary": {
+          "history_status": "full",
+          "missing_windows": [],
+          "effective_weights": {
+            "24h": 0.5,
+            "7d": 0.3,
+            "30d": 0.2
+          },
+          "weighted": {
+            "hist_gpu_util_pct": 5.1745,
+            "hist_vram_pressure_ratio": 0.0056,
+            "hist_power_w": 12.262,
+            "hist_temp_c": 37.695,
+            "hist_arrival_rate_hr": 1.1151,
+            "hist_coloc_freq": 0.3354,
+            "hist_interference_slowdown": 1.4675,
+            "hist_availability_score": 0.9536,
+            "hist_slo_violation_rate": 0.0476,
+            "hist_mean_requested_vram_mb": 1803.13
+          }
+        },
+        "characterization": {
+          "workload_type": "transformer_nlp",
+          "workload_name": "Predict-Transformer-ColocPreview",
+          "category": "transformer_nlp",
+          "category_code": 5,
+          "requested_vram_mb": 1536,
+          "slo_ms": 10.0,
+          "compute_intensity": 0.85,
+          "memory_bw_intensity": 0.65,
+          "training_flag": 0,
+          "work_scale": 1.0,
+          "isolated_baseline_p95_ms": 1.6624,
+          "baseline_source": "measured_profile",
+          "config": {
+            "batch_size": 8,
+            "sequence_length": 128,
+            "hidden_dim": 512,
+            "num_layers": 6,
+            "iterations": 100,
+            "requested_vram_mb": 1536
+          }
+        },
+        "vram_feasible": true,
+        "concurrency_feasible": true
+      }
+    ],
+    "history_weights": {
+      "w_24h": 0.5,
+      "w_7d": 0.3,
+      "w_30d": 0.2
+    },
+    "preview_only": true,
+    "allow_colocation_preview": true
+  }
+}

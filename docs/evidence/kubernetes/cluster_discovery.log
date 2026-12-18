@@ -1,0 +1,78 @@
+=== kubectl cluster-info ===
+Kubernetes control plane is running at https://127.0.0.1:64075
+CoreDNS is running at https://127.0.0.1:64075/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+=== kubectl get nodes -o wide ===
+NAME                           STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+cc-gpu-cluster-control-plane   Ready    control-plane   4h6m   v1.36.1   172.19.0.6    <none>        Debian GNU/Linux 13 (trixie)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.1
+cc-gpu-cluster-worker          Ready    <none>          4h6m   v1.36.1   172.19.0.7    <none>        Debian GNU/Linux 13 (trixie)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.1
+cc-gpu-cluster-worker2         Ready    <none>          4h6m   v1.36.1   172.19.0.8    <none>        Debian GNU/Linux 13 (trixie)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.1
+
+=== kubectl get nodes GPU capacity/allocatable ===
+NAME                           READY   GPU_CAP   GPU_ALLOC   SLOT
+cc-gpu-cluster-control-plane   True    <none>    <none>      <none>
+cc-gpu-cluster-worker          True    2         2           0
+cc-gpu-cluster-worker2         True    2         2           1
+
+=== kubectl get pods -A -o wide ===
+NAMESPACE            NAME                                                   READY   STATUS    RESTARTS       AGE     IP           NODE                           NOMINATED NODE   READINESS GATES
+gpu-cc-scheduler     cc-gpu-scheduler-7c5668bfcc-km8gr                      1/1     Running   0              2m31s   10.244.0.6   cc-gpu-cluster-control-plane   <none>           <none>
+kube-system          coredns-589f44dc88-grsxc                               1/1     Running   1 (131m ago)   4h6m    10.244.0.3   cc-gpu-cluster-control-plane   <none>           <none>
+kube-system          coredns-589f44dc88-rj9dh                               1/1     Running   1 (131m ago)   4h6m    10.244.0.2   cc-gpu-cluster-control-plane   <none>           <none>
+kube-system          etcd-cc-gpu-cluster-control-plane                      1/1     Running   1 (131m ago)   4h6m    172.19.0.6   cc-gpu-cluster-control-plane   <none>           <none>
+kube-system          kindnet-9xc52                                          1/1     Running   1 (131m ago)   4h6m    172.19.0.8   cc-gpu-cluster-worker2         <none>           <none>
+kube-system          kindnet-bdw5w                                          1/1     Running   1 (131m ago)   4h6m    172.19.0.6   cc-gpu-cluster-control-plane   <none>           <none>
+kube-system          kindnet-lnzxt                                          1/1     Running   1 (131m ago)   4h6m    172.19.0.7   cc-gpu-cluster-worker          <none>           <none>
+kube-system          kube-apiserver-cc-gpu-cluster-control-plane            1/1     Running   1 (131m ago)   4h6m    172.19.0.6   cc-gpu-cluster-control-plane   <none>           <none>
+kube-system          kube-controller-manager-cc-gpu-cluster-control-plane   1/1     Running   1 (131m ago)   4h6m    172.19.0.6   cc-gpu-cluster-control-plane   <none>           <none>
+kube-system          kube-proxy-fndnw                                       1/1     Running   1 (131m ago)   4h6m    172.19.0.7   cc-gpu-cluster-worker          <none>           <none>
+kube-system          kube-proxy-qvwks                                       1/1     Running   1 (131m ago)   4h6m    172.19.0.6   cc-gpu-cluster-control-plane   <none>           <none>
+kube-system          kube-proxy-sbdrn                                       1/1     Running   1 (131m ago)   4h6m    172.19.0.8   cc-gpu-cluster-worker2         <none>           <none>
+kube-system          kube-scheduler-cc-gpu-cluster-control-plane            1/1     Running   1 (131m ago)   4h6m    172.19.0.6   cc-gpu-cluster-control-plane   <none>           <none>
+kube-system          nvidia-device-plugin-daemonset-66grv                   1/1     Running   1 (131m ago)   3h43m   10.244.2.2   cc-gpu-cluster-worker          <none>           <none>
+kube-system          nvidia-device-plugin-daemonset-lz5tx                   1/1     Running   1 (131m ago)   3h43m   10.244.1.2   cc-gpu-cluster-worker2         <none>           <none>
+local-path-storage   local-path-provisioner-855c7b7774-kch7q                1/1     Running   2 (130m ago)   4h6m    10.244.0.4   cc-gpu-cluster-control-plane   <none>           <none>
+
+=== nvidia-device-plugin logs ===
+}
+I1213 08:31:29.916081       1 main.go:356] Retrieving plugins.
+time="2026-12-13T08:31:29Z" level=warning msg="Failed to load ldcache: open /driver-root/etc/ld.so.cache: no such file or directory"
+time="2026-12-13T08:31:29Z" level=warning msg="Ignoring error in locating libnvidia-sandboxutils.so.1: pattern libnvidia-sandboxutils.so.1 not found\nlibnvidia-sandboxutils.so.1: not found"
+time="2026-12-13T08:31:29Z" level=info msg="Auto-detected mode as 'wsl'"
+time="2026-12-13T08:31:29Z" level=info msg="Generating CDI spec for resource: k8s.device-plugin.nvidia.com/gpu"
+time="2026-12-13T08:31:29Z" level=info msg="Selecting /dev/dxg as /dev/dxg"
+time="2026-12-13T08:31:29Z" level=info msg="Using WSL driver store paths: [/usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607]"
+time="2026-12-13T08:31:29Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libcuda.so.1.1 as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libcuda.so.1.1"
+time="2026-12-13T08:31:29Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libcuda_loader.so as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libcuda_loader.so"
+time="2026-12-13T08:31:29Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ptxjitcompiler.so.1 as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ptxjitcompiler.so.1"
+time="2026-12-13T08:31:29Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ml.so.1 as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ml.so.1"
+time="2026-12-13T08:31:29Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ml_loader.so as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ml_loader.so"
+time="2026-12-13T08:31:29Z" level=warning msg="Could not locate libdxcore.so: pattern libdxcore.so not found"
+time="2026-12-13T08:31:29Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvdxgdmal.so.1 as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvdxgdmal.so.1"
+time="2026-12-13T08:31:29Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/nvcubins.bin as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/nvcubins.bin"
+time="2026-12-13T08:31:29Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/nvidia-smi as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/nvidia-smi"
+I1213 08:31:30.006768       1 server.go:195] Starting GRPC server for 'nvidia.com/gpu'
+I1213 08:31:30.007402       1 server.go:139] Starting to serve 'nvidia.com/gpu' on /var/lib/kubelet/device-plugins/nvidia-gpu.sock
+I1213 08:31:30.009196       1 server.go:146] Registered device plugin for 'nvidia.com/gpu' with Kubelet
+}
+I1213 08:31:37.442519       1 main.go:356] Retrieving plugins.
+time="2026-12-13T08:31:37Z" level=warning msg="Failed to load ldcache: open /driver-root/etc/ld.so.cache: no such file or directory"
+time="2026-12-13T08:31:37Z" level=warning msg="Ignoring error in locating libnvidia-sandboxutils.so.1: pattern libnvidia-sandboxutils.so.1 not found\nlibnvidia-sandboxutils.so.1: not found"
+time="2026-12-13T08:31:37Z" level=info msg="Auto-detected mode as 'wsl'"
+time="2026-12-13T08:31:37Z" level=info msg="Generating CDI spec for resource: k8s.device-plugin.nvidia.com/gpu"
+time="2026-12-13T08:31:37Z" level=info msg="Selecting /dev/dxg as /dev/dxg"
+time="2026-12-13T08:31:37Z" level=info msg="Using WSL driver store paths: [/usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607]"
+time="2026-12-13T08:31:37Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libcuda.so.1.1 as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libcuda.so.1.1"
+time="2026-12-13T08:31:37Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libcuda_loader.so as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libcuda_loader.so"
+time="2026-12-13T08:31:37Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ptxjitcompiler.so.1 as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ptxjitcompiler.so.1"
+time="2026-12-13T08:31:37Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ml.so.1 as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ml.so.1"
+time="2026-12-13T08:31:37Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ml_loader.so as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvidia-ml_loader.so"
+time="2026-12-13T08:31:37Z" level=warning msg="Could not locate libdxcore.so: pattern libdxcore.so not found"
+time="2026-12-13T08:31:37Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvdxgdmal.so.1 as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/libnvdxgdmal.so.1"
+time="2026-12-13T08:31:37Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/nvcubins.bin as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/nvcubins.bin"
+time="2026-12-13T08:31:37Z" level=info msg="Selecting /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/nvidia-smi as /usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607/nvidia-smi"
+I1213 08:31:37.509240       1 server.go:195] Starting GRPC server for 'nvidia.com/gpu'
+I1213 08:31:37.509829       1 server.go:139] Starting to serve 'nvidia.com/gpu' on /var/lib/kubelet/device-plugins/nvidia-gpu.sock
+I1213 08:31:37.511203       1 server.go:146] Registered device plugin for 'nvidia.com/gpu' with Kubelet

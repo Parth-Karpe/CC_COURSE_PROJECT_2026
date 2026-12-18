@@ -1,0 +1,636 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}\renewcommand{\dbltopfraction}{0.92}\renewcommand{\dblfloatpagefraction}{0.85}
+
+\definecolor{ourblue}{HTML}{257DE0}
+\definecolor{lblue}{HTML}{E8F1FC}
+\definecolor{lgray}{HTML}{F2F2F2}
+\definecolor{mgray}{HTML}{9A9A9A}
+\definecolor{lgreen}{HTML}{E2F0D9}
+\definecolor{lorange}{HTML}{FDEBDD}
+\newcommand{\simmark}{\textsuperscript{\dag}}
+
+\begin{document}
+
+\title{Uncertainty-Aware, Interference-Aware GPU Cluster Scheduling on Kubernetes with Locally Weighted Split Conformal Admission Control}
+
+\author{
+\IEEEauthorblockN{\rule{2.6cm}{0.4pt}, \rule{2.6cm}{0.4pt}, \rule{2.6cm}{0.4pt}, \rule{2.6cm}{0.4pt}, \rule{2.6cm}{0.4pt}}
+\IEEEauthorblockA{School of Computer Science and Artificial Intelligence Engineering\\
+Cloud Computing (26ECAC301) Course Project, Semester V, 2026--27\\
+Under the guidance of Dheeraj Kumar}
+}
+
+\maketitle
+
+\begin{abstract}
+Kubernetes and the NVIDIA device plugin place GPU workloads by counting free devices and memory, but two jobs that both fit in VRAM can still slow each other down by competing for compute, memory bandwidth and cache. On our dual NVIDIA RTX~4500~Ada testbed, sharing one GPU raised p95 latency by $1.91\times$ on average for two-way co-location ($n=68$) and by up to $3.76\times$ for three-way co-location. We present a cluster-level scheduler that, before launch, (i) builds 36 workload, GPU-state, co-runner and causal-history features for every candidate GPU, (ii) predicts the p95 slowdown ratio with a Random Forest, (iii) converts the prediction into a calibrated upper latency bound with locally weighted split conformal prediction, and (iv) returns ADMIT, QUEUE or REJECT against the workload's latency SLO. The scheduler runs both as a local CUDA dispatcher and as a custom Kubernetes scheduler on a three-node \texttt{kind} cluster with one physical GPU pinned per worker. On a dataset of 182 real CUDA runs, the Random Forest gave the lowest slowdown-ratio error (MAE 0.316, $R^2=0.44$), although a simple heuristic had lower latency error in milliseconds (1.97 vs.\ 2.38~ms). The conformal bound reached 92.1\% coverage at a 90\% target on the held-out set (standard conformal: 78.9\%), but fell to 58.8\% for an unseen workload family. In a live five-policy comparison on real GPUs, the proposed policy had no SLO violations among admitted jobs versus 40--50\% for the baselines, but this rests on only 2 admitted requests out of 10, and its goodput (requests whose SLO was met) was 2/10 versus 6/10 for the resource-fit baselines. We report these trade-offs explicitly and label all simulated results.
+\end{abstract}
+
+\begin{IEEEkeywords}
+GPU cluster scheduling, Kubernetes, interference prediction, conformal prediction, admission control, service-level objective, cloud resource management.
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+GPUs are among the most expensive resources in a cloud data centre, so operators increasingly share one physical GPU between several containers to raise utilisation. Sharing, however, is not free. Two jobs that each fit comfortably in VRAM still contend for streaming multiprocessors, L2 cache and memory bandwidth, and the resulting interference inflates tail latency. A resource-fit scheduler cannot see this: the default \texttt{kube-scheduler} together with the NVIDIA device plugin only checks whether an \texttt{nvidia.com/gpu} device and enough memory are free~\cite{k8sgpu,nvdp}. It does not estimate what a job's p95 latency will be after placement, and so it cannot tell whether a latency service-level objective (SLO) will be met.
+
+This project asks: \emph{can a GPU cluster scheduler make safer SLO-aware placement decisions by combining pre-launch interference prediction, locally weighted split conformal uncertainty bounds and causal historical telemetry, and at what cost in admitted work?}
+
+We built and measured such a scheduler on a real dual-GPU workstation. Our contributions are:
+\begin{enumerate}
+\item A \textbf{measured characterisation} of co-location interference on two RTX~4500~Ada GPUs across six workload families and five placement regimes (182 real CUDA runs, 2{,}492 telemetry samples).
+\item A \textbf{strictly pre-launch decision path}: 36-feature characterisation, Random Forest slowdown prediction with tree-spread uncertainty, locally weighted split conformal calibration, causal 24\,h/7\,d/30\,d history, and SLO-driven ADMIT/QUEUE/REJECT.
+\item A \textbf{Kubernetes integration}: a custom scheduler (\texttt{CCKubeScheduler}) that binds Pods on a three-node \texttt{kind} cluster, with physical GPU exclusivity enforced through node labels and CDI device pinning.
+\item An \textbf{honest evaluation} against four baselines in offline trace replay (simulated GPU state) and a live dual-GPU run, reporting goodput and confidence intervals alongside violation rates.
+\end{enumerate}
+
+We do not claim that Random Forests, conformal prediction or Kubernetes scheduling are new on their own. The contribution is their combination into one pre-launch admission path and its measurement on real hardware. Section~\ref{sec:lit} surveys prior work; Sections~\ref{sec:problem}--\ref{sec:method} define the problem and the method; Section~\ref{sec:setup} describes the experiments; Section~\ref{sec:results} reports results; Section~\ref{sec:disc} discusses limitations; Section~\ref{sec:concl} concludes.
+
+%=====================================================================
+\section{Project Area: GPU Orchestration in the Cloud}
+\label{sec:area}
+\textbf{Container orchestration.} Kubernetes schedules Pods onto nodes in two phases: \emph{filtering} removes nodes that cannot host a Pod, and \emph{scoring} ranks the rest~\cite{k8ssched}. GPUs are exposed as extended resources by a device plugin and are allocated as whole devices~\cite{k8sgpu,nvdp}. A custom scheduler can replace the default one for selected Pods through the \texttt{schedulerName} field and the Pod \texttt{binding} API.
+
+\textbf{GPU sharing and interference.} Running several jobs on one GPU (time-slicing, MPS or co-located processes) improves utilisation, but jobs then share SMs, caches and memory bandwidth. The resulting slowdown depends on both jobs' resource profiles and is hard to read from instantaneous utilisation alone.
+
+\textbf{Admission control.} An admission controller decides \emph{before} launch whether a request should run now, wait, or be refused. For latency-sensitive inference, a false admission is costly because the SLO is broken for a job that the system accepted.
+
+\textbf{Uncertainty quantification.} Conformal prediction wraps any regression model in prediction intervals with a finite-sample coverage guarantee under exchangeability~\cite{angelopoulos,lei2018}. Locally weighted variants scale the interval by a per-input difficulty estimate, so that intervals widen where the model is unsure~\cite{lei2018}.
+
+\textbf{Course mapping.} The project covers the course's chapters on containerisation (Ch.~2), automation and orchestration including scheduling and placement (Ch.~3), and resource management, task scheduling and monitoring (Ch.~6).
+
+%=====================================================================
+\section{Literature Survey}
+\label{sec:lit}
+Table~\ref{tab:lit} summarises the seven papers reviewed for this project, with the problem each addresses, its method, what it achieves and its gap with respect to our goal.
+
+\textbf{GPU-aware placement.} Amaral \emph{et al.}~\cite{amaral17} show that placing deep-learning jobs on multi-GPU servers without regard to GPU topology and co-location interference loses performance, and propose a topology- and interference-aware placement policy driven by profiled job characteristics. Kube-Knots~\cite{kubeknots} brings GPU-utilisation forecasting into Kubernetes to harvest idle GPU capacity while protecting QoS. SchedTune~\cite{schedtune} uses machine-learning models to predict GPU memory use and job completion time on heterogeneous GPUs. Voda~\cite{voda} is a Kubernetes platform for elastic deep-learning training whose placement uses GPU communication cost.
+
+\textbf{Network- and contention-aware Kubernetes scheduling.} Diktyo~\cite{diktyo} adds network-aware scheduler plugins that place dependent microservices using latency and bandwidth metrics. NetMARKS~\cite{netmarks} scores nodes with live service-mesh (Istio) traffic metrics. Ryu and Eo~\cite{ryu23} learn contention-aware placement of distributed training jobs with reinforcement learning.
+
+\textbf{Research gap.} Table~\ref{tab:gap} positions the project. Deployed Kubernetes schedulers count devices; research schedulers that model interference act on point predictions or utilisation forecasts. None of the surveyed works turns a slowdown prediction into a \emph{calibrated} latency bound and uses it for per-request SLO admission on Kubernetes GPU nodes. More recent systems such as gpulet~\cite{gpulet}, Lucid~\cite{lucid} and USHER~\cite{usher} also model interference for GPU sharing, which is why we position our contribution as an integration and measurement study rather than a new algorithm.
+
+\begin{table*}[t]
+\centering
+\caption{Literature survey: seven papers reviewed}
+\label{tab:lit}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{0.25cm}L{2.7cm}L{2.9cm}L{3.4cm}L{3.0cm}L{3.5cm}@{}}
+\toprule
+\# & \textbf{Paper (venue, year)} & \textbf{Problem addressed} & \textbf{Methodology} & \textbf{Achievement} & \textbf{Gap w.r.t.\ this project}\\
+\midrule
+1 & Amaral \emph{et al.}~\cite{amaral17} (SC, 2017) & Topology- and interference-blind placement of DL jobs on multi-GPU servers & Topology- and interference-aware placement using profiled job characteristics & Faster job execution than topology-blind placement & No uncertainty on predictions; no per-request latency-SLO admission\\
+2 & Kube-Knots~\cite{kubeknots} (IEEE CLUSTER, 2019) & Under-utilised GPUs; naive sharing hurts QoS & Kubernetes orchestration with GPU-utilisation forecasting and resource harvesting & Higher GPU utilisation with QoS awareness & Point forecasts of utilisation, not a bound on job tail latency\\
+3 & SchedTune~\cite{schedtune} (IEEE/ACM CCGrid, 2022) & Memory and run time hard to predict on heterogeneous GPUs & ML models predict job GPU memory and completion time to guide placement & Better placement for DL training on mixed GPUs & Targets training throughput; no SLO-driven admit/queue/reject\\
+4 & Voda~\cite{voda} (IEEE IC2E, 2023) & Static GPU allocation wastes capacity for elastic DL jobs & Kubernetes platform with elastic scaling; placement uses GPU communication cost & Better job completion for elastic training & Optimises throughput and communication, not co-location latency SLOs\\
+5 & Diktyo~\cite{diktyo} (IEEE TNSM, 2023) & Default K8s ignores network latency and bandwidth & Network-aware scheduler plugins for application groups & Lower end-to-end latency for microservice chains & Network-aware, not GPU-contention-aware\\
+6 & NetMARKS~\cite{netmarks} (IEEE INFOCOM, 2021) & Pod placement ignores live inter-service traffic & Scheduler extension scoring nodes with service-mesh metrics & Lower response time and bandwidth use & Network metrics only; no GPU interference or SLO admission\\
+7 & Ryu \& Eo~\cite{ryu23} (IEEE ICPADS, 2023) & Network contention between co-located DL jobs & Reinforcement-learning, contention-aware cluster scheduler & Shorter job completion than heuristic schedulers & Needs large training traces; no calibrated per-decision guarantee\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Positioning against existing approaches}
+\label{tab:gap}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}L{2.55cm}L{1.75cm}L{1.45cm}L{1.6cm}@{}}
+\toprule
+\textbf{Approach} & \textbf{Interference signal} & \textbf{Uncertainty} & \textbf{SLO admission}\\
+\midrule
+Default K8s + device plugin & none (counts GPUs) & none & none\\
+K8s GPU sharing (HAMi, KAI) & not described & none & none\\
+Research schedulers~\cite{amaral17,kubeknots} & profiles, forecasts & point estimates & partial (QoS)\\
+\textbf{This project} & \textbf{RF on 36 features} & \textbf{conformal bound} & \textbf{admit / queue / reject}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Problem Statement and Objectives}
+\label{sec:problem}
+\textbf{Problem statement.} Design a GPU cluster scheduler that, before launching a workload, predicts the interference it will suffer on each candidate GPU, quantifies the uncertainty of that prediction, and admits, queues or rejects the workload so that admitted jobs meet their p95 latency SLO.
+
+\textbf{Formal definition.} Let a request $w$ carry an SLO $s_w$ (ms) and a VRAM request $v_w$. Each GPU $g$ has live state $x_g$ (utilisation, memory, power, temperature), a set of co-runners $C_g$ and a causal history $H_g(t)$ containing only records with timestamps before the decision time $t$. Let $L(w,g)$ be the (unknown) p95 latency of $w$ if placed on $g$. The scheduler must choose
+\begin{equation}
+a(w)\in\{\textsc{Admit}(g),\ \textsc{Queue},\ \textsc{Reject}\}
+\end{equation}
+using only pre-launch information, such that for every admitted job a bound $U(w,g)$ with $\Pr[L(w,g)\le U(w,g)]\ge 1-\alpha$ satisfies $U(w,g)\le s_w$. A secondary goal is to keep \emph{goodput}, the fraction of requests whose SLO is actually met, as high as possible.
+
+\textbf{Objectives.}
+\begin{enumerate}
+\item[O1] Characterise each candidate placement before launch: workload demand, live GPU state, co-runners and causal history.
+\item[O2] Predict the p95 slowdown ratio of a placement with a learned regression model.
+\item[O3] Quantify prediction uncertainty and convert it into a calibrated upper latency bound.
+\item[O4] Use the bound, not only the point estimate, to admit, queue or reject against the SLO.
+\item[O5] Compare against Kubernetes-default, GPU-availability, heuristic and prediction-only policies.
+\item[O6] Support repeatable workload campaigns and run on Kubernetes.
+\end{enumerate}
+
+%=====================================================================
+\section{Proposed System Architecture}
+\label{sec:arch}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  box/.style={draw=#1!70!black, fill=#1!12, rounded corners=2pt, minimum width=2.25cm, minimum height=1.05cm, text width=2.15cm, align=center, line width=0.5pt},
+  box/.default=gray,
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.6pt, draw=black!70},
+  lane/.style={draw=black!25, fill=#1, rounded corners=4pt, inner sep=6pt},
+  num/.style={circle, fill=black!75, text=white, inner sep=0.8pt, font=\sffamily\tiny\bfseries},
+]
+% Inputs
+\node[box=gray] (ing) {\textbf{Workload ingress}\\REST API / campaign\\generator (seeded)};
+\node[box=gray, below=0.35cm of ing] (state) {\textbf{Live GPU state}\\nvidia-smi, active\\jobs, Pod status};
+\node[box=gray, below=0.35cm of state] (hist) {\textbf{Causal history}\\24\,h / 7\,d / 30\,d\\(ts\,$<$\,now)};
+% Intelligence
+\node[box=ourblue, right=0.95cm of state] (char) {\textbf{Characterise}\\36 pre-launch features\\per candidate GPU};
+\node[box=ourblue, right=0.4cm of char] (pred) {\textbf{Predict}\\Random Forest: $\hat y$\\and tree spread $\hat\sigma(x)$};
+\node[box=ourblue, right=0.4cm of pred] (cal) {\textbf{Calibrate}\\locally weighted split\\conformal $\rightarrow U$};
+\node[box=ourblue, right=0.4cm of cal] (adm) {\textbf{Admit \& rank}\\$U\le$ SLO $\rightarrow$ ADMIT\\else QUEUE / REJECT};
+% Execution
+\node[box=green, anchor=west] (loc) at ($(adm.east)+(0.85,0.82)$) {\textbf{Local CUDA worker}\\GPU 0 / GPU 1};
+\node[box=green, anchor=west] (k8s) at ($(adm.east)+(0.85,-0.82)$) {\textbf{Kubernetes Job}\\CCKubeScheduler\\(kind, 1 GPU / worker)};
+% Feedback
+\node[box=orange, minimum width=12.0cm, text width=11.8cm, below=1.25cm of pred.south east, anchor=north] (fb) {\textbf{Feedback \& observability:} measured p50/p95/p99, throughput, GPU telemetry $\rightarrow$ run history (CSV) and dashboard $\rightarrow$ future causal history};
+% numbers
+\foreach \n/\t in {ing/1,state/2,hist/3,char/4,pred/5,cal/6,adm/7,loc/8a,k8s/8b}{\node[num] at (\n.north west) {\t};}
+\node[num] at (fb.north west) {9};
+% arrows
+\draw[arr] (ing.east) -- ++(0.42,0) |- (char.west);
+\draw[arr] (state.east) -- (char.west);
+\draw[arr] (hist.east) -- ++(0.42,0) |- (char.west);
+\draw[arr] (char) -- (pred);
+\draw[arr] (pred) -- (cal);
+\draw[arr] (cal) -- (adm);
+\draw[arr] (adm.east) -- ++(0.4,0) |- (loc.west);
+\draw[arr] (adm.east) -- ++(0.4,0) |- (k8s.west);
+\draw[arr] (k8s.south) |- (fb.east);
+\draw[arr] (loc.east) -- ++(0.25,0) |- (fb.east);
+\draw[arr] (fb.west) -| (hist.south);
+% lanes
+\begin{scope}[on background layer]
+\node[lane=lgray, fit=(ing)(hist), label={[font=\sffamily\scriptsize\bfseries]above:INPUTS}] {};
+\node[lane=lblue, fit=(char)(adm), inner ysep=14pt, label={[font=\sffamily\scriptsize\bfseries]above:SCHEDULER INTELLIGENCE (pre-launch, causal)}] {};
+\node[lane=lgreen, fit=(loc)(k8s), label={[font=\sffamily\scriptsize\bfseries]above:EXECUTION}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{End-to-end architecture. Stages 1--7 use only information available before launch. Post-launch measurements (stage 9) are used as labels, as evaluation evidence and as future history, never as inputs to the same decision.}
+\label{fig:arch}
+\end{figure*}
+
+Fig.~\ref{fig:arch} shows the nine-stage closed loop. A request (from the REST API or the seeded campaign generator) is validated and its VRAM need is estimated (stage 1). The scheduler then collects live GPU state and active jobs (2) and causal historical summaries (3), builds features for every candidate GPU (4), predicts slowdown and model spread (5), converts them to an upper bound (6), and decides (7). An admitted job runs either through a local CUDA worker or as a Kubernetes Job (8). Measured outcomes are written to the run history and the dashboard (9) and become future history.
+
+\textbf{Kubernetes integration.} The cluster is a three-node \texttt{kind} cluster (one control plane, two GPU workers) on WSL2. Under WSL2 every container sees both host GPUs through \texttt{/dev/dxg}, so the device plugin over-advertises two GPUs per worker. We enforce one physical GPU per worker in three ways: each worker carries a \texttt{cc-gpu/gpu-slot} label (0 or 1); the node's CDI specification pins \texttt{CUDA\_VISIBLE\_DEVICES} to that GPU's UUID; and \texttt{CCKubeScheduler} caps each slot at one active Pod with an in-memory reservation lock. Jobs are created with \texttt{schedulerName: cc-gpu-scheduler}. Each scheduling cycle (1\,s) lists nodes and Pods, fetches GPU telemetry, filters nodes (readiness, taints, selectors, CPU/RAM, GPU), scores candidates with the uncertainty-aware engine, and then either binds the Pod (\textsc{Admit}), keeps it Pending in a FIFO queue (\textsc{Queue}), or annotates it and emits a warning event (\textsc{Reject}). The control plane is a Python \texttt{ThreadingHTTPServer} REST API with a web dashboard.
+
+%=====================================================================
+\section{Methodology and Algorithm}
+\label{sec:method}
+
+\subsection{Step 1: Pre-launch characterisation}
+For each candidate GPU we build 36 numeric features in seven groups (Table~\ref{tab:features}). Every feature is available before launch; historical features use strict as-of filtering ($\text{record\_ts}<t$).
+
+\begin{table}[t]
+\centering
+\caption{The 36 pre-launch features}
+\label{tab:features}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.2cm}cL{5.1cm}@{}}
+\toprule
+\textbf{Group} & \textbf{\#} & \textbf{Examples}\\
+\midrule
+Workload identity & 7 & category code, six one-hot type flags\\
+Workload demand & 5 & compute \& memory-BW intensity, training flag, work scale, VRAM request\\
+Live GPU telemetry & 6 & utilisation, memory util., VRAM used/free, power, temperature\\
+Concurrency & 2 & concurrent count, is\_colocated\\
+Co-runner pressure & 3 & co-runner VRAM, compute and memory-BW sums\\
+Interactions & 5 & 3 cross terms, VRAM request-to-free ratio, GPU index\\
+Causal history & 8 & hist.\ utilisation, VRAM pressure, power, temp., arrival rate, co-location freq., slowdown, availability\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Step 2: Slowdown prediction}
+The target is the workload-normalised slowdown
+\begin{equation}
+y=\frac{\text{observed p95 (ms)}}{\text{isolated p95 (ms)}},
+\end{equation}
+which is near 1 for isolated-like behaviour and above 1 under contention. Predicting a ratio lets one model serve workloads whose absolute latencies differ by two orders of magnitude. We trained four candidates on 100 training rows: a hand-designed heuristic baseline, Ridge regression ($\alpha=5$), a Random Forest (45 trees, depth 6, min.\ leaf 3, feature fraction 0.65, seed 42)~\cite{breiman} and gradient-boosted trees (45 estimators, learning rate 0.08, depth 3). For an input $x$ the Random Forest returns the mean of its trees, $\hat y(x)$, and their standard deviation, $\hat\sigma(x)$, which we use as a local difficulty signal.
+
+\subsection{Step 3: Locally weighted split conformal bound}
+On the $n_{\text{cal}}=44$ calibration rows we compute normalised non-conformity scores
+\begin{equation}
+R_i=\frac{|y_i-\hat y(x_i)|}{\max(0.05,\ \hat\sigma(x_i))}.
+\end{equation}
+The 0.05 floor prevents division by a near-zero spread. The conformal quantile $q$ is the empirical quantile of $\{R_i\}$ at level $\min\!\big(1,(1-\alpha)(1+1/n_{\text{cal}})\big)$. At $\alpha=0.10$ this gives $q=1.511$ (the unweighted quantile on raw residuals is 0.614). The upper p95 latency bound for a new placement is
+\begin{equation}
+U(w,g)=\text{iso\_p95}(w)\cdot\big[\hat y(x)+q\cdot\max(0.05,\hat\sigma(x))\big].
+\label{eq:U}
+\end{equation}
+Because the margin scales with $\hat\sigma(x)$, the bound widens where trees disagree and tightens where they agree.
+
+\subsection{Step 4: Causal history weighting}
+Each GPU's historical features blend three windows,
+\begin{equation}
+H=0.5\,H_{24\text{h}}+0.3\,H_{7\text{d}}+0.2\,H_{30\text{d}},
+\end{equation}
+renormalising the weights when a window has no data. A bounded history risk score combines historical slowdown $s$, availability $a$ and co-location frequency $c$:
+\begin{equation}
+h=\operatorname{clip}\big(0.08\max(0,s-1)+0.06(1-a)+0.04c,\ 0,\ 0.25\big).
+\end{equation}
+
+\subsection{Step 5: Admission and ranking}
+Algorithm~\ref{alg:adm} gives the decision procedure. Candidates must have free VRAM of at least the request plus 512\,MiB, and the current policy allows one job per GPU. Feasible candidates are ranked by $\text{score}=U\,(1+0.25\,h)$, with ties broken by uncertainty tier, utilisation and free VRAM. The ranking formula is a hand-set heuristic, not a learned objective. A fourth outcome, \textsc{Reconsider\_Other\_GPU}, flags a feasible GPU when another has lower risk. When no SLO is given, the best-ranked feasible GPU is admitted.
+
+\begin{algorithm}[t]
+\caption{Uncertainty-aware admission (per request)}
+\label{alg:adm}
+\small
+\begin{algorithmic}[1]
+\Require request $w$ (type, params, $v_w$, SLO $s_w$), GPUs $G$, time $t$
+\State $G_f\gets\{g\in G:\ \text{free}_g\ge v_w+512\,\text{MiB},\ \text{active}_g=0\}$
+\ForAll{$g\in G$}
+  \State $x\gets\textsc{Features}(w,\ x_g,\ C_g,\ H_g(t))$ \Comment{36 features}
+  \State $(\hat y,\hat\sigma)\gets\textsc{RF}(x)$;\ \ $U_g\gets$ Eq.~(\ref{eq:U})
+  \State $\text{score}_g\gets U_g\,(1+0.25\,h_g)$
+\EndFor
+\If{$G_f\neq\emptyset$ \textbf{and} $\min_{g\in G_f}U_g\le s_w$}
+  \State \Return \textsc{Admit}$(\arg\min_{g\in G_f}\text{score}_g)$
+\ElsIf{$U^{\text{iso}}(w)\le s_w$} \Comment{an isolated slot would meet SLO}
+  \State \Return \textsc{Queue}
+\Else
+  \State \Return \textsc{Reject}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+%=====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+\textbf{Testbed.} One workstation with $2\times$ NVIDIA RTX~4500~Ada (24{,}570\,MiB each, SM~8.9), driver 582.16, CUDA 13.0, WSL2 Ubuntu 24.04, Python 3.12 and PyTorch 2.11+cu128. Kubernetes runs as \texttt{kind} v0.32 (Kubernetes v1.36) with NVIDIA device plugin v0.17.
+
+\textbf{Workloads.} Six runnable families: FP16 matrix multiplication, ResNet-18 inference ($224\times224$), MNIST-style CNN training, a six-layer FP16 Transformer encoder, FP16 LLM prefill and KV-cache decode, and an FP32 memory-bandwidth sweep. ResNet-18 and MNIST run in benchmark mode (random weights, synthetic inputs) when pretrained weights or dataset files are absent. A seventh type, DistilBERT, needs cached weights and was not runnable.
+
+\textbf{Dataset.} Table~\ref{tab:dataset} summarises dataset v2. Runs cover isolated, distributed (one job per GPU), simultaneous two-way, staggered two-way and three-way co-location. The split is grouped by scenario and stratified by regime, so related runs never appear in both training and test.
+
+\begin{table}[t]
+\centering
+\caption{Dataset v2 (measured on real GPUs)}
+\label{tab:dataset}
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Real CUDA executions & 182\\
+Telemetry samples & 2{,}492\\
+Workload families / profiles & 6 / 12\\
+Pre-launch features & 36\\
+Train / calibration / test (scenario-grouped) & 100 / 44 / 38\\
+Runs per regime: iso./dist./stagg./2-way/3-way & 48/24/36/68/6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Policies.} (1) \emph{K8s default}: node resource fit; (2) \emph{GPU availability}: lowest instantaneous utilisation; (3) \emph{Heuristic}: hand-set utilisation and active-job rules; (4) \emph{Prediction-only}: admits when the point estimate $\text{iso\_p95}\cdot\hat y\le s_w$; (5) \emph{Uncertainty-aware} (ours): Algorithm~\ref{alg:adm}.
+
+\textbf{Evaluation protocols.} We use three protocols and keep them separate:
+\begin{itemize}
+\item \emph{Offline trace replay\simmark} (38 requests per policy). Outcomes come from measured runs in the test split, but GPU utilisation is fixed (88\% co-located, 62\% otherwise), queue delay is assumed, and queued requests are never executed. SLOs are set at $1.25\times$, $1.65\times$, $2.25\times$ and $0.80\times$ the isolated p95 in rotation, so 9 of 38 requests (the $0.80\times$ cases) are infeasible by design. \textbf{All replay results are simulated} and are marked \dag.
+\item \emph{Live dual-GPU run} (real hardware). Five cases per trial, two trials, 10 requests per policy: a matrix job with a tight 1.85\,ms SLO, a Transformer job with a 3.5\,ms SLO, a matrix job with an infeasible 0.4\,ms SLO, and ResNet-18 (8\,ms) and LLM (28\,ms) jobs on a saturated cluster.
+\item \emph{Kubernetes end-to-end run} on 13~Dec~2026: seven Jobs through \texttt{CCKubeScheduler}. The cluster has been offline since; later Kubernetes checks use mocked integration tests (28/28 unit and API tests pass).
+\end{itemize}
+
+\textbf{Metrics.} Slowdown MAE/RMSE/MAPE/$R^2$, latency MAE (ms), empirical coverage and mean interval width, admit/queue/reject counts, SLO violations among admitted jobs, \textbf{goodput} (requests whose SLO was met divided by all requests), mean measured p95, GPU utilisation, queue delay and decision overhead. We report 95\% Wilson intervals for proportions and bootstrap intervals (5{,}000 resamples) for means.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Interference is real and large}
+Fig.~\ref{fig:regime} shows the slowdown distribution per regime. Isolated runs centre on 1.00 (95\% CI 0.97--1.03). Simultaneous two-way co-location gives a mean slowdown of $1.91\times$ (CI 1.77--2.06, $n=68$), with 75\% of runs above $1.5\times$; three-way co-location gives $2.62\times$ (CI 1.71--3.50, $n=6$) and a maximum of $3.76\times$. A Mann--Whitney test of two-way versus isolated gives $z=7.32$, $p<10^{-12}$, with a common-language effect size of 0.90 (Cohen's $d=1.96$). Running jobs on separate GPUs is close to isolated ($1.07\times$), but not always: the Transformer showed $1.91\times$ in the distributed regime ($n=2$), which suggests contention on the shared host (PCIe, CPU) as well. No run approached the 24\,GB VRAM limit (peak 3{,}072\,MiB), so a resource-fit scheduler would have admitted every one of these placements.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_slowdown_regime.pdf}
+\caption{Measured p95 slowdown per placement regime (182 runs). Dots are runs; black markers are means with 95\% bootstrap CIs.}
+\label{fig:regime}
+\end{figure}
+
+Fig.~\ref{fig:heat} breaks the effect down by workload. ResNet-18 and the memory sweep are the most sensitive ($2.45\times$ and $2.22\times$ in two-way co-location; $3.67\times$ and $3.24\times$ in three-way), while MNIST training is the least ($1.16\times$). The controlled campaign of 13~Dec (Fig.~\ref{fig:campaign}, five repetitions per scenario) confirms the effect with low variance: co-locating the matrix and memory jobs on one GPU raised matrix p95 from 1.43 to 3.33\,ms ($2.32\times$) and memory-sweep p95 from 24.8 to 56.9\,ms ($2.29\times$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_slowdown_heatmap.pdf}
+\caption{Mean p95 slowdown by workload and regime. Dashes mark combinations that were not run.}
+\label{fig:heat}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_campaign_colocation.pdf}
+\caption{Controlled campaign (13 Dec, $n=5$ per bar, error bars = 1 s.d.): the same jobs alone or on another GPU versus co-located on one GPU.}
+\label{fig:campaign}
+\end{figure}
+
+\subsection{Prediction accuracy}
+Table~\ref{tab:models} and Fig.~\ref{fig:models} compare the four predictors on the 38 held-out rows. The Random Forest is best on every slowdown-ratio metric (MAE 0.316, RMSE 0.465, MAPE 25.1\%, $R^2=0.442$) and is the deployed model. However, the simple heuristic has the lowest error in milliseconds (latency MAE 1.97 vs.\ 2.38\,ms; RMSE 3.30 vs.\ 4.65\,ms), because a ratio error costs more milliseconds on slow workloads: in the exported test points, the Random Forest's mean absolute error is 3.5\,ms for ResNet-18 and 3.1\,ms for the memory sweep but only 0.11\,ms for matrix jobs. An $R^2$ of 0.44 also means that more than half of the slowdown variance is unexplained; this is the motivation for wrapping predictions in an uncertainty bound rather than trusting the point estimate.
+
+\begin{table}[t]
+\centering
+\caption{Held-out model comparison ($n=38$)}
+\label{tab:models}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Slowdown ratio}} & \multicolumn{2}{c}{\textbf{Latency (ms)}}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+\textbf{Model} & MAE & RMSE & MAPE & $R^2$ & MAE & RMSE\\
+\midrule
+Heuristic & 0.372 & 0.533 & 29.1\% & 0.266 & \textbf{1.97} & \textbf{3.30}\\
+Ridge & 0.408 & 0.531 & 33.5\% & 0.271 & 2.96 & 4.83\\
+Random Forest & \textbf{0.316} & \textbf{0.465} & \textbf{25.1\%} & \textbf{0.442} & 2.38 & 4.65\\
+Grad.\ boosting & 0.403 & 0.627 & 31.8\% & $-0.016$ & 3.04 & 6.30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_model_comparison.pdf}
+\caption{Model error on the held-out set. The best model per metric is highlighted: the Random Forest wins on slowdown ratio, the heuristic on milliseconds.}
+\label{fig:models}
+\end{figure}
+
+Fig.~\ref{fig:avp} plots predicted against measured p95 for the 30 test points exported by the evaluation. On a log scale the correlation is high ($r=0.99$) because latencies span 0.2--60\,ms, but only 60\% of predictions fall within $\pm20\%$ of the measured value. The most important features (Fig.~\ref{fig:fi}) are co-runner properties: co-runner VRAM (0.30), co-runner compute (0.11), the compute$\times$memory-bandwidth interaction (0.11) and co-runner memory bandwidth (0.07). The model therefore learns mainly \emph{who} the job shares a GPU with.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\columnwidth]{fig_pred_vs_actual.pdf}
+\caption{Random Forest predicted vs.\ measured p95 on the test set (log scale). Dashed line: $y=x$.}
+\label{fig:avp}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_feature_importance.pdf}
+\caption{Top-10 Random Forest feature importances. Co-runner features dominate.}
+\label{fig:fi}
+\end{figure}
+
+\subsection{Uncertainty calibration and workload shift}
+Table~\ref{tab:conf} and Fig.~\ref{fig:conf} report test-set coverage. The locally weighted bound meets each target within sampling error (94.7\% at 95\%, 92.1\% at 90\%, 81.6\% at 80\%) and is narrower than standard conformal at every level. Standard conformal under-covers at 90\% (78.9\%). Coverage is not uniform across regimes: at 90\% it is 100\% for isolated, distributed and two-way runs, but only 62.5\% for staggered co-location ($n=8$).
+
+\begin{table}[t]
+\centering
+\caption{Test-set conformal calibration ($n=38$)}
+\label{tab:conf}
+\footnotesize
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Locally weighted (ours)}} & \multicolumn{2}{c}{\textbf{Standard}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Target} & Coverage & Width & Coverage & Width\\
+\midrule
+95\% & 94.7\% & 1.223 & 89.5\% & 1.620\\
+90\% & 92.1\% & 1.172 & 78.9\% & 1.203\\
+80\% & 81.6\% & 0.895 & 76.3\% & 0.998\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_conformal_coverage.pdf}
+\caption{Empirical coverage (left; black line = target) and mean interval width in slowdown units (right).}
+\label{fig:conf}
+\end{figure}
+
+The coverage guarantee assumes that test data resembles calibration data. Under leave-one-workload-type-out evaluation (Fig.~\ref{fig:shift}) it breaks for three of six families: ResNet-18 drops to 58.8\%, the Transformer to 81.8\% and matrix multiplication to 87.5\%. An unseen workload type is therefore the main risk to the safety claim.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_workload_shift.pdf}
+\caption{Coverage at a 90\% target when each workload family is held out of training (red: below target).}
+\label{fig:shift}
+\end{figure}
+
+\subsection{History-window ablation}
+Table~\ref{tab:hist} compares six window weightings over 183 runs with prior history. Slowdown error barely changes (MAE 0.613--0.622). SLO-risk detection accuracy, measured on only 12 runs with SLO outcomes, is highest for recent-only (83.3\%); the balanced 50/30/20 setting we deploy scores 75.0\%. With $n=12$ these differences are one or two runs and are not statistically meaningful.
+
+\begin{table}[t]
+\centering
+\caption{History-window weighting ablation}
+\label{tab:hist}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Weights (24h/7d/30d)} & \textbf{MAE} & \textbf{RMSE} & \textbf{SLO acc.\ ($n{=}12$)}\\
+\midrule
+Recent only (100/0/0) & 0.622 & 0.746 & 83.3\%\\
+Weekly only (0/100/0) & 0.613 & 0.737 & 66.7\%\\
+Monthly only (0/0/100) & 0.613 & 0.737 & 66.7\%\\
+\textbf{Balanced (50/30/20)} & 0.616 & 0.739 & 75.0\%\\
+Recency (70/20/10) & 0.618 & 0.741 & 75.0\%\\
+Uniform (34/33/33) & 0.615 & 0.738 & 75.0\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{fig_offline_outcomes.pdf}\\[-1pt]
+{\footnotesize (a) Offline trace replay, 38 requests per policy (simulated\simmark)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{fig_live_outcomes.pdf}\\[-1pt]
+{\footnotesize (b) Live dual-GPU run, 10 requests per policy (real hardware)}
+\end{minipage}
+\caption{Outcome of every request under each policy. Green is goodput (SLO met). The selective policies remove violations (red) by queueing (yellow) and rejecting (grey) requests, including feasible ones.}
+\label{fig:outcomes}
+\end{figure*}
+
+\subsection{Policy comparison: offline trace replay (simulated)}
+Table~\ref{tab:offline} and Fig.~\ref{fig:outcomes}(a) show the replay. The three resource-fit baselines admit everything and violate 42--68\% of SLOs. Prediction-only and uncertainty-aware admit far fewer requests and have no violations among those they admit. Goodput tells the other half of the story: GPU-availability and heuristic meet 22 of 38 SLOs, while the uncertainty-aware policy meets 9. Since 9 requests are infeasible by design, the best achievable goodput is 29/38. The lower mean p95 of the selective policies (7.0 vs.\ 13.2--17.8\,ms) mostly reflects \emph{which} jobs they admit, not faster execution.
+
+\begin{table}[t]
+\centering
+\caption{Offline trace replay, 38 requests per policy\simmark}
+\label{tab:offline}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Policy} & \textbf{A/Q/R} & \makecell{\textbf{Viol./}\\\textbf{admitted}} & \makecell{\textbf{Goodput}\\(95\% CI)} & \makecell{\textbf{p95}\\(ms)} & \makecell{\textbf{Queue}\\(s)}\\
+\midrule
+K8s default & 38/0/0 & 26 (68.4\%) & 12/38 (.19--.47) & 17.80 & 0\\
+GPU avail. & 38/0/0 & 16 (42.1\%) & 22/38 (.42--.72) & 13.23 & 0\\
+Heuristic & 38/0/0 & 16 (42.1\%) & 22/38 (.42--.72) & 13.23 & 0\\
+Pred.-only & 11/8/19 & 0 (0\%) & 11/38 (.17--.45) & 9.43 & 1.06\\
+\textbf{Unc.-aware} & 9/10/19 & 0 (0\%) & 9/38 (.13--.39) & 7.00 & 1.25\\
+\bottomrule
+\multicolumn{6}{@{}p{0.95\columnwidth}@{}}{\scriptsize \dag Simulated: GPU utilisation fixed at 88\%/62\%, queue delay assumed, queued requests never run; 9/38 SLOs infeasible by design. Decision overhead 7.9--8.1\,ms for all policies.}
+\end{tabular}
+\end{table}
+
+
+
+\subsection{Policy comparison: live dual-GPU run (real hardware)}
+Table~\ref{tab:live} and Fig.~\ref{fig:outcomes}(b) report the live run. The uncertainty-aware policy had no SLO violations among admitted jobs, against 40\% for the three baselines and 50\% for prediction-only. This result rests on only 2 admitted requests, and its 95\% Wilson interval is 0--66\%, which overlaps every baseline. Goodput was 2/10 for our policy versus 6/10 for each resource-fit baseline. GPU utilisation during admitted runs (9.8\%) and mean p95 (1.54\,ms) are low because only the light Transformer job was admitted.
+
+\begin{table}[t]
+\centering
+\caption{Live dual-GPU run (2 trials $\times$ 5 cases = 10 requests per policy)}
+\label{tab:live}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Policy} & \textbf{A/Q/R} & \makecell{\textbf{Viol./adm.}\\(95\% CI)} & \makecell{\textbf{Goodput}\\(95\% CI)} & \makecell{\textbf{p95}\\(ms)} & \makecell{\textbf{GPU}\\\textbf{util.}}\\
+\midrule
+K8s default & 10/0/0 & 4/10 (.17--.69) & 6/10 (.31--.83) & 6.99 & 57.0\%\\
+GPU avail. & 10/0/0 & 4/10 (.17--.69) & 6/10 (.31--.83) & 6.98 & 56.6\%\\
+Heuristic & 10/0/0 & 4/10 (.17--.69) & 6/10 (.31--.83) & 6.82 & 58.3\%\\
+Pred.-only & 4/2/4 & 2/4 (.15--.85) & 2/10 (.06--.51) & 5.20 & 47.7\%\\
+\textbf{Unc.-aware} & 2/4/4 & 0/2 (0--.66) & 2/10 (.06--.51) & 1.54 & 9.8\%\\
+\bottomrule
+\multicolumn{6}{@{}p{0.95\columnwidth}@{}}{\scriptsize Mean queue delay: 1.0\,s (pred.-only), 2.0\,s (ours), 0 otherwise. Decision overhead 8.5--8.8\,ms. Queued jobs were not executed within the trial.}
+\end{tabular}
+\end{table}
+
+
+
+Table~\ref{tab:cases} shows why, case by case (decisions were identical in both trials). Our policy is right on two cases that every baseline got wrong: it rejected the infeasible 0.4\,ms SLO and queued the saturated ResNet-18 job, whose measured p95 (9.0\,ms) broke its 8\,ms SLO under all baselines. It is wrong on two cases that the baselines met: it rejected the 1.85\,ms matrix job (measured 1.43--1.45\,ms) and queued the 28\,ms LLM job (measured 20--22\,ms). In both, the \emph{point} prediction was already too high (1.87\,ms and 34.2--34.8\,ms), so prediction-only made the same mistakes; the conformal margin ($U=2.68$ and 47.4--47.9\,ms) only widened the gap. The main cause of lost goodput is therefore predictor over-estimation on these profiles, compounded by a conservative bound.
+
+\begin{table}[t]
+\centering
+\caption{Live run, per case (both trials gave the same decisions)}
+\label{tab:cases}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Case} & \makecell{\textbf{SLO}\\(ms)} & \makecell{\textbf{Meas.}\\\textbf{p95}$^a$} & \makecell{\textbf{Pred./}\\$U$ (ms)} & \makecell{\textbf{Base-}\\\textbf{lines}} & \makecell{\textbf{Pred.-}\\\textbf{only}} & \textbf{Ours}\\
+\midrule
+Matrix, tight & 1.85 & 1.44 & 1.87 / 2.68 & met & Rej.\ \textcolor{red!70!black}{$\times$} & Rej.\ \textcolor{red!70!black}{$\times$}\\
+Transformer & 3.50 & 1.23--1.54 & 2.19 / 3.14 & met & met & met\\
+Matrix, infeasible & 0.40 & 1.45 & 1.87 / 2.68 & viol. & Rej.\ \checkmark & Rej.\ \checkmark\\
+ResNet-18, sat. & 8.00 & 9.01 & 7.53 / 11.09 & viol. & viol. & Queue \checkmark\\
+LLM, sat. & 28.0 & 21.0--21.7 & 34.2 / 47.4 & met & Queue \textcolor{red!70!black}{$\times$} & Queue \textcolor{red!70!black}{$\times$}\\
+\bottomrule
+\multicolumn{7}{@{}p{0.97\columnwidth}@{}}{\scriptsize $^a$Measured under the baselines (mean of the two trials). \checkmark: correct protective decision; $\times$: feasible request not served.}
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:tradeoff} places every policy on one plane: violation rate among admitted jobs against goodput. No policy reaches the ideal top-left corner. The selective policies move left (safer) but down (less work done); the resource-fit baselines sit up and to the right.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_tradeoff.pdf}
+\caption{Safety--goodput trade-off. Circles: live run; squares: simulated replay. Ideal policies sit top-left.}
+\label{fig:tradeoff}
+\end{figure}
+
+\subsection{Kubernetes end-to-end validation}
+Table~\ref{tab:k8s} lists the seven Jobs submitted through \texttt{CCKubeScheduler} on 13~Dec. Two concurrent matrix Jobs were bound to different workers and confirmed on different physical GPU UUIDs; a third Job was held Pending while both slots were busy and was bound when one freed; a tight-SLO Job was rejected and never bound; and a failing container was detected. Predictions for the matrix, ResNet and memory Jobs fell inside their 90\% intervals or under their SLO. The MNIST training Job measured 83.3\,ms against a 1.57\,ms prediction, because its first-step timing in the container differs from the dataset profile; the dashboard correctly flagged an SLO violation, and this outlier is still under investigation.
+
+\begin{table}[t]
+\centering
+\caption{Kubernetes end-to-end run (13 Dec 2026, 7 Jobs)}
+\label{tab:k8s}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Job} & \textbf{Node / GPU} & \textbf{Pred.\ [90\% CI] (ms)} & \textbf{Outcome}\\
+\midrule
+Matrix B & worker / 0 & 1.44 [1.12, 1.76] & 1.43\,ms, in CI\\
+Matrix A & worker2 / 1 & 1.41 [1.30, 1.51] & 1.44\,ms, in CI\\
+ResNet (queued) & worker2 / 1 & 7.59 [7.02, 8.16] & 6.25\,ms, SLO 20 met\\
+MNIST train & worker / 0 & 1.57 [1.18, 1.95] & 83.3\,ms, SLO violated\\
+Memory sweep & worker2 / 1 & 16.86 [13.90, 19.83] & 11.96\,ms, SLO 20 met\\
+Tight SLO & -- & $U=1.52>0.05$ & Rejected, never bound\\
+Bad workload & worker2 / 1 & -- & Failure detected\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Discussion and Limitations}
+\label{sec:disc}
+\textbf{What the evidence supports.} Co-location interference on this hardware is large and statistically clear. A Random Forest on co-runner features predicts slowdown better than linear or boosted alternatives, and the locally weighted conformal bound is calibrated in distribution. The scheduler integrates with Kubernetes and enforces physical GPU exclusivity.
+
+\textbf{What it does not yet support.} We cannot claim that the uncertainty-aware policy is better overall. Its zero-violation result rests on 2 live admissions, with an interval that overlaps the baselines, and it served fewer feasible requests than simple resource-fit policies. A policy that rejects everything would also show zero violations, so violation rate must always be read together with goodput.
+
+\textbf{Threats to validity.}
+\begin{itemize}
+\item \emph{Sample size}: 38 test rows, 10 live requests per policy, 12 runs with SLO outcomes for the history ablation.
+\item \emph{Simulation}: offline replay fixes GPU utilisation and queue delay and never runs queued requests.
+\item \emph{Distribution shift}: coverage falls to 58.8\% for an unseen workload family.
+\item \emph{Hardware scope}: one workstation with two identical GPUs; the two Kubernetes workers are logical nodes on the same host, and the current policy runs one job per GPU.
+\item \emph{Benchmark workloads}: ResNet-18 and MNIST run with random weights and synthetic data; DistilBERT was not runnable.
+\item \emph{Kubernetes}: the live cluster run covers 7 Jobs on one day; later checks are mocked tests.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion and Future Work}
+\label{sec:concl}
+We built an end-to-end, interference-aware GPU cluster scheduler that combines 36 pre-launch features, Random Forest slowdown prediction, locally weighted split conformal bounds, causal history and SLO-driven admission, with local-CUDA and Kubernetes execution paths. Measured on two RTX~4500~Ada GPUs with 182 real CUDA runs, the system showed that co-location roughly doubles p95 latency, that the learned predictor and calibrated bound work in distribution, and that bound-based admission removes SLO violations among admitted jobs (0\% vs.\ 40--50\% live). It also showed the cost: goodput fell from 6/10 to 2/10, mainly because the predictor over-estimated latency on two feasible requests. Safety alone is not enough; a useful scheduler must also admit feasible work, and its bound must hold when workloads change.
+
+\textbf{Future work.}
+\begin{enumerate}
+\item \emph{Goodput-aware admission}: tune $\alpha$ per SLO tier, correct predictor bias per workload profile, and admit when the point estimate is safe and the bound is close.
+\item \emph{Robustness to shift}: out-of-distribution detection and adaptive or online conformal recalibration.
+\item \emph{Larger live study}: more trials with confidence intervals, real GPU state in replay, and queued jobs that actually run.
+\item \emph{Kubernetes at scale}: re-run the live cluster; evaluate Dynamic Resource Allocation and MPS-based sharing.
+\item \emph{Heterogeneous GPUs}: add a different GPU model to test how the model generalises.
+\end{enumerate}
+
+%=====================================================================
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{amaral17} M.~Amaral, J.~Polo, D.~Carrera, S.~Seelam, and M.~Steinder, ``Topology-aware GPU scheduling for learning workloads in cloud environments,'' in \emph{Proc.\ Int.\ Conf.\ High Performance Computing, Networking, Storage and Analysis (SC '17)}, ACM, 2017, doi: 10.1145/3126908.3126933.
+\bibitem{kubeknots} P.~Thinakaran, J.~R.~Gunasekaran, B.~Sharma, M.~T.~Kandemir, and C.~R.~Das, ``Kube-Knots: Resource harvesting through dynamic container orchestration in GPU-based datacenters,'' in \emph{Proc.\ IEEE Int.\ Conf.\ Cluster Computing (CLUSTER)}, 2019, pp.~1--13.
+\bibitem{schedtune} H.~Albahar, S.~Dongare, Y.~Du, N.~Zhao, A.~K.~Paul, and A.~R.~Butt, ``SchedTune: A heterogeneity-aware GPU scheduler for deep learning,'' in \emph{Proc.\ 22nd IEEE/ACM Int.\ Symp.\ Cluster, Cloud and Internet Computing (CCGrid)}, 2022.
+\bibitem{voda} T.-T.~Hsieh and C.-R.~Lee, ``Voda: A GPU scheduling platform for elastic deep learning in Kubernetes clusters,'' in \emph{Proc.\ IEEE Int.\ Conf.\ Cloud Engineering (IC2E)}, 2023, pp.~131--140, doi: 10.1109/IC2E59103.2023.00023.
+\bibitem{diktyo} J.~Santos, C.~Wang, T.~Wauters, and F.~De~Turck, ``Diktyo: Network-aware scheduling in container-based clouds,'' \emph{IEEE Trans.\ Netw.\ Serv.\ Manag.}, vol.~20, no.~4, 2023, doi: 10.1109/TNSM.2023.3271415.
+\bibitem{netmarks} \L.~Wojciechowski \emph{et al.}, ``NetMARKS: Network metrics-aware Kubernetes scheduler powered by service mesh,'' in \emph{Proc.\ IEEE INFOCOM}, 2021.
+\bibitem{ryu23} J.~Ryu and J.~Eo, ``Network contention-aware cluster scheduling with reinforcement learning,'' in \emph{Proc.\ 29th IEEE Int.\ Conf.\ Parallel and Distributed Systems (ICPADS)}, 2023, pp.~2742--2745; arXiv:2310.20209.
+\bibitem{gpulet} S.~Choi, S.~Lee, Y.~Kim, J.~Park, Y.~Kwon, and J.~Huh, ``Serving heterogeneous machine learning models on multi-GPU servers with spatio-temporal sharing,'' in \emph{Proc.\ USENIX ATC}, 2022.
+\bibitem{lucid} Q.~Hu, M.~Zhang, P.~Sun, Y.~Wen, and T.~Zhang, ``Lucid: A non-intrusive, scalable and interpretable scheduler for deep learning training jobs,'' in \emph{Proc.\ ACM ASPLOS}, 2023.
+\bibitem{usher} S.~S.~Shubha, H.~Shen, and A.~Iyer, ``USHER: Holistic interference avoidance for resource optimized ML inference,'' in \emph{Proc.\ USENIX OSDI}, 2024.
+\bibitem{lei2018} J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J.~Tibshirani, and L.~Wasserman, ``Distribution-free predictive inference for regression,'' \emph{J.\ Amer.\ Statist.\ Assoc.}, vol.~113, no.~523, pp.~1094--1111, 2018.
+\bibitem{angelopoulos} A.~N.~Angelopoulos and S.~Bates, ``A gentle introduction to conformal prediction and distribution-free uncertainty quantification,'' arXiv:2107.07511, 2021.
+\bibitem{breiman} L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45, no.~1, pp.~5--32, 2001.
+\bibitem{k8ssched} Kubernetes Documentation, ``Kubernetes scheduler'' and ``Scheduling framework,'' kubernetes.io, accessed Dec.\ 2026.
+\bibitem{k8sgpu} Kubernetes Documentation, ``Schedule GPUs,'' kubernetes.io, accessed Dec.\ 2026.
+\bibitem{nvdp} NVIDIA, ``NVIDIA device plugin for Kubernetes,'' github.com/NVIDIA/k8s-device-plugin, v0.17.
+\end{thebibliography}
+
+\end{document}

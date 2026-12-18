@@ -1,0 +1,6293 @@
+{
+  "timestamp": "2026-12-18T12:40:59+00:00",
+  "health": {
+    "telemetry_available": true,
+    "model_loaded": true,
+    "default_policy": "uncertainty_aware",
+    "k8s_connected": false,
+    "k8s_status_state": "disconnected",
+    "cluster_name": "kind-cc-gpu-cluster",
+    "scheduler_name": "cc-gpu-scheduler",
+    "scheduler_online": false,
+    "online_gpus": 2,
+    "available_gpu_slots": 2
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA RTX 4500 Ada Generation",
+      "utilization": 5.0,
+      "memory_utilization": 2.0,
+      "memory_total_mb": 24570,
+      "memory_used_mb": 1078,
+      "memory_free_mb": 23116,
+      "power_w": 7.23,
+      "temperature_c": 40,
+      "node": "local-host (GPU 0)",
+      "gpu_uuid": null,
+      "active_workloads": [],
+      "occupied": false
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA RTX 4500 Ada Generation",
+      "utilization": 0.0,
+      "memory_utilization": 0.0,
+      "memory_total_mb": 24570,
+      "memory_used_mb": 0,
+      "memory_free_mb": 24193,
+      "power_w": 23.25,
+      "temperature_c": 39,
+      "node": "local-host (GPU 1)",
+      "gpu_uuid": null,
+      "active_workloads": [],
+      "occupied": false
+    }
+  ],
+  "telemetry_series": [
+    {
+      "ts": "2026-12-18T12:38:56+00:00",
+      "label": "12:38:56",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.73,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.2,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:38:57+00:00",
+      "label": "12:38:57",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 14.0,
+          "memory_utilization": 6.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.62,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.12,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:38:58+00:00",
+      "label": "12:38:58",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.74,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.07,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:38:59+00:00",
+      "label": "12:38:59",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.72,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.14,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:00+00:00",
+      "label": "12:39:00",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.89,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.24,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:01+00:00",
+      "label": "12:39:01",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 10.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.83,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.17,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:02+00:00",
+      "label": "12:39:02",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.83,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.13,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:03+00:00",
+      "label": "12:39:03",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.87,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.28,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:04+00:00",
+      "label": "12:39:04",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.83,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.33,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:05+00:00",
+      "label": "12:39:05",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.77,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.27,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:06+00:00",
+      "label": "12:39:06",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 8.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.69,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.26,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:07+00:00",
+      "label": "12:39:07",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 6.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.94,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.3,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:08+00:00",
+      "label": "12:39:08",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 12.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.72,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.25,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:09+00:00",
+      "label": "12:39:09",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.72,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.22,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:10+00:00",
+      "label": "12:39:10",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 12.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.8,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.24,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:11+00:00",
+      "label": "12:39:11",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.88,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.14,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:12+00:00",
+      "label": "12:39:12",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.91,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.13,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:13+00:00",
+      "label": "12:39:13",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 5.01,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.2,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:14+00:00",
+      "label": "12:39:14",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 5.01,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.21,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:15+00:00",
+      "label": "12:39:15",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.71,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.18,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:16+00:00",
+      "label": "12:39:16",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 2.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.96,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.17,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:17+00:00",
+      "label": "12:39:17",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.89,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.16,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:18+00:00",
+      "label": "12:39:18",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.9,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.18,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:19+00:00",
+      "label": "12:39:19",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.85,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.16,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:20+00:00",
+      "label": "12:39:20",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.83,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.16,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:21+00:00",
+      "label": "12:39:21",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.93,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.2,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:22+00:00",
+      "label": "12:39:22",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.71,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.15,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:24+00:00",
+      "label": "12:39:24",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 7.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.86,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.19,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:25+00:00",
+      "label": "12:39:25",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.77,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.21,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:26+00:00",
+      "label": "12:39:26",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 8.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.89,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.16,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:27+00:00",
+      "label": "12:39:27",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.77,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.1,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:28+00:00",
+      "label": "12:39:28",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.69,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.12,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:29+00:00",
+      "label": "12:39:29",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.91,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.17,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:30+00:00",
+      "label": "12:39:30",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 5.09,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.21,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:31+00:00",
+      "label": "12:39:31",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.98,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.24,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:32+00:00",
+      "label": "12:39:32",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 6.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 5.13,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.2,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:33+00:00",
+      "label": "12:39:33",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 5.0,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.25,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:34+00:00",
+      "label": "12:39:34",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.9,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.36,
+          "temperature_c": 35,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:35+00:00",
+      "label": "12:39:35",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 6.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.85,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.32,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:36+00:00",
+      "label": "12:39:36",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.94,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.23,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:37+00:00",
+      "label": "12:39:37",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.81,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.11,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:38+00:00",
+      "label": "12:39:38",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.7,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.11,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:39+00:00",
+      "label": "12:39:39",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.93,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.12,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:40+00:00",
+      "label": "12:39:40",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 8.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 5.16,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.09,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:41+00:00",
+      "label": "12:39:41",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.72,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.03,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:42+00:00",
+      "label": "12:39:42",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.74,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 2.99,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:43+00:00",
+      "label": "12:39:43",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.75,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 2.97,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:44+00:00",
+      "label": "12:39:44",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 9.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.73,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.05,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:45+00:00",
+      "label": "12:39:45",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 9.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.65,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.12,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:46+00:00",
+      "label": "12:39:46",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.67,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.07,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:47+00:00",
+      "label": "12:39:47",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 8.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.63,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.12,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:48+00:00",
+      "label": "12:39:48",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 9.0,
+          "memory_utilization": 6.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.58,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.16,
+          "temperature_c": 35,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:49+00:00",
+      "label": "12:39:49",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1075,
+          "memory_free_mb": 23119,
+          "memory_total_mb": 24570,
+          "power_w": 4.64,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.06,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:50+00:00",
+      "label": "12:39:50",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 19.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.85,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.08,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:51+00:00",
+      "label": "12:39:51",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 5.12,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 8,
+          "memory_free_mb": 24185,
+          "memory_total_mb": 24570,
+          "power_w": 3.27,
+          "temperature_c": 36,
+          "active_job": "Auto-matrix-01-s101"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:52+00:00",
+      "label": "12:39:52",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 5.04,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 260,
+          "memory_free_mb": 23934,
+          "memory_total_mb": 24570,
+          "power_w": 46.31,
+          "temperature_c": 38,
+          "active_job": "Auto-matrix-01-s101"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:54+00:00",
+      "label": "12:39:54",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 11.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.92,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 30.9,
+          "temperature_c": 37,
+          "active_job": "Auto-resnet18-02-s101"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:55+00:00",
+      "label": "12:39:55",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 3.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.81,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 7.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 452,
+          "memory_free_mb": 23742,
+          "memory_total_mb": 24570,
+          "power_w": 30.02,
+          "temperature_c": 37,
+          "active_job": "Auto-resnet18-02-s101"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:56+00:00",
+      "label": "12:39:56",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 5.07,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 85.44,
+          "temperature_c": 41,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:57+00:00",
+      "label": "12:39:57",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 21.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.95,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 34.34,
+          "temperature_c": 38,
+          "active_job": "Auto-mnist_training-03-s101"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:58+00:00",
+      "label": "12:39:58",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 5.02,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 216,
+          "memory_free_mb": 23978,
+          "memory_total_mb": 24570,
+          "power_w": 30.89,
+          "temperature_c": 38,
+          "active_job": "Auto-mnist_training-03-s101"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:39:59+00:00",
+      "label": "12:39:59",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 7.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.74,
+          "temperature_c": 37,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 37.0,
+          "memory_utilization": 1.0,
+          "memory_used_mb": 290,
+          "memory_free_mb": 23904,
+          "memory_total_mb": 24570,
+          "power_w": 35.1,
+          "temperature_c": 38,
+          "active_job": "Auto-mnist_training-03-s101"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:00+00:00",
+      "label": "12:40:00",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 9.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.75,
+          "temperature_c": 37,
+          "active_job": "Auto-transformer_nlp-04-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 38.65,
+          "temperature_c": 40,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:01+00:00",
+      "label": "12:40:01",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 38.0,
+          "memory_utilization": 17.0,
+          "memory_used_mb": 1341,
+          "memory_free_mb": 22853,
+          "memory_total_mb": 24570,
+          "power_w": 50.11,
+          "temperature_c": 38,
+          "active_job": "Auto-transformer_nlp-04-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 23.88,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:02+00:00",
+      "label": "12:40:02",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 1.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 35.83,
+          "temperature_c": 39,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 12.14,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:03+00:00",
+      "label": "12:40:03",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 2.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 28.54,
+          "temperature_c": 39,
+          "active_job": "Auto-llm_inference-05-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 7.36,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:04+00:00",
+      "label": "12:40:04",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 30.0,
+          "memory_utilization": 1.0,
+          "memory_used_mb": 1339,
+          "memory_free_mb": 22855,
+          "memory_total_mb": 24570,
+          "power_w": 26.17,
+          "temperature_c": 39,
+          "active_job": "Auto-llm_inference-05-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 5.88,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:05+00:00",
+      "label": "12:40:05",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 1.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 28.88,
+          "temperature_c": 39,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 4.39,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:06+00:00",
+      "label": "12:40:06",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 4.0,
+          "memory_utilization": 2.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 20.32,
+          "temperature_c": 39,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.33,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:07+00:00",
+      "label": "12:40:07",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 4.0,
+          "memory_utilization": 2.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 8.58,
+          "temperature_c": 38,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.31,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:08+00:00",
+      "label": "12:40:08",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 9.0,
+          "memory_utilization": 17.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 6.89,
+          "temperature_c": 38,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.23,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:09+00:00",
+      "label": "12:40:09",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 9.0,
+          "memory_utilization": 12.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.91,
+          "temperature_c": 38,
+          "active_job": "Auto-matrix-07-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.27,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:10+00:00",
+      "label": "12:40:10",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 92.0,
+          "memory_utilization": 28.0,
+          "memory_used_mb": 3321,
+          "memory_free_mb": 20873,
+          "memory_total_mb": 24570,
+          "power_w": 118.95,
+          "temperature_c": 53,
+          "active_job": "Auto-matrix-07-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 4.59,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:11+00:00",
+      "label": "12:40:11",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 2.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 127.26,
+          "temperature_c": 42,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 4.03,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:12+00:00",
+      "label": "12:40:12",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 1.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 36.13,
+          "temperature_c": 41,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 4.0,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:13+00:00",
+      "label": "12:40:13",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 2.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 21.33,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.28,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:14+00:00",
+      "label": "12:40:14",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 3.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 15.47,
+          "temperature_c": 39,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.1,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:15+00:00",
+      "label": "12:40:15",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 5.0,
+          "memory_utilization": 2.0,
+          "memory_used_mb": 1091,
+          "memory_free_mb": 23103,
+          "memory_total_mb": 24570,
+          "power_w": 14.05,
+          "temperature_c": 39,
+          "active_job": "Auto-mnist_training-09-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.21,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:16+00:00",
+      "label": "12:40:16",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 36.0,
+          "memory_utilization": 7.0,
+          "memory_used_mb": 1387,
+          "memory_free_mb": 22807,
+          "memory_total_mb": 24570,
+          "power_w": 35.01,
+          "temperature_c": 41,
+          "active_job": "Auto-mnist_training-09-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.91,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:17+00:00",
+      "label": "12:40:17",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 1.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 44.66,
+          "temperature_c": 41,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.76,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:18+00:00",
+      "label": "12:40:18",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 22.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 2621,
+          "memory_free_mb": 21573,
+          "memory_total_mb": 24570,
+          "power_w": 34.04,
+          "temperature_c": 41,
+          "active_job": "Auto-transformer_nlp-10-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.87,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:19+00:00",
+      "label": "12:40:19",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 1.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 40.71,
+          "temperature_c": 41,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 4.41,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:20+00:00",
+      "label": "12:40:20",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 1.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 27.51,
+          "temperature_c": 41,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 4.32,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:21+00:00",
+      "label": "12:40:21",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 4.0,
+          "memory_utilization": 2.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 10.43,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 18.0,
+          "memory_utilization": 2.0,
+          "memory_used_mb": 2492,
+          "memory_free_mb": 21702,
+          "memory_total_mb": 24570,
+          "power_w": 6.42,
+          "temperature_c": 36,
+          "active_job": "Auto-llm_inference-11-s101"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:23+00:00",
+      "label": "12:40:23",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 4.0,
+          "memory_utilization": 2.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 7.2,
+          "temperature_c": 39,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 34.49,
+          "temperature_c": 38,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:24+00:00",
+      "label": "12:40:24",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 7.0,
+          "memory_utilization": 14.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 5.56,
+          "temperature_c": 39,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 30.26,
+          "temperature_c": 38,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:25+00:00",
+      "label": "12:40:25",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 83.0,
+          "memory_utilization": 62.0,
+          "memory_used_mb": 4373,
+          "memory_free_mb": 19821,
+          "memory_total_mb": 24570,
+          "power_w": 15.61,
+          "temperature_c": 41,
+          "active_job": "Auto-memory-12-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 23.82,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:26+00:00",
+      "label": "12:40:26",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 99.0,
+          "memory_utilization": 100.0,
+          "memory_used_mb": 4373,
+          "memory_free_mb": 19821,
+          "memory_total_mb": 24570,
+          "power_w": 90.61,
+          "temperature_c": 44,
+          "active_job": "Auto-memory-12-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 11.2,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:27+00:00",
+      "label": "12:40:27",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 99.0,
+          "memory_utilization": 100.0,
+          "memory_used_mb": 4373,
+          "memory_free_mb": 19821,
+          "memory_total_mb": 24570,
+          "power_w": 92.23,
+          "temperature_c": 45,
+          "active_job": "Auto-memory-12-s101"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 6.19,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:28+00:00",
+      "label": "12:40:28",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 1.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 41.51,
+          "temperature_c": 42,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.81,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:29+00:00",
+      "label": "12:40:29",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 1.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 33.25,
+          "temperature_c": 42,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.88,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:30+00:00",
+      "label": "12:40:30",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 1.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 15.89,
+          "temperature_c": 41,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.28,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:31+00:00",
+      "label": "12:40:31",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 2.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 14.94,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.21,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:32+00:00",
+      "label": "12:40:32",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 4.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 14.5,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.29,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:33+00:00",
+      "label": "12:40:33",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 6.0,
+          "memory_utilization": 2.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 8.61,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.28,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:34+00:00",
+      "label": "12:40:34",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 6.47,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.16,
+          "temperature_c": 36,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:35+00:00",
+      "label": "12:40:35",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 9.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 5.0,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 10,
+          "memory_free_mb": 24184,
+          "memory_total_mb": 24570,
+          "power_w": 3.37,
+          "temperature_c": 36,
+          "active_job": "Auto-memory-03-s42"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:36+00:00",
+      "label": "12:40:36",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 9.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.78,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 98.0,
+          "memory_utilization": 100.0,
+          "memory_used_mb": 1248,
+          "memory_free_mb": 22946,
+          "memory_total_mb": 24570,
+          "power_w": 80.24,
+          "temperature_c": 41,
+          "active_job": "Auto-memory-03-s42"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:37+00:00",
+      "label": "12:40:37",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 9.0,
+          "memory_utilization": 6.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.8,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 49.41,
+          "temperature_c": 39,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:38+00:00",
+      "label": "12:40:38",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 7.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.92,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 32.53,
+          "temperature_c": 39,
+          "active_job": "Auto-llm_inference-05-s42"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:39+00:00",
+      "label": "12:40:39",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 8.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.85,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 18.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 262,
+          "memory_free_mb": 23932,
+          "memory_total_mb": 24570,
+          "power_w": 33.14,
+          "temperature_c": 39,
+          "active_job": "Auto-llm_inference-05-s42"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:40+00:00",
+      "label": "12:40:40",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 5.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.9,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 30.52,
+          "temperature_c": 39,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:41+00:00",
+      "label": "12:40:41",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 14.0,
+          "memory_utilization": 6.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.82,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 30.51,
+          "temperature_c": 39,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:42+00:00",
+      "label": "12:40:42",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 9.0,
+          "memory_utilization": 7.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.76,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 9.61,
+          "temperature_c": 38,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:43+00:00",
+      "label": "12:40:43",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 8.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.67,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 6.91,
+          "temperature_c": 38,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:44+00:00",
+      "label": "12:40:44",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 6.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.76,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 3.73,
+          "temperature_c": 37,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:45+00:00",
+      "label": "12:40:45",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.97,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 9.0,
+          "memory_utilization": 1.0,
+          "memory_used_mb": 3296,
+          "memory_free_mb": 20898,
+          "memory_total_mb": 24570,
+          "power_w": 9.03,
+          "temperature_c": 38,
+          "active_job": "Auto-memory-12-s42"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:46+00:00",
+      "label": "12:40:46",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 9.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.69,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 99.0,
+          "memory_utilization": 100.0,
+          "memory_used_mb": 3296,
+          "memory_free_mb": 20898,
+          "memory_total_mb": 24570,
+          "power_w": 90.79,
+          "temperature_c": 42,
+          "active_job": "Auto-memory-12-s42"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:47+00:00",
+      "label": "12:40:47",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 10.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.91,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 99.0,
+          "memory_utilization": 100.0,
+          "memory_used_mb": 3296,
+          "memory_free_mb": 20898,
+          "memory_total_mb": 24570,
+          "power_w": 96.74,
+          "temperature_c": 43,
+          "active_job": "Auto-memory-12-s42"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:48+00:00",
+      "label": "12:40:48",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 8.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.78,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 41.64,
+          "temperature_c": 40,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:49+00:00",
+      "label": "12:40:49",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 8.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.81,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 34.11,
+          "temperature_c": 40,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:50+00:00",
+      "label": "12:40:50",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 13.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.78,
+          "temperature_c": 39,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 28.7,
+          "temperature_c": 39,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:52+00:00",
+      "label": "12:40:52",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 8.0,
+          "memory_utilization": 7.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.68,
+          "temperature_c": 39,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 22.64,
+          "temperature_c": 39,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:53+00:00",
+      "label": "12:40:53",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 11.0,
+          "memory_utilization": 4.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 4.79,
+          "temperature_c": 39,
+          "active_job": "Live-MNIST-Training-CNN"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 11.45,
+          "temperature_c": 38,
+          "active_job": "Live-TransformerNLP-FP16"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:54+00:00",
+      "label": "12:40:54",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 1.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1293,
+          "memory_free_mb": 22901,
+          "memory_total_mb": 24570,
+          "power_w": 15.58,
+          "temperature_c": 40,
+          "active_job": "Live-MNIST-Training-CNN"
+        },
+        {
+          "index": 1,
+          "utilization": 45.0,
+          "memory_utilization": 1.0,
+          "memory_used_mb": 264,
+          "memory_free_mb": 23930,
+          "memory_total_mb": 24570,
+          "power_w": 21.78,
+          "temperature_c": 39,
+          "active_job": "Live-TransformerNLP-FP16"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:55+00:00",
+      "label": "12:40:55",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 34.0,
+          "memory_utilization": 1.0,
+          "memory_used_mb": 1367,
+          "memory_free_mb": 22827,
+          "memory_total_mb": 24570,
+          "power_w": 40.91,
+          "temperature_c": 42,
+          "active_job": "Live-MNIST-Training-CNN"
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 33.78,
+          "temperature_c": 40,
+          "active_job": "Live-LLM-Autoregressive"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:56+00:00",
+      "label": "12:40:56",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 1.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 33.91,
+          "temperature_c": 41,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 27.0,
+          "memory_utilization": 6.0,
+          "memory_used_mb": 2000,
+          "memory_free_mb": 22194,
+          "memory_total_mb": 24570,
+          "power_w": 33.68,
+          "temperature_c": 40,
+          "active_job": "Live-LLM-Autoregressive"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:57+00:00",
+      "label": "12:40:57",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 4.0,
+          "memory_utilization": 2.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 13.27,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 34.33,
+          "temperature_c": 40,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:58+00:00",
+      "label": "12:40:58",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 5.0,
+          "memory_utilization": 2.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 7.71,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 30.58,
+          "temperature_c": 40,
+          "active_job": null
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-18T12:40:59+00:00",
+      "label": "12:40:59",
+      "gpus": [
+        {
+          "index": 0,
+          "utilization": 5.0,
+          "memory_utilization": 2.0,
+          "memory_used_mb": 1078,
+          "memory_free_mb": 23116,
+          "memory_total_mb": 24570,
+          "power_w": 7.23,
+          "temperature_c": 40,
+          "active_job": null
+        },
+        {
+          "index": 1,
+          "utilization": 0.0,
+          "memory_utilization": 0.0,
+          "memory_used_mb": 0,
+          "memory_free_mb": 24193,
+          "memory_total_mb": 24570,
+          "power_w": 23.25,
+          "temperature_c": 39,
+          "active_job": null
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "local-host (GPU 0)",
+      "role": "local-gpu",
+      "ready": true,
+      "gpu_slot": 0,
+      "gpu_model": "NVIDIA RTX 4500 Ada Generation",
+      "gpu_uuid": null,
+      "gpu_utilization_pct": 5.0,
+      "vram_used_mb": 1078,
+      "vram_total_mb": 24570,
+      "active_gpu_pods": [],
+      "available_gpu_slots": 1,
+      "telemetry_available": true
+    },
+    {
+      "name": "local-host (GPU 1)",
+      "role": "local-gpu",
+      "ready": true,
+      "gpu_slot": 1,
+      "gpu_model": "NVIDIA RTX 4500 Ada Generation",
+      "gpu_uuid": null,
+      "gpu_utilization_pct": 0.0,
+      "vram_used_mb": 0,
+      "vram_total_mb": 24570,
+      "active_gpu_pods": [],
+      "available_gpu_slots": 1,
+      "telemetry_available": true
+    }
+  ],
+  "pipeline": [
+    {
+      "source": "local",
+      "id": "2c9e14b72c",
+      "job_name": "2c9e14b72c",
+      "workload": "Live-LLM-Autoregressive",
+      "workload_type": "llm_inference",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "Live-LLM-Autoregressive"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "vram=2048 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "pred=None ms"
+        },
+        {
+          "stage": "QUEUED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "All GPUs with sufficient free VRAM are currently occupied by active application-managed workloads (one_active_job_per_physical_gpu)."
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:55+00:00",
+          "detail": "local-host GPU 1"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:55+00:00",
+          "detail": "Executing on GPU 1"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:57+00:00",
+          "detail": "p95=29.0519 ms"
+        }
+      ],
+      "admission_decision": "ADMIT",
+      "policy": "uncertainty_aware",
+      "node": "local-host",
+      "gpu_slot": 1,
+      "gpu_uuid": null,
+      "requested_vram_mb": 2048,
+      "peak_vram_mb": 1742.31,
+      "predicted_p95_ms": 28.8279,
+      "interval_lower_ms": 15.7696,
+      "interval_upper_ms": 41.8859,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 29.0519,
+      "slo_ms": 55.0,
+      "slo_violated": false,
+      "prediction_error_ms": 0.224,
+      "in_ci90": true,
+      "execution_duration_s": 0.5552,
+      "throughput": 1080.726,
+      "throughput_unit": "tokens/sec",
+      "created_at": "2026-12-18T12:40:52+00:00",
+      "reason": "Queue re-evaluation: uncertainty_aware admitted 'Live-LLM-Autoregressive' on GPU 1 (optimal candidate): pred p95=28.8279 ms, 90% CI=[15.7696, 41.8859] ms (uncertainty=HIGH, hist_risk=0.026, SLO=55.0 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "e7d0b6ebec",
+      "job_name": "e7d0b6ebec",
+      "workload": "Live-MNIST-Training-CNN",
+      "workload_type": "mnist_training",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "Live-MNIST-Training-CNN"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "vram=1024 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "pred=1.9751 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "ADMIT"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "local-host GPU 0"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "Executing on GPU 0"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:56+00:00",
+          "detail": "p95=1.4538 ms"
+        }
+      ],
+      "admission_decision": "ADMIT",
+      "policy": "uncertainty_aware",
+      "node": "local-host",
+      "gpu_slot": 0,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1024,
+      "peak_vram_mb": 34.3,
+      "predicted_p95_ms": 1.9751,
+      "interval_lower_ms": 0.9934,
+      "interval_upper_ms": 2.9569,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 1.4538,
+      "slo_ms": 10.0,
+      "slo_violated": false,
+      "prediction_error_ms": 0.5213,
+      "in_ci90": true,
+      "execution_duration_s": 1.2018,
+      "throughput": 20448.95,
+      "throughput_unit": "samples/sec",
+      "created_at": "2026-12-18T12:40:52+00:00",
+      "reason": "uncertainty_aware admitted 'Live-MNIST-Training-CNN' on GPU 0 (optimal candidate): pred p95=1.9751 ms, 90% CI=[0.9934, 2.9569] ms (uncertainty=HIGH, hist_risk=0.031, SLO=10.0 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "78481fe5a1",
+      "job_name": "78481fe5a1",
+      "workload": "Live-TransformerNLP-FP16",
+      "workload_type": "transformer_nlp",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "Live-TransformerNLP-FP16"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "vram=1536 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "pred=2.1861 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "ADMIT"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "local-host GPU 1"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:52+00:00",
+          "detail": "Executing on GPU 1"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:55+00:00",
+          "detail": "p95=1.7285 ms"
+        }
+      ],
+      "admission_decision": "ADMIT",
+      "policy": "uncertainty_aware",
+      "node": "local-host",
+      "gpu_slot": 1,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1536,
+      "peak_vram_mb": 1298.2,
+      "predicted_p95_ms": 2.1861,
+      "interval_lower_ms": 1.2189,
+      "interval_upper_ms": 3.1533,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 1.7285,
+      "slo_ms": 10.0,
+      "slo_violated": false,
+      "prediction_error_ms": 0.4576,
+      "in_ci90": true,
+      "execution_duration_s": 0.1316,
+      "throughput": 7297.4,
+      "throughput_unit": "samples/sec",
+      "created_at": "2026-12-18T12:40:52+00:00",
+      "reason": "uncertainty_aware admitted 'Live-TransformerNLP-FP16' on GPU 1 (optimal candidate): pred p95=2.1861 ms, 90% CI=[1.2189, 3.1533] ms (uncertainty=HIGH, hist_risk=0.026, SLO=10.0 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "4eacde60c3",
+      "job_name": "4eacde60c3",
+      "workload": "Auto-memory-12-s42",
+      "workload_type": "memory",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:44+00:00",
+          "detail": "Auto-memory-12-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:44+00:00",
+          "detail": "vram=3328 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:44+00:00",
+          "detail": "pred=32.6624 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:44+00:00",
+          "detail": "ADMIT"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:44+00:00",
+          "detail": "local-host GPU 1"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:44+00:00",
+          "detail": "Executing on GPU 1"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:48+00:00",
+          "detail": "p95=23.6595 ms"
+        }
+      ],
+      "admission_decision": "ADMIT",
+      "policy": "uncertainty_aware",
+      "node": "local-host",
+      "gpu_slot": 1,
+      "gpu_uuid": null,
+      "requested_vram_mb": 3328,
+      "peak_vram_mb": 3072.0,
+      "predicted_p95_ms": 32.6624,
+      "interval_lower_ms": 16.2397,
+      "interval_upper_ms": 49.085,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 23.6595,
+      "slo_ms": 55.06,
+      "slo_violated": false,
+      "prediction_error_ms": 9.0029,
+      "in_ci90": true,
+      "execution_duration_s": 2.1682,
+      "throughput": 249.05,
+      "throughput_unit": "GB/sec",
+      "created_at": "2026-12-18T12:40:44+00:00",
+      "reason": "uncertainty_aware admitted 'Auto-memory-12-s42' on GPU 1 (optimal candidate): pred p95=32.6624 ms, 90% CI=[16.2397, 49.085] ms (uncertainty=HIGH, hist_risk=0.026, SLO=55.06 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "5cb4da6f57",
+      "job_name": "5cb4da6f57",
+      "workload": "Auto-llm_inference-11-s42",
+      "workload_type": "llm_inference",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:44+00:00",
+          "detail": "Auto-llm_inference-11-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:44+00:00",
+          "detail": "vram=1536 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:44+00:00",
+          "detail": "pred=29.0002 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:40:44+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=41.9416 ms exceeds latency SLO 41.03 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1536,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 29.0002,
+      "interval_lower_ms": 16.0591,
+      "interval_upper_ms": 41.9416,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 41.03,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:40:44+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=41.9416 ms exceeds latency SLO 41.03 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=41.9416 ms exceeds latency SLO 41.03 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "624fe650fd",
+      "job_name": "624fe650fd",
+      "workload": "Auto-mnist_training-10-s42",
+      "workload_type": "mnist_training",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "Auto-mnist_training-10-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "vram=1024 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "pred=1.9878 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8766 ms exceeds latency SLO 1.16 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1024,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 1.9878,
+      "interval_lower_ms": 1.0989,
+      "interval_upper_ms": 2.8766,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 1.16,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:40:41+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8766 ms exceeds latency SLO 1.16 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8766 ms exceeds latency SLO 1.16 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "c99f7e8c12",
+      "job_name": "c99f7e8c12",
+      "workload": "Auto-matrix-09-s42",
+      "workload_type": "matrix",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "Auto-matrix-09-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "vram=512 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "pred=0.2493 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3602 ms exceeds latency SLO 0.35 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 512,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 0.2493,
+      "interval_lower_ms": 0.1383,
+      "interval_upper_ms": 0.3602,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 0.35,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:40:41+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3602 ms exceeds latency SLO 0.35 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3602 ms exceeds latency SLO 0.35 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "5cfdc1f467",
+      "job_name": "5cfdc1f467",
+      "workload": "Auto-mnist_training-08-s42",
+      "workload_type": "mnist_training",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "Auto-mnist_training-08-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "vram=1024 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "pred=1.9878 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:40:41+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8766 ms exceeds latency SLO 1.86 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1024,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 1.9878,
+      "interval_lower_ms": 1.0989,
+      "interval_upper_ms": 2.8766,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 1.86,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:40:41+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8766 ms exceeds latency SLO 1.86 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8766 ms exceeds latency SLO 1.86 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "18e07b7b3b",
+      "job_name": "18e07b7b3b",
+      "workload": "Auto-mnist_training-07-s42",
+      "workload_type": "mnist_training",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:38+00:00",
+          "detail": "Auto-mnist_training-07-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:38+00:00",
+          "detail": "vram=1024 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:38+00:00",
+          "detail": "pred=2.0014 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:40:38+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=2.9505 ms exceeds latency SLO 1.82 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1024,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 2.0014,
+      "interval_lower_ms": 1.0522,
+      "interval_upper_ms": 2.9505,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 1.82,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:40:38+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=2.9505 ms exceeds latency SLO 1.82 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=2.9505 ms exceeds latency SLO 1.82 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "e3c395d18a",
+      "job_name": "e3c395d18a",
+      "workload": "Auto-llm_inference-06-s42",
+      "workload_type": "llm_inference",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:37+00:00",
+          "detail": "Auto-llm_inference-06-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:37+00:00",
+          "detail": "vram=2560 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:37+00:00",
+          "detail": "pred=42.1105 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:40:37+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=65.2134 ms exceeds latency SLO 37.3 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 2560,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 42.1105,
+      "interval_lower_ms": 19.0076,
+      "interval_upper_ms": 65.2134,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 37.3,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:40:37+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=65.2134 ms exceeds latency SLO 37.3 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=65.2134 ms exceeds latency SLO 37.3 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "c17bb5a095",
+      "job_name": "c17bb5a095",
+      "workload": "Auto-llm_inference-05-s42",
+      "workload_type": "llm_inference",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:37+00:00",
+          "detail": "Auto-llm_inference-05-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:37+00:00",
+          "detail": "vram=1536 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:37+00:00",
+          "detail": "pred=28.8279 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:37+00:00",
+          "detail": "ADMIT"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:37+00:00",
+          "detail": "local-host GPU 1"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:37+00:00",
+          "detail": "Executing on GPU 1"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:40+00:00",
+          "detail": "p95=28.9475 ms"
+        }
+      ],
+      "admission_decision": "ADMIT",
+      "policy": "uncertainty_aware",
+      "node": "local-host",
+      "gpu_slot": 1,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1536,
+      "peak_vram_mb": 1230.31,
+      "predicted_p95_ms": 28.8279,
+      "interval_lower_ms": 15.7696,
+      "interval_upper_ms": 41.8859,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 28.9475,
+      "slo_ms": 51.01,
+      "slo_violated": false,
+      "prediction_error_ms": 0.1196,
+      "in_ci90": true,
+      "execution_duration_s": 0.488,
+      "throughput": 983.52,
+      "throughput_unit": "tokens/sec",
+      "created_at": "2026-12-18T12:40:37+00:00",
+      "reason": "uncertainty_aware admitted 'Auto-llm_inference-05-s42' on GPU 1 (optimal candidate): pred p95=28.8279 ms, 90% CI=[15.7696, 41.8859] ms (uncertainty=HIGH, hist_risk=0.024, SLO=51.01 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "39924ca5cf",
+      "job_name": "39924ca5cf",
+      "workload": "Auto-matrix-04-s42",
+      "workload_type": "matrix",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:35+00:00",
+          "detail": "Auto-matrix-04-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:35+00:00",
+          "detail": "vram=512 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:35+00:00",
+          "detail": "pred=0.2487 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:40:35+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=0.3718 ms exceeds latency SLO 0.23 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 512,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 0.2487,
+      "interval_lower_ms": 0.1256,
+      "interval_upper_ms": 0.3718,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 0.23,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:40:35+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=0.3718 ms exceeds latency SLO 0.23 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=0.3718 ms exceeds latency SLO 0.23 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "c0427ef818",
+      "job_name": "c0427ef818",
+      "workload": "Auto-memory-03-s42",
+      "workload_type": "memory",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:34+00:00",
+          "detail": "Auto-memory-03-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:34+00:00",
+          "detail": "vram=1280 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:34+00:00",
+          "detail": "pred=11.7723 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:34+00:00",
+          "detail": "ADMIT"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:34+00:00",
+          "detail": "local-host GPU 1"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:34+00:00",
+          "detail": "Executing on GPU 1"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:37+00:00",
+          "detail": "p95=8.8709 ms"
+        }
+      ],
+      "admission_decision": "ADMIT",
+      "policy": "uncertainty_aware",
+      "node": "local-host",
+      "gpu_slot": 1,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1280,
+      "peak_vram_mb": 1024.0,
+      "predicted_p95_ms": 11.7723,
+      "interval_lower_ms": 6.5449,
+      "interval_upper_ms": 16.9997,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 8.8709,
+      "slo_ms": 20.68,
+      "slo_violated": false,
+      "prediction_error_ms": 2.9014,
+      "in_ci90": true,
+      "execution_duration_s": 1.105,
+      "throughput": 217.19,
+      "throughput_unit": "GB/sec",
+      "created_at": "2026-12-18T12:40:34+00:00",
+      "reason": "uncertainty_aware admitted 'Auto-memory-03-s42' on GPU 1 (optimal candidate): pred p95=11.7723 ms, 90% CI=[6.5449, 16.9997] ms (uncertainty=HIGH, hist_risk=0.024, SLO=20.68 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "1922ad29db",
+      "job_name": "1922ad29db",
+      "workload": "Auto-memory-02-s42",
+      "workload_type": "memory",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:34+00:00",
+          "detail": "Auto-memory-02-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:34+00:00",
+          "detail": "vram=3328 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:34+00:00",
+          "detail": "pred=32.6624 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:40:34+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.085 ms exceeds latency SLO 28.73 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 3328,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 32.6624,
+      "interval_lower_ms": 16.2397,
+      "interval_upper_ms": 49.085,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 28.73,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:40:34+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.085 ms exceeds latency SLO 28.73 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.085 ms exceeds latency SLO 28.73 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "4b81a2a812",
+      "job_name": "4b81a2a812",
+      "workload": "Auto-memory-01-s42",
+      "workload_type": "memory",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:31+00:00",
+          "detail": "Auto-memory-01-s42"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:31+00:00",
+          "detail": "vram=1280 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:31+00:00",
+          "detail": "pred=11.7723 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:40:31+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 6.74 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1280,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 11.7723,
+      "interval_lower_ms": 6.5449,
+      "interval_upper_ms": 16.9997,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 6.74,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:40:31+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 6.74 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 6.74 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "36d49abbd0",
+      "job_name": "36d49abbd0",
+      "workload": "Auto-memory-12-s101",
+      "workload_type": "memory",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:24+00:00",
+          "detail": "Auto-memory-12-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:24+00:00",
+          "detail": "vram=3328 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:24+00:00",
+          "detail": "pred=31.9915 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:24+00:00",
+          "detail": "RECONSIDER_OTHER_GPU"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:24+00:00",
+          "detail": "local-host GPU 0"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:24+00:00",
+          "detail": "Executing on GPU 0"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:28+00:00",
+          "detail": "p95=24.5484 ms"
+        }
+      ],
+      "admission_decision": "RECONSIDER_OTHER_GPU",
+      "policy": "prediction_only",
+      "node": "local-host",
+      "gpu_slot": 0,
+      "gpu_uuid": null,
+      "requested_vram_mb": 3328,
+      "peak_vram_mb": 3072.0,
+      "predicted_p95_ms": 31.9915,
+      "interval_lower_ms": 14.5169,
+      "interval_upper_ms": 49.4659,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 24.5484,
+      "slo_ms": 35.91,
+      "slo_violated": false,
+      "prediction_error_ms": 7.4431,
+      "in_ci90": true,
+      "execution_duration_s": 2.2215,
+      "throughput": 243.08,
+      "throughput_unit": "GB/sec",
+      "created_at": "2026-12-18T12:40:24+00:00",
+      "reason": "prediction_only admitted 'Auto-memory-12-s101' on GPU 0 (reconsidered over GPU 1): pred p95=31.9915 ms, 90% CI=[14.5169, 49.4659] ms (uncertainty=HIGH, hist_risk=0.030, SLO=35.91 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "d72a132f80",
+      "job_name": "d72a132f80",
+      "workload": "Auto-llm_inference-11-s101",
+      "workload_type": "llm_inference",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:21+00:00",
+          "detail": "Auto-llm_inference-11-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:21+00:00",
+          "detail": "vram=2560 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:21+00:00",
+          "detail": "pred=41.3349 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:21+00:00",
+          "detail": "ADMIT"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:21+00:00",
+          "detail": "local-host GPU 1"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:21+00:00",
+          "detail": "Executing on GPU 1"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:23+00:00",
+          "detail": "p95=21.5665 ms"
+        }
+      ],
+      "admission_decision": "ADMIT",
+      "policy": "prediction_only",
+      "node": "local-host",
+      "gpu_slot": 1,
+      "gpu_uuid": null,
+      "requested_vram_mb": 2560,
+      "peak_vram_mb": 2266.41,
+      "predicted_p95_ms": 41.3349,
+      "interval_lower_ms": 22.4167,
+      "interval_upper_ms": 60.2533,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 21.5665,
+      "slo_ms": 41.96,
+      "slo_violated": false,
+      "prediction_error_ms": 19.7684,
+      "in_ci90": false,
+      "execution_duration_s": 0.2775,
+      "throughput": 3459.34,
+      "throughput_unit": "tokens/sec",
+      "created_at": "2026-12-18T12:40:21+00:00",
+      "reason": "prediction_only admitted 'Auto-llm_inference-11-s101' on GPU 1 (optimal candidate): pred p95=41.3349 ms, 90% CI=[22.4167, 60.2533] ms (uncertainty=HIGH, hist_risk=0.027, SLO=41.96 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "3116d44986",
+      "job_name": "3116d44986",
+      "workload": "Auto-transformer_nlp-10-s101",
+      "workload_type": "transformer_nlp",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:18+00:00",
+          "detail": "Auto-transformer_nlp-10-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:18+00:00",
+          "detail": "vram=1536 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:18+00:00",
+          "detail": "pred=2.1858 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:18+00:00",
+          "detail": "RECONSIDER_OTHER_GPU"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:18+00:00",
+          "detail": "local-host GPU 0"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:18+00:00",
+          "detail": "Executing on GPU 0"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:19+00:00",
+          "detail": "p95=0.981 ms"
+        }
+      ],
+      "admission_decision": "RECONSIDER_OTHER_GPU",
+      "policy": "prediction_only",
+      "node": "local-host",
+      "gpu_slot": 0,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1536,
+      "peak_vram_mb": 1298.2,
+      "predicted_p95_ms": 2.1858,
+      "interval_lower_ms": 1.2183,
+      "interval_upper_ms": 3.1534,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 0.981,
+      "slo_ms": 2.49,
+      "slo_violated": false,
+      "prediction_error_ms": 1.2048,
+      "in_ci90": false,
+      "execution_duration_s": 0.0875,
+      "throughput": 9147.897,
+      "throughput_unit": "samples/sec",
+      "created_at": "2026-12-18T12:40:18+00:00",
+      "reason": "prediction_only admitted 'Auto-transformer_nlp-10-s101' on GPU 0 (reconsidered over GPU 1): pred p95=2.1858 ms, 90% CI=[1.2183, 3.1534] ms (uncertainty=HIGH, hist_risk=0.033, SLO=2.49 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "6b41e18083",
+      "job_name": "6b41e18083",
+      "workload": "Auto-mnist_training-09-s101",
+      "workload_type": "mnist_training",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:14+00:00",
+          "detail": "Auto-mnist_training-09-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:14+00:00",
+          "detail": "vram=1024 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:14+00:00",
+          "detail": "pred=1.9879 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:14+00:00",
+          "detail": "RECONSIDER_OTHER_GPU"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:14+00:00",
+          "detail": "local-host GPU 0"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:14+00:00",
+          "detail": "Executing on GPU 0"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:17+00:00",
+          "detail": "p95=1.5493 ms"
+        }
+      ],
+      "admission_decision": "RECONSIDER_OTHER_GPU",
+      "policy": "prediction_only",
+      "node": "local-host",
+      "gpu_slot": 0,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1024,
+      "peak_vram_mb": 45.13,
+      "predicted_p95_ms": 1.9879,
+      "interval_lower_ms": 1.0991,
+      "interval_upper_ms": 2.8766,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 1.5493,
+      "slo_ms": 2.33,
+      "slo_violated": false,
+      "prediction_error_ms": 0.4386,
+      "in_ci90": true,
+      "execution_duration_s": 0.7732,
+      "throughput": 31782.78,
+      "throughput_unit": "samples/sec",
+      "created_at": "2026-12-18T12:40:14+00:00",
+      "reason": "prediction_only admitted 'Auto-mnist_training-09-s101' on GPU 0 (reconsidered over GPU 1): pred p95=1.9879 ms, 90% CI=[1.0991, 2.8766] ms (uncertainty=HIGH, hist_risk=0.033, SLO=2.33 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "f8f1409a98",
+      "job_name": "f8f1409a98",
+      "workload": "Auto-resnet18-08-s101",
+      "workload_type": "resnet18",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:11+00:00",
+          "detail": "Auto-resnet18-08-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:11+00:00",
+          "detail": "vram=1024 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:11+00:00",
+          "detail": "pred=9.9063 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:40:11+00:00",
+          "detail": "Admission rejected by prediction_only: best candidate GPU 0 predicted_p95_ms=9.9063 ms exceeds latency SLO 5.67 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "prediction_only",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1024,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 9.9063,
+      "interval_lower_ms": 5.4773,
+      "interval_upper_ms": 14.3353,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 5.67,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:40:11+00:00",
+      "reason": "Admission rejected by prediction_only: best candidate GPU 0 predicted_p95_ms=9.9063 ms exceeds latency SLO 5.67 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by prediction_only: best candidate GPU 0 predicted_p95_ms=9.9063 ms exceeds latency SLO 5.67 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "9e0bcd7a99",
+      "job_name": "9e0bcd7a99",
+      "workload": "Auto-matrix-07-s101",
+      "workload_type": "matrix",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:08+00:00",
+          "detail": "Auto-matrix-07-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:08+00:00",
+          "detail": "vram=2048 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:08+00:00",
+          "detail": "pred=1.8641 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:08+00:00",
+          "detail": "RECONSIDER_OTHER_GPU"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:08+00:00",
+          "detail": "local-host GPU 0"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:08+00:00",
+          "detail": "Executing on GPU 0"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:11+00:00",
+          "detail": "p95=1.5565 ms"
+        }
+      ],
+      "admission_decision": "RECONSIDER_OTHER_GPU",
+      "policy": "prediction_only",
+      "node": "local-host",
+      "gpu_slot": 0,
+      "gpu_uuid": null,
+      "requested_vram_mb": 2048,
+      "peak_vram_mb": 1992.12,
+      "predicted_p95_ms": 1.8641,
+      "interval_lower_ms": 0.9671,
+      "interval_upper_ms": 2.761,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 1.5565,
+      "slo_ms": 1.92,
+      "slo_violated": false,
+      "prediction_error_ms": 0.3076,
+      "in_ci90": true,
+      "execution_duration_s": 1.1487,
+      "throughput": 696.419,
+      "throughput_unit": "ops/sec",
+      "created_at": "2026-12-18T12:40:08+00:00",
+      "reason": "prediction_only admitted 'Auto-matrix-07-s101' on GPU 0 (reconsidered over GPU 1): pred p95=1.8641 ms, 90% CI=[0.9671, 2.761] ms (uncertainty=HIGH, hist_risk=0.031, SLO=1.92 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "04b3753ca7",
+      "job_name": "04b3753ca7",
+      "workload": "Auto-memory-06-s101",
+      "workload_type": "memory",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:05+00:00",
+          "detail": "Auto-memory-06-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:05+00:00",
+          "detail": "vram=3328 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:05+00:00",
+          "detail": "pred=32.5252 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:40:05+00:00",
+          "detail": "Admission rejected by prediction_only: best candidate GPU 0 predicted_p95_ms=32.5252 ms exceeds latency SLO 32.32 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "prediction_only",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 3328,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 32.5252,
+      "interval_lower_ms": 16.0041,
+      "interval_upper_ms": 49.0462,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 32.32,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:40:05+00:00",
+      "reason": "Admission rejected by prediction_only: best candidate GPU 0 predicted_p95_ms=32.5252 ms exceeds latency SLO 32.32 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by prediction_only: best candidate GPU 0 predicted_p95_ms=32.5252 ms exceeds latency SLO 32.32 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "0ae1ff8d34",
+      "job_name": "0ae1ff8d34",
+      "workload": "Auto-llm_inference-05-s101",
+      "workload_type": "llm_inference",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:03+00:00",
+          "detail": "Auto-llm_inference-05-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:03+00:00",
+          "detail": "vram=1536 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:03+00:00",
+          "detail": "pred=28.8232 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:03+00:00",
+          "detail": "RECONSIDER_OTHER_GPU"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:03+00:00",
+          "detail": "local-host GPU 0"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:03+00:00",
+          "detail": "Executing on GPU 0"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:05+00:00",
+          "detail": "p95=13.8445 ms"
+        }
+      ],
+      "admission_decision": "RECONSIDER_OTHER_GPU",
+      "policy": "prediction_only",
+      "node": "local-host",
+      "gpu_slot": 0,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1536,
+      "peak_vram_mb": 1230.31,
+      "predicted_p95_ms": 28.8232,
+      "interval_lower_ms": 15.7596,
+      "interval_upper_ms": 41.887,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 13.8445,
+      "slo_ms": 33.27,
+      "slo_violated": false,
+      "prediction_error_ms": 14.9787,
+      "in_ci90": false,
+      "execution_duration_s": 0.258,
+      "throughput": 1860.601,
+      "throughput_unit": "tokens/sec",
+      "created_at": "2026-12-18T12:40:03+00:00",
+      "reason": "prediction_only admitted 'Auto-llm_inference-05-s101' on GPU 0 (reconsidered over GPU 1): pred p95=28.8232 ms, 90% CI=[15.7596, 41.887] ms (uncertainty=HIGH, hist_risk=0.038, SLO=33.27 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "e374985d50",
+      "job_name": "e374985d50",
+      "workload": "Auto-transformer_nlp-04-s101",
+      "workload_type": "transformer_nlp",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:40:00+00:00",
+          "detail": "Auto-transformer_nlp-04-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:40:00+00:00",
+          "detail": "vram=2560 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:40:00+00:00",
+          "detail": "pred=3.6344 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:40:00+00:00",
+          "detail": "ADMIT"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:40:00+00:00",
+          "detail": "local-host GPU 0"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:40:00+00:00",
+          "detail": "Executing on GPU 0"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:02+00:00",
+          "detail": "p95=2.784 ms"
+        }
+      ],
+      "admission_decision": "ADMIT",
+      "policy": "prediction_only",
+      "node": "local-host",
+      "gpu_slot": 0,
+      "gpu_uuid": null,
+      "requested_vram_mb": 2560,
+      "peak_vram_mb": 2349.2,
+      "predicted_p95_ms": 3.6344,
+      "interval_lower_ms": 1.7165,
+      "interval_upper_ms": 5.5523,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 2.784,
+      "slo_ms": 3.93,
+      "slo_violated": false,
+      "prediction_error_ms": 0.8504,
+      "in_ci90": true,
+      "execution_duration_s": 0.1882,
+      "throughput": 6800.035,
+      "throughput_unit": "samples/sec",
+      "created_at": "2026-12-18T12:40:00+00:00",
+      "reason": "prediction_only admitted 'Auto-transformer_nlp-04-s101' on GPU 0 (optimal candidate): pred p95=3.6344 ms, 90% CI=[1.7165, 5.5523] ms (uncertainty=HIGH, hist_risk=0.038, SLO=3.93 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "4c5a7ec43f",
+      "job_name": "4c5a7ec43f",
+      "workload": "Auto-mnist_training-03-s101",
+      "workload_type": "mnist_training",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:39:57+00:00",
+          "detail": "Auto-mnist_training-03-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:39:57+00:00",
+          "detail": "vram=1024 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:39:57+00:00",
+          "detail": "pred=1.9797 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:39:57+00:00",
+          "detail": "ADMIT"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:39:57+00:00",
+          "detail": "local-host GPU 1"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:39:57+00:00",
+          "detail": "Executing on GPU 1"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:40:00+00:00",
+          "detail": "p95=1.4572 ms"
+        }
+      ],
+      "admission_decision": "ADMIT",
+      "policy": "prediction_only",
+      "node": "local-host",
+      "gpu_slot": 1,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1024,
+      "peak_vram_mb": 34.3,
+      "predicted_p95_ms": 1.9797,
+      "interval_lower_ms": 1.0944,
+      "interval_upper_ms": 2.8649,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 1.4572,
+      "slo_ms": 2.05,
+      "slo_violated": false,
+      "prediction_error_ms": 0.5225,
+      "in_ci90": true,
+      "execution_duration_s": 1.3378,
+      "throughput": 18369.99,
+      "throughput_unit": "samples/sec",
+      "created_at": "2026-12-18T12:39:57+00:00",
+      "reason": "prediction_only admitted 'Auto-mnist_training-03-s101' on GPU 1 (optimal candidate): pred p95=1.9797 ms, 90% CI=[1.0944, 2.8649] ms (uncertainty=HIGH, hist_risk=0.027, SLO=2.05 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "6a4dd677eb",
+      "job_name": "6a4dd677eb",
+      "workload": "Auto-resnet18-02-s101",
+      "workload_type": "resnet18",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:39:53+00:00",
+          "detail": "Auto-resnet18-02-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:39:53+00:00",
+          "detail": "vram=1088 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:39:53+00:00",
+          "detail": "pred=6.4029 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:39:53+00:00",
+          "detail": "ADMIT"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:39:53+00:00",
+          "detail": "local-host GPU 1"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:39:53+00:00",
+          "detail": "Executing on GPU 1"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:39:56+00:00",
+          "detail": "p95=4.9039 ms"
+        }
+      ],
+      "admission_decision": "ADMIT",
+      "policy": "prediction_only",
+      "node": "local-host",
+      "gpu_slot": 1,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1088,
+      "peak_vram_mb": 215.91,
+      "predicted_p95_ms": 6.4029,
+      "interval_lower_ms": 3.4741,
+      "interval_upper_ms": 9.3316,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 4.9039,
+      "slo_ms": 6.51,
+      "slo_violated": false,
+      "prediction_error_ms": 1.499,
+      "in_ci90": true,
+      "execution_duration_s": 0.4227,
+      "throughput": 4541.74,
+      "throughput_unit": "images/sec",
+      "created_at": "2026-12-18T12:39:53+00:00",
+      "reason": "prediction_only admitted 'Auto-resnet18-02-s101' on GPU 1 (optimal candidate): pred p95=6.4029 ms, 90% CI=[3.4741, 9.3316] ms (uncertainty=HIGH, hist_risk=0.028, SLO=6.51 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "2281db0925",
+      "job_name": "2281db0925",
+      "workload": "Auto-matrix-01-s101",
+      "workload_type": "matrix",
+      "status": "COMPLETED",
+      "stage": "COMPLETED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:39:50+00:00",
+          "detail": "Auto-matrix-01-s101"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:39:50+00:00",
+          "detail": "vram=512 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:39:50+00:00",
+          "detail": "pred=0.2508 ms"
+        },
+        {
+          "stage": "ADMITTED",
+          "at": "2026-12-18T12:39:50+00:00",
+          "detail": "ADMIT"
+        },
+        {
+          "stage": "ALLOCATED",
+          "at": "2026-12-18T12:39:50+00:00",
+          "detail": "local-host GPU 1"
+        },
+        {
+          "stage": "RUNNING",
+          "at": "2026-12-18T12:39:50+00:00",
+          "detail": "Executing on GPU 1"
+        },
+        {
+          "stage": "COMPLETED",
+          "at": "2026-12-18T12:39:54+00:00",
+          "detail": "p95=0.1874 ms"
+        }
+      ],
+      "admission_decision": "ADMIT",
+      "policy": "prediction_only",
+      "node": "local-host",
+      "gpu_slot": 1,
+      "gpu_uuid": null,
+      "requested_vram_mb": 512,
+      "peak_vram_mb": 456.12,
+      "predicted_p95_ms": 0.2508,
+      "interval_lower_ms": 0.1409,
+      "interval_upper_ms": 0.3607,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": 0.1874,
+      "slo_ms": 0.29,
+      "slo_violated": false,
+      "prediction_error_ms": 0.0634,
+      "in_ci90": true,
+      "execution_duration_s": 0.1308,
+      "throughput": 4588.313,
+      "throughput_unit": "ops/sec",
+      "created_at": "2026-12-18T12:39:50+00:00",
+      "reason": "prediction_only admitted 'Auto-matrix-01-s101' on GPU 1 (optimal candidate): pred p95=0.2508 ms, 90% CI=[0.1409, 0.3607] ms (uncertainty=HIGH, hist_risk=0.028, SLO=0.29 ms).",
+      "failure_reason": null,
+      "can_logs": true,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "12257b1c93",
+      "job_name": "12257b1c93",
+      "workload": "Auto-memory-16-s7",
+      "workload_type": "memory",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:37+00:00",
+          "detail": "Auto-memory-16-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:37+00:00",
+          "detail": "vram=1280 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:37+00:00",
+          "detail": "pred=11.7723 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:37+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 11.24 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1280,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 11.7723,
+      "interval_lower_ms": 6.5449,
+      "interval_upper_ms": 16.9997,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 11.24,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:37+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 11.24 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 11.24 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "15995827c7",
+      "job_name": "15995827c7",
+      "workload": "Auto-resnet18-15-s7",
+      "workload_type": "resnet18",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:34+00:00",
+          "detail": "Auto-resnet18-15-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:34+00:00",
+          "detail": "vram=2048 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:34+00:00",
+          "detail": "pred=13.9638 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:34+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=20.1935 ms exceeds latency SLO 11.93 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 2048,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 13.9638,
+      "interval_lower_ms": 7.7341,
+      "interval_upper_ms": 20.1935,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 11.93,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:34+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=20.1935 ms exceeds latency SLO 11.93 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=20.1935 ms exceeds latency SLO 11.93 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "9af6e1a546",
+      "job_name": "9af6e1a546",
+      "workload": "Auto-matrix-14-s7",
+      "workload_type": "matrix",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:31+00:00",
+          "detail": "Auto-matrix-14-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:31+00:00",
+          "detail": "vram=2048 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:31+00:00",
+          "detail": "pred=1.8827 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:31+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.6967 ms exceeds latency SLO 1.77 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 2048,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 1.8827,
+      "interval_lower_ms": 1.0687,
+      "interval_upper_ms": 2.6967,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 1.77,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:31+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.6967 ms exceeds latency SLO 1.77 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.6967 ms exceeds latency SLO 1.77 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "c79e3b08c6",
+      "job_name": "c79e3b08c6",
+      "workload": "Auto-transformer_nlp-13-s7",
+      "workload_type": "transformer_nlp",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:30+00:00",
+          "detail": "Auto-transformer_nlp-13-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:30+00:00",
+          "detail": "vram=1536 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:30+00:00",
+          "detail": "pred=2.199 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:30+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 1.91 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1536,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 2.199,
+      "interval_lower_ms": 1.2415,
+      "interval_upper_ms": 3.1566,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 1.91,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:30+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 1.91 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 1.91 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "27613874cc",
+      "job_name": "27613874cc",
+      "workload": "Auto-memory-12-s7",
+      "workload_type": "memory",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:30+00:00",
+          "detail": "Auto-memory-12-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:30+00:00",
+          "detail": "vram=3328 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:30+00:00",
+          "detail": "pred=32.6624 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:30+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.085 ms exceeds latency SLO 29.93 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 3328,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 32.6624,
+      "interval_lower_ms": 16.2397,
+      "interval_upper_ms": 49.085,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 29.93,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:30+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.085 ms exceeds latency SLO 29.93 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.085 ms exceeds latency SLO 29.93 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "4b6861cd62",
+      "job_name": "4b6861cd62",
+      "workload": "Auto-memory-11-s7",
+      "workload_type": "memory",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:27+00:00",
+          "detail": "Auto-memory-11-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:27+00:00",
+          "detail": "vram=3328 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:27+00:00",
+          "detail": "pred=32.6624 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:27+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.085 ms exceeds latency SLO 29.93 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 3328,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 32.6624,
+      "interval_lower_ms": 16.2397,
+      "interval_upper_ms": 49.085,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 29.93,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:27+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.085 ms exceeds latency SLO 29.93 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.085 ms exceeds latency SLO 29.93 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "3331242736",
+      "job_name": "3331242736",
+      "workload": "Auto-matrix-10-s7",
+      "workload_type": "matrix",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:26+00:00",
+          "detail": "Auto-matrix-10-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:26+00:00",
+          "detail": "vram=512 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:26+00:00",
+          "detail": "pred=0.2508 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:26+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3607 ms exceeds latency SLO 0.22 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 512,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 0.2508,
+      "interval_lower_ms": 0.1409,
+      "interval_upper_ms": 0.3607,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 0.22,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:26+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3607 ms exceeds latency SLO 0.22 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3607 ms exceeds latency SLO 0.22 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "93d47fdb03",
+      "job_name": "93d47fdb03",
+      "workload": "Auto-transformer_nlp-09-s7",
+      "workload_type": "transformer_nlp",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:25+00:00",
+          "detail": "Auto-transformer_nlp-09-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:25+00:00",
+          "detail": "vram=1536 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:25+00:00",
+          "detail": "pred=2.199 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:25+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 1.91 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1536,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 2.199,
+      "interval_lower_ms": 1.2415,
+      "interval_upper_ms": 3.1566,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 1.91,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:25+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 1.91 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 1.91 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "a54a479fc4",
+      "job_name": "a54a479fc4",
+      "workload": "Auto-transformer_nlp-08-s7",
+      "workload_type": "transformer_nlp",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:23+00:00",
+          "detail": "Auto-transformer_nlp-08-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:23+00:00",
+          "detail": "vram=1536 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:23+00:00",
+          "detail": "pred=2.199 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:23+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 2.07 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1536,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 2.199,
+      "interval_lower_ms": 1.2415,
+      "interval_upper_ms": 3.1566,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 2.07,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:23+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 2.07 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 2.07 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "4e52b196d4",
+      "job_name": "4e52b196d4",
+      "workload": "Auto-transformer_nlp-07-s7",
+      "workload_type": "transformer_nlp",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:22+00:00",
+          "detail": "Auto-transformer_nlp-07-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:22+00:00",
+          "detail": "vram=1536 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:22+00:00",
+          "detail": "pred=2.199 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:22+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 1.91 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1536,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 2.199,
+      "interval_lower_ms": 1.2415,
+      "interval_upper_ms": 3.1566,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 1.91,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:22+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 1.91 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=3.1566 ms exceeds latency SLO 1.91 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "f7fd20c0cf",
+      "job_name": "f7fd20c0cf",
+      "workload": "Auto-matrix-06-s7",
+      "workload_type": "matrix",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:20+00:00",
+          "detail": "Auto-matrix-06-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:20+00:00",
+          "detail": "vram=512 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:20+00:00",
+          "detail": "pred=0.2508 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:20+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3607 ms exceeds latency SLO 0.24 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 512,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 0.2508,
+      "interval_lower_ms": 0.1409,
+      "interval_upper_ms": 0.3607,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 0.24,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:20+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3607 ms exceeds latency SLO 0.24 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3607 ms exceeds latency SLO 0.24 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "b27c3bc087",
+      "job_name": "b27c3bc087",
+      "workload": "Auto-memory-05-s7",
+      "workload_type": "memory",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:17+00:00",
+          "detail": "Auto-memory-05-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:17+00:00",
+          "detail": "vram=1280 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:17+00:00",
+          "detail": "pred=11.7723 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:17+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 10.34 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1280,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 11.7723,
+      "interval_lower_ms": 6.5449,
+      "interval_upper_ms": 16.9997,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 10.34,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:17+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 10.34 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 10.34 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    },
+    {
+      "source": "local",
+      "id": "bbf731e200",
+      "job_name": "bbf731e200",
+      "workload": "Auto-memory-04-s7",
+      "workload_type": "memory",
+      "status": "REJECTED",
+      "stage": "REJECTED",
+      "stage_history": [
+        {
+          "stage": "SUBMITTED",
+          "at": "2026-12-18T12:38:17+00:00",
+          "detail": "Auto-memory-04-s7"
+        },
+        {
+          "stage": "CHARACTERIZED",
+          "at": "2026-12-18T12:38:17+00:00",
+          "detail": "vram=1280 MiB"
+        },
+        {
+          "stage": "PREDICTED",
+          "at": "2026-12-18T12:38:17+00:00",
+          "detail": "pred=11.7723 ms"
+        },
+        {
+          "stage": "REJECTED",
+          "at": "2026-12-18T12:38:17+00:00",
+          "detail": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 10.34 ms (uncertainty=HIGH)."
+        }
+      ],
+      "admission_decision": "REJECT",
+      "policy": "uncertainty_aware",
+      "node": null,
+      "gpu_slot": null,
+      "gpu_uuid": null,
+      "requested_vram_mb": 1280,
+      "peak_vram_mb": null,
+      "predicted_p95_ms": 11.7723,
+      "interval_lower_ms": 6.5449,
+      "interval_upper_ms": 16.9997,
+      "uncertainty_tier": "HIGH",
+      "actual_p95_ms": null,
+      "slo_ms": 10.34,
+      "slo_violated": null,
+      "prediction_error_ms": null,
+      "in_ci90": null,
+      "execution_duration_s": 0.0,
+      "throughput": null,
+      "throughput_unit": null,
+      "created_at": "2026-12-18T12:38:17+00:00",
+      "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 10.34 ms (uncertainty=HIGH).",
+      "failure_reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 10.34 ms (uncertainty=HIGH).",
+      "can_logs": false,
+      "can_cancel": false,
+      "can_delete": false,
+      "delete_ref": null
+    }
+  ],
+  "counts": {
+    "submitted": 0,
+    "queued": 0,
+    "running": 0,
+    "completed": 19,
+    "rejected": 40,
+    "failed": 0,
+    "cancelled": 0,
+    "total": 59
+  },
+  "admission_counts": {
+    "ADMIT": 14,
+    "RECONSIDER_OTHER_GPU": 5,
+    "QUEUE": 0,
+    "REJECT": 40
+  },
+  "metrics": {
+    "completed_with_metrics": 19,
+    "mean_abs_error_ms": 3.7478,
+    "ci90_coverage_pct": 84.2,
+    "slo_checked": 19,
+    "slo_violations": 0,
+    "slo_violation_rate": 0.0,
+    "test_mae_ms": 2.3803,
+    "test_mae_n": 38
+  },
+  "generator": {
+    "running": false,
+    "campaign_id": "camp-bursty-s42-1797597631",
+    "started_at": "2026-12-18T12:40:31+00:00",
+    "finished_at": "2026-12-18T12:40:49+00:00",
+    "config": {
+      "total_jobs": 12,
+      "arrival_rate_per_min": 24.0,
+      "pattern": "bursty",
+      "workload_types": [
+        "matrix",
+        "resnet18",
+        "mnist_training",
+        "transformer_nlp",
+        "llm_inference",
+        "memory"
+      ],
+      "slo_mode": "mixed",
+      "seed": 42,
+      "policy": "uncertainty_aware",
+      "execution_backend": "local"
+    },
+    "planned_total": 12,
+    "submitted_count": 12,
+    "records": [
+      {
+        "seq_index": 0,
+        "id": "4b81a2a812",
+        "job_name": null,
+        "workload": "Auto-memory-01-s42",
+        "workload_type": "memory",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 6.74,
+        "requested_vram_mb": 1280,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 11.7723,
+        "interval_upper_ms": 16.9997,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-18T12:40:31+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=16.9997 ms exceeds latency SLO 6.74 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 1,
+        "id": "1922ad29db",
+        "job_name": null,
+        "workload": "Auto-memory-02-s42",
+        "workload_type": "memory",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 28.73,
+        "requested_vram_mb": 3328,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 32.6624,
+        "interval_upper_ms": 49.085,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-18T12:40:34+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=49.085 ms exceeds latency SLO 28.73 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 2,
+        "id": "c0427ef818",
+        "job_name": null,
+        "workload": "Auto-memory-03-s42",
+        "workload_type": "memory",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 20.68,
+        "requested_vram_mb": 1280,
+        "admission_decision": "ADMIT",
+        "status": "COMPLETED",
+        "gpu_index": 1,
+        "predicted_p95_ms": 11.7723,
+        "interval_upper_ms": 16.9997,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": 8.8709,
+        "slo_violated": false,
+        "submitted_at": "2026-12-18T12:40:34+00:00",
+        "queue_delay_s": 0.0,
+        "reason": "uncertainty_aware admitted 'Auto-memory-03-s42' on GPU 1 (optimal candidate): pred p95=11.7723 ms, 90% CI=[6.5449, 16.9997] ms (uncertainty=HIGH, hist_risk=0.024, SLO=20.68 ms)."
+      },
+      {
+        "seq_index": 3,
+        "id": "39924ca5cf",
+        "job_name": null,
+        "workload": "Auto-matrix-04-s42",
+        "workload_type": "matrix",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 0.23,
+        "requested_vram_mb": 512,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 0.2487,
+        "interval_upper_ms": 0.3718,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-18T12:40:35+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=0.3718 ms exceeds latency SLO 0.23 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 4,
+        "id": "c17bb5a095",
+        "job_name": null,
+        "workload": "Auto-llm_inference-05-s42",
+        "workload_type": "llm_inference",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 51.01,
+        "requested_vram_mb": 1536,
+        "admission_decision": "ADMIT",
+        "status": "COMPLETED",
+        "gpu_index": 1,
+        "predicted_p95_ms": 28.8279,
+        "interval_upper_ms": 41.8859,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": 28.94746,
+        "slo_violated": false,
+        "submitted_at": "2026-12-18T12:40:37+00:00",
+        "queue_delay_s": 0.0,
+        "reason": "uncertainty_aware admitted 'Auto-llm_inference-05-s42' on GPU 1 (optimal candidate): pred p95=28.8279 ms, 90% CI=[15.7696, 41.8859] ms (uncertainty=HIGH, hist_risk=0.024, SLO=51.01 ms)."
+      },
+      {
+        "seq_index": 5,
+        "id": "e3c395d18a",
+        "job_name": null,
+        "workload": "Auto-llm_inference-06-s42",
+        "workload_type": "llm_inference",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 37.3,
+        "requested_vram_mb": 2560,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 42.1105,
+        "interval_upper_ms": 65.2134,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-18T12:40:37+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=65.2134 ms exceeds latency SLO 37.3 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 6,
+        "id": "18e07b7b3b",
+        "job_name": null,
+        "workload": "Auto-mnist_training-07-s42",
+        "workload_type": "mnist_training",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 1.82,
+        "requested_vram_mb": 1024,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 2.0014,
+        "interval_upper_ms": 2.9505,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-18T12:40:38+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 0 interval_upper_ms=2.9505 ms exceeds latency SLO 1.82 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 7,
+        "id": "5cfdc1f467",
+        "job_name": null,
+        "workload": "Auto-mnist_training-08-s42",
+        "workload_type": "mnist_training",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 1.86,
+        "requested_vram_mb": 1024,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 1.9878,
+        "interval_upper_ms": 2.8766,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-18T12:40:41+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8766 ms exceeds latency SLO 1.86 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 8,
+        "id": "c99f7e8c12",
+        "job_name": null,
+        "workload": "Auto-matrix-09-s42",
+        "workload_type": "matrix",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 0.35,
+        "requested_vram_mb": 512,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 0.2493,
+        "interval_upper_ms": 0.3602,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-18T12:40:41+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=0.3602 ms exceeds latency SLO 0.35 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 9,
+        "id": "624fe650fd",
+        "job_name": null,
+        "workload": "Auto-mnist_training-10-s42",
+        "workload_type": "mnist_training",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 1.16,
+        "requested_vram_mb": 1024,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 1.9878,
+        "interval_upper_ms": 2.8766,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-18T12:40:41+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=2.8766 ms exceeds latency SLO 1.16 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 10,
+        "id": "5cb4da6f57",
+        "job_name": null,
+        "workload": "Auto-llm_inference-11-s42",
+        "workload_type": "llm_inference",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 41.03,
+        "requested_vram_mb": 1536,
+        "admission_decision": "REJECT",
+        "status": "REJECTED",
+        "gpu_index": null,
+        "predicted_p95_ms": 29.0002,
+        "interval_upper_ms": 41.9416,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": null,
+        "slo_violated": null,
+        "submitted_at": "2026-12-18T12:40:44+00:00",
+        "queue_delay_s": null,
+        "reason": "Admission rejected by uncertainty_aware: best candidate GPU 1 interval_upper_ms=41.9416 ms exceeds latency SLO 41.03 ms (uncertainty=HIGH)."
+      },
+      {
+        "seq_index": 11,
+        "id": "4eacde60c3",
+        "job_name": null,
+        "workload": "Auto-memory-12-s42",
+        "workload_type": "memory",
+        "policy": "uncertainty_aware",
+        "backend": "local",
+        "slo_ms": 55.06,
+        "requested_vram_mb": 3328,
+        "admission_decision": "ADMIT",
+        "status": "COMPLETED",
+        "gpu_index": 1,
+        "predicted_p95_ms": 32.6624,
+        "interval_upper_ms": 49.085,
+        "uncertainty_tier": "HIGH",
+        "actual_p95_ms": 23.6595,
+        "slo_violated": false,
+        "submitted_at": "2026-12-18T12:40:44+00:00",
+        "queue_delay_s": 0.0,
+        "reason": "uncertainty_aware admitted 'Auto-memory-12-s42' on GPU 1 (optimal candidate): pred p95=32.6624 ms, 90% CI=[16.2397, 49.085] ms (uncertainty=HIGH, hist_risk=0.026, SLO=55.06 ms)."
+      }
+    ],
+    "summary": {
+      "total": 12,
+      "done": 12,
+      "completed": 3,
+      "running": 0,
+      "queued": 0,
+      "rejected": 9,
+      "failed": 0,
+      "admission_rate": 0.25,
+      "slo_violations": 0,
+      "slo_violation_rate": 0.0,
+      "mean_actual_p95_ms": 20.4926,
+      "mean_queue_delay_s": 0.0
+    },
+    "error": null
+  }
+}

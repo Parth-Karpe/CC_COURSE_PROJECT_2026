@@ -1,0 +1,551 @@
+{
+  "submissions": [
+    [
+      "s1_admit",
+      {
+        "id": "1433b5b84d",
+        "decision_id": "f1c9ebe7de",
+        "job_id": "1433b5b84d",
+        "backend": "local",
+        "workload": "Live-Admit-Matrix-1",
+        "workload_type": "matrix",
+        "display_name": "Matrix Multiplication",
+        "config": {
+          "matrix_dim": 4096,
+          "iterations": 1200,
+          "duration_seconds": 6,
+          "requested_vram_mb": 2048
+        },
+        "vram_mb": 2048,
+        "slo_ms": 10.0,
+        "policy": "uncertainty_aware",
+        "admission_decision": "ADMIT",
+        "isolated_p95_ms": 1.4205,
+        "predicted_slowdown": 1.3132,
+        "predicted_p95_ms": 1.8654,
+        "interval_lower_ms": 1.039,
+        "interval_upper_ms": 2.6917,
+        "uncertainty_tier": "HIGH",
+        "gpu_index": 1,
+        "status": "RUNNING",
+        "stage": "RUNNING",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "Live-Admit-Matrix-1"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "vram=2048 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "pred=1.8654 ms"
+          },
+          {
+            "stage": "ADMITTED",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "ADMIT"
+          },
+          {
+            "stage": "ALLOCATED",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "local-host GPU 1"
+          },
+          {
+            "stage": "RUNNING",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "Executing on GPU 1"
+          }
+        ],
+        "reason": "uncertainty_aware admitted 'Live-Admit-Matrix-1' on GPU 1 (optimal candidate): pred p95=1.8654 ms, 90% CI=[1.039, 2.6917] ms (uncertainty=HIGH, hist_risk=0.054, SLO=10.0 ms).",
+        "timestamp": "2026-12-18T12:34:33+00:00",
+        "started_at": "2026-12-18T12:34:33+00:00",
+        "execution_duration_s": 0.0,
+        "metrics": null,
+        "error": null
+      }
+    ],
+    [
+      "s2_admit",
+      {
+        "id": "bff072b491",
+        "decision_id": "425621d1e1",
+        "job_id": "bff072b491",
+        "backend": "local",
+        "workload": "Live-Admit-Memory-2",
+        "workload_type": "memory",
+        "display_name": "GPU Memory Benchmark",
+        "config": {
+          "tensor_size_mb": 1024,
+          "num_tensors": 3,
+          "iterations": 250,
+          "requested_vram_mb": 3328
+        },
+        "vram_mb": 3328,
+        "slo_ms": 60.0,
+        "policy": "uncertainty_aware",
+        "admission_decision": "ADMIT",
+        "isolated_p95_ms": 23.9411,
+        "predicted_slowdown": 1.4232,
+        "predicted_p95_ms": 34.0723,
+        "interval_lower_ms": 14.0944,
+        "interval_upper_ms": 54.0504,
+        "uncertainty_tier": "HIGH",
+        "gpu_index": 0,
+        "status": "RUNNING",
+        "stage": "RUNNING",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "Live-Admit-Memory-2"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "vram=3328 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "pred=34.0723 ms"
+          },
+          {
+            "stage": "ADMITTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "ADMIT"
+          },
+          {
+            "stage": "ALLOCATED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "local-host GPU 0"
+          },
+          {
+            "stage": "RUNNING",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "Executing on GPU 0"
+          }
+        ],
+        "reason": "uncertainty_aware admitted 'Live-Admit-Memory-2' on GPU 0 (optimal candidate): pred p95=34.0723 ms, 90% CI=[14.0944, 54.0504] ms (uncertainty=HIGH, hist_risk=0.070, SLO=60.0 ms).",
+        "timestamp": "2026-12-18T12:34:34+00:00",
+        "started_at": "2026-12-18T12:34:34+00:00",
+        "execution_duration_s": 0.0,
+        "metrics": null,
+        "error": null
+      }
+    ],
+    [
+      "s3_queue",
+      {
+        "id": "966edfabcb",
+        "decision_id": "3501a939f5",
+        "job_id": null,
+        "backend": "local",
+        "workload": "Live-Queue-ResNet18-3",
+        "workload_type": "resnet18",
+        "display_name": "ResNet-18 Inference",
+        "config": {
+          "batch_size": 24,
+          "iterations": 120,
+          "image_source": "sample",
+          "image_data": "",
+          "requested_vram_mb": 1024
+        },
+        "vram_mb": 1088,
+        "slo_ms": 20.0,
+        "policy": "uncertainty_aware",
+        "admission_decision": "QUEUE",
+        "isolated_p95_ms": 4.8213,
+        "predicted_slowdown": null,
+        "predicted_p95_ms": null,
+        "interval_lower_ms": null,
+        "interval_upper_ms": null,
+        "uncertainty_tier": null,
+        "gpu_index": null,
+        "status": "QUEUED",
+        "stage": "QUEUED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "Live-Queue-ResNet18-3"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "vram=1088 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "pred=None ms"
+          },
+          {
+            "stage": "QUEUED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "All GPUs with sufficient free VRAM are currently occupied by active application-managed workloads (one_active_job_per_physical_gpu)."
+          }
+        ],
+        "reason": "All GPUs with sufficient free VRAM are currently occupied by active application-managed workloads (one_active_job_per_physical_gpu).",
+        "timestamp": "2026-12-18T12:34:34+00:00",
+        "execution_duration_s": null,
+        "metrics": null,
+        "error": null
+      }
+    ],
+    [
+      "s4_reject",
+      {
+        "id": "a5bbef773a",
+        "decision_id": "ecee3be532",
+        "job_id": null,
+        "backend": "local",
+        "workload": "Live-Reject-LLM-TightSLO",
+        "workload_type": "llm_inference",
+        "display_name": "LLM Autoregressive Inference",
+        "config": {
+          "batch_size": 2,
+          "prompt_length": 64,
+          "gen_tokens": 12,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 20,
+          "requested_vram_mb": 2048
+        },
+        "vram_mb": 2048,
+        "slo_ms": 5.0,
+        "policy": "uncertainty_aware",
+        "admission_decision": "QUEUE",
+        "isolated_p95_ms": 22.1804,
+        "predicted_slowdown": null,
+        "predicted_p95_ms": null,
+        "interval_lower_ms": null,
+        "interval_upper_ms": null,
+        "uncertainty_tier": null,
+        "gpu_index": null,
+        "status": "QUEUED",
+        "stage": "QUEUED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "Live-Reject-LLM-TightSLO"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "vram=2048 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "pred=None ms"
+          },
+          {
+            "stage": "QUEUED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "All GPUs with sufficient free VRAM are currently occupied by active application-managed workloads (one_active_job_per_physical_gpu)."
+          }
+        ],
+        "reason": "All GPUs with sufficient free VRAM are currently occupied by active application-managed workloads (one_active_job_per_physical_gpu).",
+        "timestamp": "2026-12-18T12:34:34+00:00",
+        "execution_duration_s": null,
+        "metrics": null,
+        "error": null
+      }
+    ]
+  ],
+  "gpus": {
+    "available": true,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX 4500 Ada Generation",
+        "utilization": 99.0,
+        "memory_utilization": 100.0,
+        "memory_total_mb": 24570,
+        "memory_used_mb": 4264,
+        "memory_free_mb": 19930,
+        "power_w": 53.53,
+        "temperature_c": 40
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX 4500 Ada Generation",
+        "utilization": 94.0,
+        "memory_utilization": 27.0,
+        "memory_total_mb": 24570,
+        "memory_used_mb": 2244,
+        "memory_free_mb": 21950,
+        "power_w": 78.2,
+        "temperature_c": 49
+      }
+    ]
+  },
+  "workloads": {
+    "counts": {
+      "submitted": 0,
+      "running": 2,
+      "queued": 2,
+      "completed": 0,
+      "failed": 0,
+      "cancelled": 0,
+      "rejected": 0,
+      "total": 4
+    },
+    "workloads": [
+      {
+        "id": "a5bbef773a",
+        "decision_id": "ecee3be532",
+        "job_id": null,
+        "backend": "local",
+        "workload": "Live-Reject-LLM-TightSLO",
+        "workload_type": "llm_inference",
+        "display_name": "LLM Autoregressive Inference",
+        "config": {
+          "batch_size": 2,
+          "prompt_length": 64,
+          "gen_tokens": 12,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 20,
+          "requested_vram_mb": 2048
+        },
+        "vram_mb": 2048,
+        "slo_ms": 5.0,
+        "policy": "uncertainty_aware",
+        "admission_decision": "QUEUE",
+        "isolated_p95_ms": 22.1804,
+        "predicted_slowdown": null,
+        "predicted_p95_ms": null,
+        "interval_lower_ms": null,
+        "interval_upper_ms": null,
+        "uncertainty_tier": null,
+        "gpu_index": null,
+        "status": "QUEUED",
+        "stage": "QUEUED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "Live-Reject-LLM-TightSLO"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "vram=2048 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "pred=None ms"
+          },
+          {
+            "stage": "QUEUED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "All GPUs with sufficient free VRAM are currently occupied by active application-managed workloads (one_active_job_per_physical_gpu)."
+          }
+        ],
+        "reason": "All GPUs with sufficient free VRAM are currently occupied by active application-managed workloads (one_active_job_per_physical_gpu).",
+        "timestamp": "2026-12-18T12:34:34+00:00",
+        "execution_duration_s": null,
+        "metrics": null,
+        "error": null
+      },
+      {
+        "id": "966edfabcb",
+        "decision_id": "3501a939f5",
+        "job_id": null,
+        "backend": "local",
+        "workload": "Live-Queue-ResNet18-3",
+        "workload_type": "resnet18",
+        "display_name": "ResNet-18 Inference",
+        "config": {
+          "batch_size": 24,
+          "iterations": 120,
+          "image_source": "sample",
+          "image_data": "",
+          "requested_vram_mb": 1024
+        },
+        "vram_mb": 1088,
+        "slo_ms": 20.0,
+        "policy": "uncertainty_aware",
+        "admission_decision": "QUEUE",
+        "isolated_p95_ms": 4.8213,
+        "predicted_slowdown": null,
+        "predicted_p95_ms": null,
+        "interval_lower_ms": null,
+        "interval_upper_ms": null,
+        "uncertainty_tier": null,
+        "gpu_index": null,
+        "status": "QUEUED",
+        "stage": "QUEUED",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "Live-Queue-ResNet18-3"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "vram=1088 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "pred=None ms"
+          },
+          {
+            "stage": "QUEUED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "All GPUs with sufficient free VRAM are currently occupied by active application-managed workloads (one_active_job_per_physical_gpu)."
+          }
+        ],
+        "reason": "All GPUs with sufficient free VRAM are currently occupied by active application-managed workloads (one_active_job_per_physical_gpu).",
+        "timestamp": "2026-12-18T12:34:34+00:00",
+        "execution_duration_s": null,
+        "metrics": null,
+        "error": null
+      },
+      {
+        "id": "bff072b491",
+        "decision_id": "425621d1e1",
+        "job_id": "bff072b491",
+        "backend": "local",
+        "workload": "Live-Admit-Memory-2",
+        "workload_type": "memory",
+        "display_name": "GPU Memory Benchmark",
+        "config": {
+          "tensor_size_mb": 1024,
+          "num_tensors": 3,
+          "iterations": 250,
+          "requested_vram_mb": 3328
+        },
+        "vram_mb": 3328,
+        "slo_ms": 60.0,
+        "policy": "uncertainty_aware",
+        "admission_decision": "ADMIT",
+        "isolated_p95_ms": 23.9411,
+        "predicted_slowdown": 1.4232,
+        "predicted_p95_ms": 34.0723,
+        "interval_lower_ms": 14.0944,
+        "interval_upper_ms": 54.0504,
+        "uncertainty_tier": "HIGH",
+        "gpu_index": 0,
+        "status": "RUNNING",
+        "stage": "RUNNING",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "Live-Admit-Memory-2"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "vram=3328 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "pred=34.0723 ms"
+          },
+          {
+            "stage": "ADMITTED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "ADMIT"
+          },
+          {
+            "stage": "ALLOCATED",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "local-host GPU 0"
+          },
+          {
+            "stage": "RUNNING",
+            "at": "2026-12-18T12:34:34+00:00",
+            "detail": "Executing on GPU 0"
+          }
+        ],
+        "reason": "uncertainty_aware admitted 'Live-Admit-Memory-2' on GPU 0 (optimal candidate): pred p95=34.0723 ms, 90% CI=[14.0944, 54.0504] ms (uncertainty=HIGH, hist_risk=0.070, SLO=60.0 ms).",
+        "timestamp": "2026-12-18T12:34:34+00:00",
+        "started_at": "2026-12-18T12:34:34+00:00",
+        "execution_duration_s": 1.9,
+        "metrics": null,
+        "error": null,
+        "return_code": null
+      },
+      {
+        "id": "1433b5b84d",
+        "decision_id": "f1c9ebe7de",
+        "job_id": "1433b5b84d",
+        "backend": "local",
+        "workload": "Live-Admit-Matrix-1",
+        "workload_type": "matrix",
+        "display_name": "Matrix Multiplication",
+        "config": {
+          "matrix_dim": 4096,
+          "iterations": 1200,
+          "duration_seconds": 6,
+          "requested_vram_mb": 2048
+        },
+        "vram_mb": 2048,
+        "slo_ms": 10.0,
+        "policy": "uncertainty_aware",
+        "admission_decision": "ADMIT",
+        "isolated_p95_ms": 1.4205,
+        "predicted_slowdown": 1.3132,
+        "predicted_p95_ms": 1.8654,
+        "interval_lower_ms": 1.039,
+        "interval_upper_ms": 2.6917,
+        "uncertainty_tier": "HIGH",
+        "gpu_index": 1,
+        "status": "RUNNING",
+        "stage": "RUNNING",
+        "stage_history": [
+          {
+            "stage": "SUBMITTED",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "Live-Admit-Matrix-1"
+          },
+          {
+            "stage": "CHARACTERIZED",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "vram=2048 MiB"
+          },
+          {
+            "stage": "PREDICTED",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "pred=1.8654 ms"
+          },
+          {
+            "stage": "ADMITTED",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "ADMIT"
+          },
+          {
+            "stage": "ALLOCATED",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "local-host GPU 1"
+          },
+          {
+            "stage": "RUNNING",
+            "at": "2026-12-18T12:34:33+00:00",
+            "detail": "Executing on GPU 1"
+          }
+        ],
+        "reason": "uncertainty_aware admitted 'Live-Admit-Matrix-1' on GPU 1 (optimal candidate): pred p95=1.8654 ms, 90% CI=[1.039, 2.6917] ms (uncertainty=HIGH, hist_risk=0.054, SLO=10.0 ms).",
+        "timestamp": "2026-12-18T12:34:33+00:00",
+        "started_at": "2026-12-18T12:34:33+00:00",
+        "execution_duration_s": 1.9,
+        "metrics": null,
+        "error": null,
+        "return_code": null
+      }
+    ]
+  }
+}

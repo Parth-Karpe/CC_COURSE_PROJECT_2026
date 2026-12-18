@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>GPU Scheduling Experiment Report</title>
+<style>
+body{background:#0b1220;color:#e7eefb;font-family:Segoe UI,Arial,sans-serif;
+padding:35px;max-width:1100px;margin:auto}
+h1{font-size:29px}p{color:#9eb0ca;line-height:1.7}
+.card{background:#142136;border:1px solid #293d59;border-radius:12px;
+padding:20px;margin:20px 0}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+td,th{text-align:left;padding:13px;border-bottom:1px solid #293d59}
+th{color:#82baff;font-size:12px}
+small{color:#91a4bf}
+</style></head><body>
+<h1>GPU Scheduling ? Experiment Report</h1>
+<p>Real CUDA measurements collected from two physical NVIDIA RTX 4500 Ada GPUs.</p>
+<div class="card"><h2>Scenario comparison</h2>
+<p>p95 values represent measured matrix-operation latency. The delta is relative
+to the average of the two isolated GPU runs. Positive values indicate higher
+latency than that isolated baseline.</p>
+<table><thead><tr><th>Scenario</th><th>Workloads</th>
+<th>Mean p95</th><th>Mean throughput</th><th>p95 change</th></tr></thead>
+<tbody><tr><td>isolated_gpu0</td><td>1</td><td>1.6220 ms</td><td>663.89</td><td>+5.49%</td></tr><tr><td>isolated_gpu1</td><td>1</td><td>1.4531 ms</td><td>650.27</td><td>-5.49%</td></tr><tr><td>co_located_gpu0</td><td>2</td><td>3.3075 ms</td><td>279.90</td><td>+115.11%</td></tr><tr><td>distributed_two_gpus</td><td>2</td><td>1.6031 ms</td><td>648.31</td><td>+4.26%</td></tr></tbody></table></div>
+<div class="card"><h2>Interpretation</h2>
+<p>Same-GPU co-location and separate-GPU execution are compared using actual
+workload measurements. This is an initial controlled experiment, not a
+statistical performance guarantee. Repeat trials and control for GPU clocks,
+temperature and background activity before drawing strong conclusions.</p>
+<p><small>Generated: 2026-12-12T11:15:22.904198+00:00</small></p></div>
+</body></html>

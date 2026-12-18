@@ -1,0 +1,66 @@
+{
+  "created_at": "2026-12-13T05:50:22+00:00",
+  "seed": 101,
+  "repetitions": 5,
+  "warmup_repetitions": 1,
+  "profiles": {
+    "matrix_heavy": {
+      "workload_type": "matrix",
+      "config": {
+        "matrix_dim": 4096,
+        "duration_seconds": 4,
+        "iterations": 100000,
+        "requested_vram_mb": 2048
+      }
+    },
+    "mem_heavy": {
+      "workload_type": "memory",
+      "config": {
+        "tensor_size_mb": 1024,
+        "num_tensors": 3,
+        "iterations": 170,
+        "requested_vram_mb": 3328
+      }
+    }
+  },
+  "slos_ms": {
+    "matrix_heavy": 1.65,
+    "mem_heavy": 17.5
+  },
+  "environment": {
+    "python_version": "3.12.3",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "torch_version": "2.11.0+cu128",
+    "torch_cuda_version": "12.8",
+    "gpus": {
+      "0": {
+        "index": 0,
+        "name": "NVIDIA RTX 4500 Ada Generation",
+        "utilization": 5.0,
+        "memory_utilization": 6.0,
+        "memory_total_mb": 24570,
+        "memory_used_mb": 977,
+        "memory_free_mb": 23217,
+        "power_w": 5.31,
+        "temperature_c": 37
+      },
+      "1": {
+        "index": 1,
+        "name": "NVIDIA RTX 4500 Ada Generation",
+        "utilization": 0.0,
+        "memory_utilization": 0.0,
+        "memory_total_mb": 24570,
+        "memory_used_mb": 0,
+        "memory_free_mb": 24193,
+        "power_w": 3.04,
+        "temperature_c": 35
+      }
+    }
+  },
+  "counts": {
+    "total_workload_rows_incl_warmup": 42,
+    "measured_workload_rows": 35,
+    "idle_rows": 12,
+    "telemetry_samples": 624
+  }
+}

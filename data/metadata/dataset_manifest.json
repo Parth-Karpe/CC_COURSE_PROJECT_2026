@@ -1,0 +1,197 @@
+{
+  "created_at": "2026-12-16T05:47:37+00:00",
+  "seed": 101,
+  "trials": 2,
+  "gpus": {
+    "0": {
+      "index": 0,
+      "name": "NVIDIA RTX 4500 Ada Generation",
+      "utilization": 1.0,
+      "memory_utilization": 0.0,
+      "memory_total_mb": 24570,
+      "memory_used_mb": 845,
+      "memory_free_mb": 23349,
+      "power_w": 35.37,
+      "temperature_c": 51
+    },
+    "1": {
+      "index": 1,
+      "name": "NVIDIA RTX 4500 Ada Generation",
+      "utilization": 0.0,
+      "memory_utilization": 0.0,
+      "memory_total_mb": 24570,
+      "memory_used_mb": 0,
+      "memory_free_mb": 24193,
+      "power_w": 8.56,
+      "temperature_c": 47
+    }
+  },
+  "profiles": {
+    "matrix_med": {
+      "workload_type": "matrix",
+      "config": {
+        "matrix_dim": 2048,
+        "duration_seconds": 4,
+        "iterations": 100000,
+        "requested_vram_mb": 512
+      }
+    },
+    "matrix_heavy": {
+      "workload_type": "matrix",
+      "config": {
+        "matrix_dim": 4096,
+        "duration_seconds": 4,
+        "iterations": 100000,
+        "requested_vram_mb": 2048
+      }
+    },
+    "resnet_light": {
+      "workload_type": "resnet18",
+      "config": {
+        "batch_size": 24,
+        "iterations": 450,
+        "image_source": "sample",
+        "requested_vram_mb": 1024
+      }
+    },
+    "resnet_heavy": {
+      "workload_type": "resnet18",
+      "config": {
+        "batch_size": 48,
+        "iterations": 400,
+        "image_source": "sample",
+        "requested_vram_mb": 2048
+      }
+    },
+    "mnist_light": {
+      "workload_type": "mnist_training",
+      "config": {
+        "batch_size": 32,
+        "epochs": 18,
+        "learning_rate": 0.001,
+        "requested_vram_mb": 1024
+      }
+    },
+    "mnist_heavy": {
+      "workload_type": "mnist_training",
+      "config": {
+        "batch_size": 24,
+        "epochs": 20,
+        "learning_rate": 0.001,
+        "requested_vram_mb": 1536
+      }
+    },
+    "mem_light": {
+      "workload_type": "memory",
+      "config": {
+        "tensor_size_mb": 512,
+        "num_tensors": 2,
+        "iterations": 320,
+        "requested_vram_mb": 1280
+      }
+    },
+    "mem_heavy": {
+      "workload_type": "memory",
+      "config": {
+        "tensor_size_mb": 1024,
+        "num_tensors": 3,
+        "iterations": 170,
+        "requested_vram_mb": 3328
+      }
+    },
+    "nlp_light": {
+      "workload_type": "transformer_nlp",
+      "config": {
+        "batch_size": 8,
+        "sequence_length": 128,
+        "hidden_dim": 512,
+        "num_layers": 6,
+        "iterations": 250,
+        "requested_vram_mb": 1536
+      }
+    },
+    "nlp_heavy": {
+      "workload_type": "transformer_nlp",
+      "config": {
+        "batch_size": 16,
+        "sequence_length": 256,
+        "hidden_dim": 512,
+        "num_layers": 6,
+        "iterations": 160,
+        "requested_vram_mb": 2560
+      }
+    },
+    "llm_light": {
+      "workload_type": "llm_inference",
+      "config": {
+        "batch_size": 2,
+        "prompt_length": 64,
+        "gen_tokens": 12,
+        "hidden_dim": 512,
+        "num_layers": 6,
+        "iterations": 80,
+        "requested_vram_mb": 1536
+      }
+    },
+    "llm_heavy": {
+      "workload_type": "llm_inference",
+      "config": {
+        "batch_size": 4,
+        "prompt_length": 128,
+        "gen_tokens": 16,
+        "hidden_dim": 512,
+        "num_layers": 6,
+        "iterations": 60,
+        "requested_vram_mb": 2560
+      }
+    }
+  },
+  "feature_names": [
+    "category_code",
+    "is_matrix",
+    "is_resnet",
+    "is_mnist",
+    "is_memory",
+    "is_transformer_nlp",
+    "is_llm",
+    "compute_intensity",
+    "memory_bw_intensity",
+    "training_flag",
+    "work_scale",
+    "requested_vram_gb",
+    "pre_gpu_util_pct",
+    "pre_mem_util_pct",
+    "pre_vram_used_ratio",
+    "pre_vram_free_gb",
+    "pre_power_w",
+    "pre_temp_c",
+    "concurrent_count",
+    "is_colocated",
+    "corunner_vram_gb",
+    "corunner_compute_sum",
+    "corunner_membw_sum",
+    "combined_compute_pressure",
+    "combined_membw_pressure",
+    "cross_compute_membw",
+    "vram_request_to_free_ratio",
+    "gpu_index",
+    "hist_gpu_util_pct",
+    "hist_vram_pressure_ratio",
+    "hist_power_w",
+    "hist_temp_c",
+    "hist_arrival_rate_hr",
+    "hist_coloc_freq",
+    "hist_interference_slowdown",
+    "hist_availability_score"
+  ],
+  "counts": {
+    "raw_runs": 182,
+    "telemetry_samples": 2492,
+    "processed_rows": 182
+  },
+  "files": {
+    "raw_runs": "data/raw/cc_runs.csv",
+    "raw_telemetry": "data/raw/cc_telemetry.csv",
+    "processed_dataset": "data/processed/cc_dataset.csv"
+  }
+}

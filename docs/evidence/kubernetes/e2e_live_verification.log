@@ -1,0 +1,131 @@
+[16:12:39] === 1. CLUSTER DISCOVERY & DEVICE PLUGIN VERIFICATION ===
+[16:12:40] Saved cluster_discovery.log
+[16:12:46] Captured screenshot 01_overview_live_cluster.png (1440x1130)
+[16:12:48] Captured screenshot 02_submit_k8s_workload.png (1440x1160)
+[16:12:48] === 2. CONCURRENT 3-JOB SUBMISSION (EXCLUSIVITY & QUEUEING TEST) ===
+[16:12:48] Submitted E2E-Matrix-A: HTTP 202 job=cc-matrix-5abb7edf preflight=ADMIT
+[16:12:48] Submitted E2E-Matrix-B: HTTP 202 job=cc-matrix-e478f0b1 preflight=ADMIT
+[16:12:48] Submitted E2E-ResNet-Queued: HTTP 202 job=cc-resnet18-f2d98576 preflight=ADMIT
+[16:12:49] LIVE CONCURRENCY CHECK: running_nodes=['cc-gpu-cluster-worker', 'cc-gpu-cluster-worker2'] queued_pods=['cc-resnet18-f2d98576-qcbdd'] overview={'total_nodes': 3, 'worker_nodes': 2, 'healthy_nodes': 3, 'unhealthy_nodes': 0, 'physical_gpus_exposed': 2, 'device_plugin_allocatable_total': 4, 'allocated_gpu_workloads': 2, 'available_gpu_slots': 0, 'telemetry_available': True}
+[16:12:49] kubectl get pods -n gpu-cc-scheduler -o wide (DURING CONCURRENT RUN):
+NAME                                READY   STATUS    RESTARTS   AGE     IP           NODE                           NOMINATED NODE   READINESS GATES
+cc-gpu-scheduler-7c5668bfcc-km8gr   1/1     Running   0          2m39s   10.244.0.6   cc-gpu-cluster-control-plane   <none>           <none>
+cc-matrix-5abb7edf-c88qz            1/1     Running   0          1s      10.244.1.4   cc-gpu-cluster-worker2         <none>           <none>
+cc-matrix-e478f0b1-tj5d9            1/1     Running   0          1s      10.244.2.3   cc-gpu-cluster-worker          <none>           <none>
+cc-resnet18-f2d98576-qcbdd          0/1     Pending   0          1s      <none>       <none>                         <none>           <none>
+[16:12:49] kubectl get events -n gpu-cc-scheduler (DURING CONCURRENT RUN):
+LAST SEEN   TYPE     REASON                   OBJECT                                   MESSAGE
+10m         Normal   ScheduledByCCScheduler   pod/cc-matrix-41ca09da-4r76l             Assigned gpu-cc-scheduler/cc-matrix-41ca09da-4r76l to cc-gpu-cluster-worker2 (GPU slot 1, pred p95=0.1893 ms, 90% CI=[0.1751, 0.2036], uncertainty=LOW).
+10m         Normal   SuccessfulCreate         job/cc-matrix-41ca09da                   Created pod: cc-matrix-41ca09da-4r76l
+10m         Normal   Started                  pod/cc-matrix-41ca09da-4r76l             Container started
+10m         Normal   Created                  pod/cc-matrix-41ca09da-4r76l             Container created
+10m         Normal   Pulled                   pod/cc-matrix-41ca09da-4r76l             Container image "gpu-interference-scheduler:latest" already present on machine and can be accessed by the pod
+10m         Normal   Completed                job/cc-matrix-41ca09da                   Job completed
+2m39s       Normal   SuccessfulCreate         replicaset/cc-gpu-scheduler-7c5668bfcc   Created pod: cc-gpu-scheduler-7c5668bfcc-km8gr
+2m39s       Normal   ScalingReplicaSet        deployment/cc-gpu-scheduler              Scaled up replica set cc-gpu-scheduler-7c5668bfcc from 0 to 1
+2m39s       Normal   Scheduled                pod/cc-gpu-scheduler-7c5668bfcc-km8gr    Successfully assigned gpu-cc-scheduler/cc-gpu-scheduler-7c5668bfcc-km8gr to cc-gpu-cluster-control-plane
+2m38s       Normal   Started                  pod/cc-gpu-scheduler-7c5668bfcc-km8gr    Container started
+2m38s       Normal   Created                  pod/cc-gpu-scheduler-7c5668bfcc-km8gr    Container created
+2m38s       Normal   Pulled                   pod/cc-gpu-scheduler-7c5668bfcc-km8gr    Container image "cc-gpu-scheduler:latest" already present on machine and can be accessed by the pod
+2m33s       Normal   ScalingReplicaSet        deployment/cc-gpu-scheduler              Scaled down replica set cc-gpu-scheduler-6cf5449c79 from 1 to 0
+2m33s       Normal   Killing                  pod/cc-gpu-scheduler-6cf5449c79-h2krv    Stopping container cc-gpu-scheduler
+2m33s       Normal   SuccessfulDelete         replicaset/cc-gpu-scheduler-6cf5449c79   Deleted pod: cc-gpu-scheduler-6cf5449c79-h2krv
+1s          Normal   Created                  pod/cc-matrix-5abb7edf-c88qz             Container created
+1s          Normal   Pulled                   pod/cc-matrix-5abb7edf-c88qz             Container image "gpu-interference-scheduler:latest" already present on machine and can be accessed by the pod
+1s          Normal   ScheduledByCCScheduler   pod/cc-matrix-5abb7edf-c88qz             Assigned gpu-cc-scheduler/cc-matrix-5abb7edf-c88qz to cc-gpu-cluster-worker2 (GPU slot 1, pred p95=1.4075 ms, 90% CI=[1.3014, 1.5136], uncertainty=LOW).
+1s          Normal   Started                  pod/cc-matrix-5abb7edf-c88qz             Container started
+1s          Normal   SuccessfulCreate         job/cc-matrix-5abb7edf                   Created pod: cc-matrix-5abb7edf-c88qz
+1s          Normal   ScheduledByCCScheduler   pod/cc-matrix-e478f0b1-tj5d9             Assigned gpu-cc-scheduler/cc-matrix-e478f0b1-tj5d9 to cc-gpu-cluster-worker (GPU slot 0, pred p95=1.4426 ms, 90% CI=[1.1235, 1.7616], uncertainty=MODERATE).
+1s          Normal   Pulled                   pod/cc-matrix-e478f0b1-tj5d9             Container image "gpu-interference-scheduler:latest" already present on machine and can be accessed by the pod
+1s          Normal   Created                  pod/cc-matrix-e478f0b1-tj5d9             Container created
+1s          Normal   Started                  pod/cc-matrix-e478f0b1-tj5d9             Container started
+1s          Normal   SuccessfulCreate         job/cc-matrix-e478f0b1                   Created pod: cc-matrix-e478f0b1-tj5d9
+1s          Normal   SuccessfulCreate         job/cc-resnet18-f2d98576                 Created pod: cc-resnet18-f2d98576-qcbdd
+0s          Normal   QueuedByCCScheduler      pod/cc-resnet18-f2d98576-qcbdd           All healthy GPU worker nodes are currently executing active GPU workloads; holding Pending under 1-workload-per-physical-GPU exclusivity.
+[16:12:51] Captured screenshot 03_k8s_exclusivity_and_queueing.png (1440x1690)
+[16:12:54] Captured screenshot 04_physical_gpus_during_k8s_exec.png (1440x1720)
+[16:12:54] Waiting for E2E-Matrix-A, E2E-Matrix-B, and dequeued E2E-ResNet-Queued to complete...
+[16:13:12] === 3. ADDITIONAL WORKLOAD PROFILES + REJECTION + FAILURE HANDLING ===
+[16:13:12] Submitted E2E-MNIST-Train: HTTP 202 job=cc-mnist-training-7d9db908
+[16:13:12] Submitted E2E-Mem-Sweep: HTTP 202 job=cc-memory-3ee8ab14
+[16:13:12] Submitted E2E-TightSLO-Reject: HTTP 202 job=cc-matrix-4be24283
+[16:13:12] Submitting intentional container-failure test Job cc-failtest-e2e: job.batch/cc-failtest-e2e created
+[16:13:23] === 4. FINAL KUBERNETES SNAPSHOT SUMMARY ===
+[16:13:23] Pod=cc-failtest-e2e-h74vt workload=E2E-Container-Fail status=FAILED adm=ADMITTED node=cc-gpu-cluster-worker2 slot=1 uuid=None pred=1.4125 actual=None err=Error (exit 1):
+[16:13:23] Pod=cc-matrix-4be24283-s72nt workload=E2E-TightSLO-Reject status=REJECTED adm=REJECTED node=None slot=None uuid=None pred=1.4168 actual=None err=Admission rejected by uncertainty_aware: best candidate GPU 2 interval_upper_ms=1.5229 ms exceeds latency SLO 0.05 ms (uncertainty=LOW).
+[16:13:23] Pod=cc-memory-3ee8ab14-wkxzz workload=E2E-Mem-Sweep status=COMPLETED adm=ADMITTED node=cc-gpu-cluster-worker2 slot=1 uuid=bbf9e0bb-4d0d-203e-019a-acc9899cad75 pred=16.8643 actual=11.9583 err=None
+[16:13:23] Pod=cc-mnist-training-7d9db908-jw62n workload=E2E-MNIST-Train status=COMPLETED adm=ADMITTED node=cc-gpu-cluster-worker slot=0 uuid=5e65e27d-7008-de49-00ea-d21214f5656d pred=1.565 actual=83.2693 err=None
+[16:13:23] Pod=cc-matrix-5abb7edf-c88qz workload=E2E-Matrix-A status=COMPLETED adm=ADMITTED node=cc-gpu-cluster-worker2 slot=1 uuid=bbf9e0bb-4d0d-203e-019a-acc9899cad75 pred=1.4075 actual=1.43462 err=None
+[16:13:23] Pod=cc-matrix-e478f0b1-tj5d9 workload=E2E-Matrix-B status=COMPLETED adm=ADMITTED node=cc-gpu-cluster-worker slot=0 uuid=5e65e27d-7008-de49-00ea-d21214f5656d pred=1.4426 actual=1.42918 err=None
+[16:13:23] Pod=cc-resnet18-f2d98576-qcbdd workload=E2E-ResNet-Queued status=COMPLETED adm=ADMITTED node=cc-gpu-cluster-worker2 slot=1 uuid=bbf9e0bb-4d0d-203e-019a-acc9899cad75 pred=7.5904 actual=6.2525 err=None
+[16:13:23] kubectl get pods,jobs -n gpu-cc-scheduler -o wide:
+NAME                                    READY   STATUS      RESTARTS   AGE     IP           NODE                           NOMINATED NODE   READINESS GATES
+pod/cc-failtest-e2e-h74vt               0/1     Error       0          8s      10.244.1.7   cc-gpu-cluster-worker2         <none>           <none>
+pod/cc-gpu-scheduler-7c5668bfcc-km8gr   1/1     Running     0          3m13s   10.244.0.6   cc-gpu-cluster-control-plane   <none>           <none>
+pod/cc-matrix-4be24283-s72nt            0/1     Pending     0          8s      <none>       <none>                         <none>           <none>
+pod/cc-matrix-5abb7edf-c88qz            0/1     Completed   0          35s     10.244.1.4   cc-gpu-cluster-worker2         <none>           <none>
+pod/cc-matrix-e478f0b1-tj5d9            0/1     Completed   0          35s     10.244.2.3   cc-gpu-cluster-worker          <none>           <none>
+pod/cc-memory-3ee8ab14-wkxzz            0/1     Completed   0          9s      10.244.1.6   cc-gpu-cluster-worker2         <none>           <none>
+pod/cc-mnist-training-7d9db908-jw62n    0/1     Completed   0          9s      10.244.2.4   cc-gpu-cluster-worker          <none>           <none>
+pod/cc-resnet18-f2d98576-qcbdd          0/1     Completed   0          35s     10.244.1.5   cc-gpu-cluster-worker2         <none>           <none>
+
+NAME                                   STATUS     COMPLETIONS   DURATION   AGE   CONTAINERS            IMAGES                              SELECTOR
+job.batch/cc-failtest-e2e              Failed     0/1           8s         8s    gpu-workload-runner   gpu-interference-scheduler:latest   batch.kubernetes.io/controller-uid=f8f66ac7-6070-4918-a47a-a720249a388e
+job.batch/cc-matrix-4be24283           Running    0/1           8s         8s    gpu-workload-runner   gpu-interference-scheduler:latest   batch.kubernetes.io/controller-uid=a5d89f21-6015-4d4e-980f-e602c43d8702
+job.batch/cc-matrix-5abb7edf           Complete   1/1           21s        35s   gpu-workload-runner   gpu-interference-scheduler:latest   batch.kubernetes.io/controller-uid=ef2338ea-8731-4697-8e1e-fd9534a33b74
+job.batch/cc-matrix-e478f0b1           Complete   1/1           22s        35s   gpu-workload-runner   gpu-interference-scheduler:latest   batch.kubernetes.io/controller-uid=bc714f69-9c24-42b2-a69e-de5c1b69e776
+job.batch/cc-memory-3ee8ab14           Complete   1/1           4s         9s    gpu-workload-runner   gpu-interference-scheduler:latest   batch.kubernetes.io/controller-uid=6532082a-a002-4e54-83f5-1a9bb85fe129
+job.batch/cc-mnist-training-7d9db908   Complete   1/1           9s         9s    gpu-workload-runner   gpu-interference-scheduler:latest   batch.kubernetes.io/controller-uid=b30af586-0e74-45f5-a03a-b39afce5468d
+job.batch/cc-resnet18-f2d98576         Complete   1/1           26s        35s   gpu-workload-runner   gpu-interference-scheduler:latest   batch.kubernetes.io/controller-uid=6f13641a-e285-4a0c-a7fa-87153eb69731
+[16:13:23] cc-gpu-scheduler logs:
+[2026-12-13T10:40:09+00:00] cc-gpu-scheduler started (auth=in-cluster-serviceaccount, port=8766, poll=1.0s)
+[2026-12-13T10:42:46+00:00] gpu-cc-scheduler/cc-matrix-5abb7edf-c88qz -> ADMITTED node=cc-gpu-cluster-worker2 p95=1.4075 unc=LOW
+[2026-12-13T10:42:46+00:00] gpu-cc-scheduler/cc-matrix-e478f0b1-tj5d9 -> ADMITTED node=cc-gpu-cluster-worker p95=1.4426 unc=MODERATE
+[2026-12-13T10:42:47+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:42:48+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:42:49+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:42:50+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:42:51+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:42:52+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:42:53+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:42:54+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:42:55+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:42:56+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:42:58+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:42:59+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:00+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:01+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:02+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:03+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:04+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:05+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:06+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:07+00:00] gpu-cc-scheduler/cc-resnet18-f2d98576-qcbdd -> ADMITTED node=cc-gpu-cluster-worker2 p95=7.5904 unc=LOW
+[2026-12-13T10:43:13+00:00] gpu-cc-scheduler/cc-memory-3ee8ab14-wkxzz -> ADMITTED node=cc-gpu-cluster-worker2 p95=16.8643 unc=MODERATE
+[2026-12-13T10:43:13+00:00] gpu-cc-scheduler/cc-mnist-training-7d9db908-jw62n -> ADMITTED node=cc-gpu-cluster-worker p95=1.565 unc=MODERATE
+[2026-12-13T10:43:13+00:00] gpu-cc-scheduler/cc-failtest-e2e-h74vt -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:13+00:00] gpu-cc-scheduler/cc-matrix-4be24283-s72nt -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:12+00:00] gpu-cc-scheduler/cc-failtest-e2e-h74vt -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:12+00:00] gpu-cc-scheduler/cc-matrix-4be24283-s72nt -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:13+00:00] gpu-cc-scheduler/cc-failtest-e2e-h74vt -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:13+00:00] gpu-cc-scheduler/cc-matrix-4be24283-s72nt -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:14+00:00] gpu-cc-scheduler/cc-failtest-e2e-h74vt -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:14+00:00] gpu-cc-scheduler/cc-matrix-4be24283-s72nt -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:15+00:00] gpu-cc-scheduler/cc-failtest-e2e-h74vt -> ADMITTED node=cc-gpu-cluster-worker2 p95=1.4125 unc=LOW
+[2026-12-13T10:43:15+00:00] gpu-cc-scheduler/cc-matrix-4be24283-s72nt -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:16+00:00] gpu-cc-scheduler/cc-matrix-4be24283-s72nt -> QUEUED node=None p95=None unc=UNAVAILABLE
+[2026-12-13T10:43:17+00:00] gpu-cc-scheduler/cc-matrix-4be24283-s72nt -> REJECTED node=None p95=1.4168 unc=LOW
+[16:13:26] Captured screenshot 05_k8s_completed_and_pred_vs_actual.png (1440x2282)
+[16:13:28] Captured screenshot 06_k8s_pod_logs_and_gpu_uuid.png (1440x2518)
+[16:13:28] === 5. CLEANUP & RESOURCE RELEASE VERIFICATION ===
+[16:13:28] Deleted cc-matrix-5abb7edf: HTTP 200 status=Success
+[16:13:28] Deleted cc-matrix-e478f0b1: HTTP 200 status=Success
+[16:13:28] Deleted cc-resnet18-f2d98576: HTTP 200 status=Success
+[16:13:28] Deleted cc-mnist-training-7d9db908: HTTP 200 status=Success
+[16:13:28] Deleted cc-memory-3ee8ab14: HTTP 200 status=Success
+[16:13:28] Deleted cc-matrix-4be24283: HTTP 200 status=Success
+[16:13:28] Deleted cc-failtest-e2e: HTTP 200 status=Success
+[16:13:31] kubectl get pods,jobs -n gpu-cc-scheduler (AFTER CLEANUP):
+NAME                                    READY   STATUS    RESTARTS   AGE     IP           NODE                           NOMINATED NODE   READINESS GATES
+pod/cc-gpu-scheduler-7c5668bfcc-km8gr   1/1     Running   0          3m23s   10.244.0.6   cc-gpu-cluster-control-plane   <none>           <none>
+[16:13:31] Post-cleanup overview: {'total_nodes': 3, 'worker_nodes': 2, 'healthy_nodes': 3, 'unhealthy_nodes': 0, 'physical_gpus_exposed': 2, 'device_plugin_allocatable_total': 4, 'allocated_gpu_workloads': 0, 'available_gpu_slots': 2, 'telemetry_available': True}

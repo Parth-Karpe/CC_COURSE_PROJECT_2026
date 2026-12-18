@@ -1,0 +1,20 @@
+# Isolated 3-node kind cluster for CC Uncertainty-Aware GPU Scheduling research
+# Cluster name: cc-gpu-cluster (uses dedicated k8s/.cc-kubeconfig.yaml; never alters ~/.kube/config)
+# Note: On this WSL2 dual-GPU workstation, both NVIDIA RTX 4500 Ada GPUs live on the host;
+# cc-gpu-cluster-worker is mapped exclusively to physical GPU 0 (nvidia.com/gpu: 1) and
+# cc-gpu-cluster-worker2 is mapped exclusively to physical GPU 1 (nvidia.com/gpu: 1).
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: cc-gpu-cluster
+nodes:
+  - role: control-plane
+    labels:
+      cc-gpu/node-role: control-plane
+  - role: worker
+    labels:
+      cc-gpu/node-role: gpu-worker
+      cc-gpu/gpu-slot: "0"
+  - role: worker
+    labels:
+      cc-gpu/node-role: gpu-worker
+      cc-gpu/gpu-slot: "1"

@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPU Cluster Scheduler</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="ui-overrides">
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <div class="sb-backdrop" id="sb-backdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sb-top">
+      <div class="sb-brand">
+        <span class="logo">GS</span>
+        <div class="sb-title">
+          GPU Cluster Scheduler
+          <small>v2 · Editorial Telemetry</small>
+        </div>
+      </div>
+      <button type="button" class="sb-collapse-btn" id="sidebar-toggle" title="Collapse or expand sidebar" aria-label="Toggle sidebar">⇄</button>
+    </div>
+
+    <nav class="sb-nav">
+      <button type="button" class="nav-item active" data-view="overview" title="Overview">
+        <span class="nav-ico">OV</span><span class="nav-lbl">Overview</span>
+      </button>
+      <button type="button" class="nav-item" data-view="submit" title="Submit Workload">
+        <span class="nav-ico">SW</span><span class="nav-lbl">Submit Workload</span>
+      </button>
+      <button type="button" class="nav-item" data-view="workloads" title="Workloads">
+        <span class="nav-ico">WL</span><span class="nav-lbl">Workloads</span><span class="nav-cnt mono" id="nav-wl-cnt">0</span>
+      </button>
+      <button type="button" class="nav-item" data-view="intelligence" title="Scheduling Intelligence">
+        <span class="nav-ico">SI</span><span class="nav-lbl">Scheduling Intelligence</span>
+      </button>
+      <button type="button" class="nav-item" data-view="kubernetes" title="Kubernetes">
+        <span class="nav-ico">K8</span><span class="nav-lbl">Kubernetes</span><span class="nav-cnt mono" id="nav-gpu-cnt">0</span>
+      </button>
+      <button type="button" class="nav-item" data-view="workflow" title="System Workflow">
+        <span class="nav-ico">WF</span><span class="nav-lbl">System Workflow</span>
+      </button>
+    </nav>
+
+    <div class="sb-foot">
+      <div>Policy: <span class="mono">1 job / GPU</span></div>
+      <div>Reserve: <span class="mono">512 MiB</span></div>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div class="top-left">
+        <button type="button" class="mobile-btn" id="mobile-nav-btn" aria-label="Open navigation">☰</button>
+        <div>
+          <span class="top-id">GPU Cluster Scheduler</span>
+          <span class="top-crumb" id="top-crumb">· Overview</span>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="pill-status"><i class="dot" id="sys-dot"></i><span id="sys-status">Connecting…</span></span>
+        <span class="small mono" id="updated">—</span>
+        <div class="th">
+          <button type="button" class="g sm" id="thb">◐ <span id="thn">Ivory · Teal</span></button>
+          <div class="pop" id="thp" hidden></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <!-- ==================== PAGE 1: OVERVIEW ==================== -->
+      <section class="module-view active" id="view-overview" data-crumb="Overview">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Cluster Telemetry &amp; Control Center</div>
+            <h1 class="page-title">Live Execution &amp; GPU Cluster Overview</h1>
+            <p class="page-desc" id="ov-subtitle">Real-time workload lifecycle, GPU telemetry, conformal prediction intervals, and SLO compliance.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="g" id="ov-demo-camp-btn">▶ Run Auto Campaign</button>
+            <button type="button" onclick="switchModule('submit')">+ Submit Workload</button>
+          </div>
+        </div>
+
+        <div class="grid g6" id="ov-kpis"></div>
+
+        <div id="ov-campaign-box" style="display:none" class="camp-banner"></div>
+
+        <div class="p" id="ov-pipeline-panel" style="margin-bottom:16px">
+          <div class="pipe-head">
+            <div>
+              <h2 style="margin:0 0 3px">Live Workload Execution Pipeline</h2>
+              <div class="small" id="ov-pipe-meta">Submit a workload or start a campaign to watch real-time stage transitions.</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <select id="ov-focus-select" style="width:auto;min-width:220px" aria-label="Focused workload"></select>
+              <span class="b SUBMITTED" id="ov-focus-badge">IDLE</span>
+            </div>
+          </div>
+          <div class="pipe-steps" id="ov-pipe-steps"></div>
+          <div class="state-strip" id="ov-state-strip"></div>
+        </div>
+
+        <div class="grid g2" id="ov-gpus">
+          <div class="p"><div class="empty-msg">Waiting for live GPU telemetry…</div></div>
+        </div>
+
+        <div class="grid g3" style="margin-bottom:20px">
+          <div class="p">
+            <div class="chart-head">
+              <h2 style="margin:0">GPU Utilization Over Time</h2>
+              <div class="chart-legend" id="ov-util-legend"></div>
+            </div>
+            <div class="chart-surface"><svg id="ov-util-svg" viewBox="0 0 420 155" width="100%"></svg></div>
+          </div>
+          <div class="p">
+            <div class="chart-head">
+              <h2 style="margin:0">VRAM Utilization Over Time</h2>
+              <div class="chart-legend" id="ov-vram-legend"></div>
+            </div>
+            <div class="chart-surface"><svg id="ov-vram-svg" viewBox="0 0 420 155" width="100%"></svg></div>
+          </div>
+          <div class="p">
+            <div class="chart-head">
+              <h2 style="margin:0">Predicted (90% CI) vs Actual p95</h2>
+              <div class="chart-legend">
+                <span><i style="background:var(--ac)"></i>Pred</span>
+                <span><i style="background:var(--gn)"></i>Actual (OK)</span>
+                <span><i style="background:var(--rd)"></i>SLO Miss</span>
+              </div>
+            </div>
+            <div class="chart-surface"><svg id="ov-pred-svg" viewBox="0 0 420 155" width="100%"></svg></div>
+          </div>
+        </div>
+
+        <div class="p">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+            <h2 style="margin:0">Live Workload Lifecycle &amp; Results</h2>
+            <button type="button" class="g sm" onclick="switchModule('workloads')">View All Workloads →</button>
+          </div>
+          <div class="sc" style="max-height:310px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Workload</th>
+                  <th>Stage / Status</th>
+                  <th>Admission</th>
+                  <th>Node / GPU</th>
+                  <th>Pred p95 (90% CI)</th>
+                  <th>Actual p95</th>
+                  <th>SLO</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ov-activity">
+                <tr><td colspan="8" class="empty-msg">Waiting for workload activity…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 2: SUBMIT WORKLOAD ==================== -->
+      <section class="module-view" id="view-submit" data-crumb="Submit Workload">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Dispatch &amp; Reproducible Campaigns</div>
+            <h1 class="page-title">Submit Workload</h1>
+            <p class="page-desc">Configure CUDA workloads, preview conformal placement risk across GPUs, or launch deterministic arrival campaigns.</p>
+          </div>
+        </div>
+
+        <div class="p">
+          <form id="workload-form">
+            <div class="param-grid">
+              <div>
+                <label for="wl-type">Workload Type</label>
+                <select id="wl-type"></select>
+              </div>
+              <div>
+                <label for="wl-name">Workload Name (optional)</label>
+                <input id="wl-name" maxlength="60" placeholder="Auto from workload type">
+              </div>
+              <div>
+                <label for="wl-slo">Latency SLO (ms, optional)</label>
+                <input id="wl-slo" type="number" min="0.1" step="0.1" placeholder="e.g. 10.0">
+              </div>
+              <div>
+                <label for="wl-backend">Execution Backend</label>
+                <select id="wl-backend">
+                  <option value="local" selected>Local CUDA Worker</option>
+                  <option value="kubernetes">Kubernetes Cluster</option>
+                </select>
+                <div class="small" id="wl-backend-note" style="margin-top:4px"></div>
+              </div>
+            </div>
+
+            <div id="wl-params" class="param-grid" style="margin-top:12px"></div>
+
+            <details class="adv-box">
+              <summary>Advanced Settings</summary>
+              <div class="param-grid">
+                <div>
+                  <label for="wl-policy">Scheduling Policy</label>
+                  <select id="wl-policy">
+                    <option value="uncertainty_aware" selected>Uncertainty-aware + History (Conformal + SLO)</option>
+                    <option value="prediction_only">Prediction-only (Point Pred + SLO)</option>
+                    <option value="baseline_heuristic">Baseline heuristic (Slowdown + Util)</option>
+                    <option value="gpu_availability_resource">GPU availability (Lowest Util + Free VRAM)</option>
+                    <option value="k8s_default_resource">Kubernetes default resource (Max Free VRAM)</option>
+                  </select>
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:10px">
+                  <button type="button" class="g" id="predict-btn" style="width:100%">Preview Placement</button>
+                </div>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
+                <input id="preview-coloc" type="checkbox" style="width:auto;box-shadow:none">
+                <span>Preview co-location interference risk (non-mutating; production exclusivity remains 1 workload/GPU)</span>
+              </label>
+            </details>
+
+            <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button type="button" id="submit-btn">Submit Workload</button>
+              <span class="small" id="wl-avail-inline"></span>
+            </div>
+          </form>
+
+          <div class="cand" id="cand"></div>
+          <div id="submit-feedback" style="display:none" class="result-card"></div>
+        </div>
+
+        <div class="p" style="margin-top:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <h2 style="margin:0">Automatic Workload Generator Campaign</h2>
+            <span class="small mono" id="gen-status-pill">Idle</span>
+          </div>
+          <div class="param-grid">
+            <div>
+              <label for="gen-preset">Reproducible Preset</label>
+              <select id="gen-preset">
+                <option value="">Custom configuration</option>
+              </select>
+            </div>
+            <div>
+              <label for="gen-pattern">Arrival Pattern</label>
+              <select id="gen-pattern">
+                <option value="bursty" selected>Bursty</option>
+                <option value="random">Random (Poisson)</option>
+                <option value="periodic">Periodic</option>
+              </select>
+            </div>
+            <div>
+              <label for="gen-rate">Arrival Rate (jobs/min)</label>
+              <input id="gen-rate" type="number" min="2" max="120" step="2" value="30">
+            </div>
+            <div>
+              <label for="gen-count">Total Jobs</label>
+              <input id="gen-count" type="number" min="2" max="30" step="1" value="6">
+            </div>
+            <div>
+              <label for="gen-slo-mode">SLO Mode</label>
+              <select id="gen-slo-mode">
+                <option value="mixed" selected>Mixed (Tight + Loose + Infeasible)</option>
+                <option value="tight">Tight</option>
+                <option value="moderate">Moderate</option>
+                <option value="loose">Loose</option>
+                <option value="none">No SLO</option>
+              </select>
+            </div>
+            <div>
+              <label for="gen-seed">Campaign Seed</label>
+              <input id="gen-seed" type="number" min="1" max="99999" step="1" value="42">
+            </div>
+            <div>
+              <label for="gen-backend">Target Backend</label>
+              <select id="gen-backend">
+                <option value="local" selected>Local CUDA Worker</option>
+                <option value="kubernetes">Kubernetes Cluster</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <button type="button" id="gen-start-btn">▶ Start Auto Campaign</button>
+            <button type="button" class="danger" id="gen-stop-btn" disabled>■ Stop Campaign</button>
+            <span class="small mono" id="gen-summary-line">No campaign executed in this session yet.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 3: WORKLOADS ==================== -->
+      <section class="module-view" id="view-workloads" data-crumb="Workloads">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Execution Ledger &amp; Logs</div>
+            <h1 class="page-title">Workloads</h1>
+            <p class="page-desc">Inspect live Kubernetes Pods, local CUDA worker jobs, predicted vs. measured p95 latencies, and historical CSV runs.</p>
+          </div>
+          <button type="button" onclick="switchModule('submit')">+ Submit Workload</button>
+        </div>
+
+        <div class="p">
+          <div class="filter-bar" id="wl-filters">
+            <button type="button" class="fpill active" data-filter="all">All</button>
+            <button type="button" class="fpill" data-filter="running">Running</button>
+            <button type="button" class="fpill" data-filter="queued">Queued</button>
+            <button type="button" class="fpill" data-filter="completed">Completed</button>
+            <button type="button" class="fpill" data-filter="failed">Failed / Rejected</button>
+            <button type="button" class="fpill" data-filter="historical">Historical CSV</button>
+            <span class="small mono" id="wl-count-meta" style="margin-left:auto">0 records</span>
+          </div>
+
+          <div class="sc">
+            <table>
+              <thead>
+                <tr>
+                  <th>Workload</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Node / GPU</th>
+                  <th>Predicted p95</th>
+                  <th>Actual p95</th>
+                  <th>SLO</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="workloads-body">
+                <tr><td colspan="8" class="empty-msg">Loading workloads…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="log-box" id="wl-log-box" style="display:none">
+            <div class="log-box-head">
+              <span class="mono" id="wl-log-title">Execution Log</span>
+              <button type="button" class="g sm" onclick="closeWlLog()">Hide</button>
+            </div>
+            <pre id="wl-log-pre">Loading output…</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 4: SCHEDULING INTELLIGENCE ==================== -->
+      <section class="module-view" id="view-intelligence" data-crumb="Scheduling Intelligence">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">ML Interference · Conformal Uncertainty · Causal History</div>
+            <h1 class="page-title">Scheduling Intelligence</h1>
+            <p class="page-desc">Model generalization, 5-policy scheduling benchmarks, 24h/7d/30d causal telemetry weights, and split conformal calibration.</p>
+          </div>
+        </div>
+
+        <div class="grid g6" id="intel-kpis"></div>
+
+        <div class="grid g2">
+          <div class="p">
+            <h2>Prediction Performance (Held-Out Model Test vs. Policies)</h2>
+            <div class="sc" style="max-height:260px">
+              <table>
+                <thead>
+                  <tr><th>Model / Policy</th><th>Scope</th><th>MAE</th><th>RMSE</th><th>MAPE</th><th>R² / Viol.</th><th>Latency MAE</th></tr>
+                </thead>
+                <tbody id="intel-model-body">
+                  <tr><td colspan="7" class="empty-msg">Loading model metrics…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p">
+            <h2>Prediction vs. Actual (Live / Held-Out)</h2>
+            <div class="chart-surface"><svg id="pred-actual-svg" viewBox="0 0 420 185" width="100%"></svg></div>
+            <div class="small" id="pred-actual-note" style="margin-top:8px">Waiting for live execution samples…</div>
+          </div>
+        </div>
+
+        <div class="p" style="margin-bottom:20px">
+          <h2>5-Policy Cluster Scheduling Comparison (Identical Conditions)</h2>
+          <div class="small" id="intel-5pol-note" style="margin-bottom:10px">Comparing Kubernetes default resource, GPU availability, heuristic baseline, prediction-only, and uncertainty-aware + history.</div>
+          <div class="chart-surface" style="margin-bottom:12px"><svg id="intel-policy-svg" viewBox="0 0 840 155" width="100%"></svg></div>
+          <div class="sc" style="max-height:320px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Policy</th><th>Scope</th><th>Admit</th><th>p50 / p95 / p99</th><th>Throughput</th><th>GPU / VRAM</th><th>SLO Viol.</th><th>Queue Delay</th><th>Pred MAE / 90% CI</th><th>Overhead</th>
+                </tr>
+              </thead>
+              <tbody id="intel-5pol-body">
+                <tr><td colspan="10" class="empty-msg">Loading 5-policy comparison…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="p" style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <h2 style="margin:0">Historical Telemetry Features (24h / 7d / 30d Weighted)</h2>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span class="small">Weights (24h/7d/30d):</span>
+              <input id="hw-24" type="number" min="0" max="1" step="0.05" value="0.5" style="width:68px">
+              <input id="hw-7d" type="number" min="0" max="1" step="0.05" value="0.3" style="width:68px">
+              <input id="hw-30d" type="number" min="0" max="1" step="0.05" value="0.2" style="width:68px">
+              <button type="button" class="g sm" id="hw-apply-btn">Apply</button>
+            </div>
+          </div>
+          <div id="intel-hist-note" class="small" style="margin-bottom:8px">Loading historical telemetry…</div>
+          <div class="sc" style="max-height:240px">
+            <table>
+              <thead>
+                <tr>
+                  <th>GPU</th><th>Status (Eff. Weights)</th><th>Hist Util / VRAM</th><th>Power / Temp</th><th>Arrival / Co-loc</th><th>Hist Slowdown &amp; VRAM Req</th><th>Workload Categories (30d)</th>
+                </tr>
+              </thead>
+              <tbody id="intel-hist-body">
+                <tr><td colspan="7" class="empty-msg">Loading GPU history…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:12px">
+            <div class="small" style="font-weight:700;margin-bottom:6px">Causal Weighting Strategy Comparison (Recent-Only vs. Weekly-Only vs. Monthly-Only vs. Combined)</div>
+            <div class="sc" style="max-height:210px">
+              <table>
+                <thead>
+                  <tr><th>Strategy</th><th>Weights (24h/7d/30d)</th><th>Evaluated Runs</th><th>Prior Slowdown MAE</th><th>Prior Slowdown RMSE</th><th>Mean Risk Score</th><th>SLO Risk Accuracy</th></tr>
+                </thead>
+                <tbody id="intel-hist-weights-body">
+                  <tr><td colspan="7" class="empty-msg">Loading weighting evaluation…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="p" style="margin-bottom:16px">
+          <h2>Uncertainty Calibration (Split Conformal &amp; OOD Shift)</h2>
+          <div id="intel-uncertainty" class="small" style="margin-bottom:10px">Loading conformal calibration summary…</div>
+          <div class="grid g2" style="margin-bottom:0">
+            <div class="sc" style="max-height:200px">
+              <table>
+                <thead><tr><th>Target Coverage (1-α)</th><th>Adaptive Cov.</th><th>Adaptive Width</th><th>Standard Cov.</th><th>Standard Width</th></tr></thead>
+                <tbody id="intel-alpha-body"><tr><td colspan="5" class="empty-msg">Loading calibration curve…</td></tr></tbody>
+              </table>
+            </div>
+            <div class="sc" style="max-height:200px">
+              <table>
+                <thead><tr><th>OOD Held-Out Type</th><th>Samples</th><th>MAE</th><th>RMSE</th><th>90% CI Cov.</th><th>Mean Width</th></tr></thead>
+                <tbody id="intel-shift-body"><tr><td colspan="6" class="empty-msg">Loading workload shift evaluation…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="p" style="margin-bottom:16px">
+          <h2>Live Prediction vs. Actual Observations</h2>
+          <div class="sc" style="max-height:280px">
+            <table>
+              <thead>
+                <tr><th>Workload</th><th>Node / GPU</th><th>Predicted p95</th><th>Actual p95</th><th>90% Interval</th><th>Abs Error</th><th>SLO</th></tr>
+              </thead>
+              <tbody id="intel-comp-body">
+                <tr><td colspan="7" class="empty-msg">No live Kubernetes execution observations yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="p">
+          <h2>Scheduling Decision History</h2>
+          <div class="sc" style="max-height:360px">
+            <table>
+              <thead>
+                <tr><th>Workload</th><th>Decision</th><th>Selected GPU</th><th>Predicted p95</th><th>Actual p95</th><th>Uncertainty</th><th>Reason</th></tr>
+              </thead>
+              <tbody id="intel-decisions-body">
+                <tr><td colspan="7" class="empty-msg">No scheduling decisions recorded yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 5: KUBERNETES ==================== -->
+      <section class="module-view" id="view-kubernetes" data-crumb="Kubernetes">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Cluster Orchestration &amp; CDI Physical Isolation</div>
+            <h1 class="page-title">Kubernetes</h1>
+            <p class="page-desc">Monitor control-plane health, custom scheduler binding cycles, worker GPU slot mapping, and active GPU Pods.</p>
+          </div>
+          <button type="button" class="g" id="k8s-refresh-btn">↻ Refresh</button>
+        </div>
+
+        <div class="grid g6" id="k8s-kpis"></div>
+
+        <div class="p" style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <h2 style="margin:0">Custom Scheduler Status</h2>
+            <div id="k8s-sched-strip" class="small mono">Checking cc-gpu-scheduler…</div>
+          </div>
+        </div>
+
+        <div class="p" style="margin-bottom:16px">
+          <h2>Worker Nodes &amp; Physical GPUs</h2>
+          <div class="sc">
+            <table>
+              <thead>
+                <tr>
+                  <th>Node</th>
+                  <th>Health</th>
+                  <th>GPU</th>
+                  <th>Utilization</th>
+                  <th>VRAM</th>
+                  <th>Active Workload</th>
+                  <th>Availability</th>
+                </tr>
+              </thead>
+              <tbody id="k8s-nodes-body">
+                <tr><td colspan="7" class="empty-msg">Connecting to Kubernetes cluster…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="p">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <h2 style="margin:0 0 4px">Kubernetes GPU Workloads</h2>
+              <div id="k8s-wl-summary" class="small">Checking Pod status…</div>
+            </div>
+            <button type="button" class="g sm" onclick="switchModule('workloads')">Manage in Workloads →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 6: SYSTEM WORKFLOW ==================== -->
+      <section class="module-view" id="view-workflow" data-crumb="System Workflow">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Architecture &amp; Decision Pipeline</div>
+            <h1 class="page-title">System Workflow</h1>
+            <p class="page-desc">Interactive 12-stage scheduling trace from submission and 36-feature characterization through conformal admission and Kubernetes execution.</p>
+          </div>
+        </div>
+
+        <div class="p" style="margin-bottom:16px">
+          <div class="wf-controls">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button type="button" id="wf-play-btn">▶ Play</button>
+              <button type="button" class="g" id="wf-pause-btn">⏸ Pause</button>
+              <button type="button" class="g" id="wf-replay-btn">↺ Replay</button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="small">Branch:</span>
+              <button type="button" class="fpill active" data-branch="admit">ADMIT → K8s Execution</button>
+              <button type="button" class="fpill" data-branch="queue">QUEUE → Wait for GPU</button>
+              <button type="button" class="fpill" data-branch="reject">REJECT → SLO Denied</button>
+            </div>
+          </div>
+
+          <div class="wf-stage-wrap">
+            <svg id="wf-svg" viewBox="0 0 1120 430" width="100%" style="min-width:860px;display:block"></svg>
+          </div>
+
+          <div class="wf-banner" id="wf-readout">
+            <div>
+              <b id="wf-step-title">Stage 1 · Workload Submission</b>
+              <div class="small" id="wf-step-desc">Client submits workload profile, VRAM estimate, and optional latency SLO to the backend API.</div>
+            </div>
+            <span class="b RUNNING mono" id="wf-step-payload">workload=matrix · vram=1024 MiB · slo=10 ms</span>
+          </div>
+        </div>
+
+        <div class="tech-acc">
+          <details open>
+            <summary>System Architecture</summary>
+            <p>The platform separates cluster-level GPU orchestration from single-GPU CUDA execution. Incoming requests pass through validation, feature characterization, Random Forest interference prediction, locally-weighted split conformal uncertainty estimation, and SLO-aware admission control before entering the Kubernetes <code>batch/v1</code> Job pipeline scheduled by <code>cc-gpu-scheduler</code>.</p>
+          </details>
+
+          <details>
+            <summary>Prediction Model &amp; Trained Dataset</summary>
+            <p id="wf-model-detail">Trained on 182 real CUDA runs across isolated, distributed, and co-located scenarios on dual RTX 4500 Ada GPUs using 36 pre-launch features (grouped without scenario leakage: 100 train / 44 calibration / 38 held-out test). Random Forest (45 trees) predicts p95 slowdown ratio and converts it to latency using measured isolated baselines.</p>
+          </details>
+
+          <details>
+            <summary>Uncertainty Estimation</summary>
+            <p id="wf-unc-detail">Locally-weighted Split Conformal Prediction normalizes calibration residuals using Random Forest tree-disagreement spread at target coverage 90% (alpha=0.10), producing adaptive prediction intervals that widen for uncertain workloads and remain tight when ensemble trees agree.</p>
+          </details>
+
+          <details>
+            <summary>Admission Control</summary>
+            <p>Under the default <code>uncertainty_aware</code> policy, a candidate GPU is admitted only when the 90% conformal upper bound is at or below the latency SLO. If no eligible GPU satisfies the bound, requests are queued when all GPUs are occupied or rejected when the SLO is infeasible.</p>
+          </details>
+
+          <details>
+            <summary>Kubernetes Integration, Environment Discovery &amp; Manifest Inspector</summary>
+            <p><code>cc-gpu-scheduler</code> runs in namespace <code>gpu-cc-scheduler</code> using in-cluster ServiceAccount credentials, watches Pending Pods with <code>schedulerName: cc-gpu-scheduler</code>, queries live GPU telemetry, evaluates candidate worker nodes, patches <code>cc-gpu/*</code> decision annotations, and binds Pods via the Kubernetes Binding API.</p>
+            <div id="wf-k8s-discovery" class="result-card" style="margin-top:8px">Inspecting Kubernetes environment…</div>
+            <div style="margin-top:10px">
+              <button type="button" class="g sm" id="k8s-manifest-btn">Inspect Generated K8s Job Manifest</button>
+            </div>
+            <div class="log-box" id="k8s-manifest-box" style="display:none">
+              <div class="log-box-head">
+                <span class="mono">Kubernetes batch/v1 Job Manifest</span>
+                <button type="button" class="g sm" onclick="document.getElementById('k8s-manifest-box').style.display='none'">Hide</button>
+              </div>
+              <pre id="k8s-manifest-pre"></pre>
+            </div>
+          </details>
+
+          <details>
+            <summary>GPU Allocation &amp; Exclusivity</summary>
+            <p>Production enforces strict <strong>one active workload per physical GPU</strong>. In the 3-node kind testbed on WSL2, <code>nvidia-device-plugin</code> reports 2 virtual GPU slots per worker because <code>/dev/dxg</code> exposes both host GPUs; <code>cc-gpu-scheduler</code> pins <code>cc-gpu-cluster-worker</code> to GPU slot 0 and <code>cc-gpu-cluster-worker2</code> to GPU slot 1 (effective cap = 1) with CDI device isolation and an in-memory reservation lock.</p>
+          </details>
+
+          <details>
+            <summary>Monitoring &amp; Evaluation</summary>
+            <p>Each Kubernetes Job container executes <code>workloads.runner</code> on its assigned CUDA device, prints its physical GPU UUID, and emits structured <code>CC_RESULT_JSON</code> metrics (<code>p50</code>, <code>p95</code>, throughput, peak VRAM). The backend parses Pod logs to compute prediction error, 90% CI coverage, and SLO compliance.</p>
+          </details>
+
+          <details>
+            <summary>Research Limitations</summary>
+            <ul>
+              <li>Logical 2-worker kind cluster runs on a single dual-GPU workstation rather than two networked physical hosts.</li>
+              <li>Unseen workload architectures outside the training families can reduce marginal conformal coverage below 90%.</li>
+              <li><code>distilbert</code> remains unavailable unless <code>transformers</code> and local weights are installed (auto-download disabled).</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      GPU Cluster Scheduler · Kubernetes &amp; Local CUDA Orchestration
+    </footer>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])
+);
+const fmtInt = v => (v === null || v === undefined || Number.isNaN(Number(v)))
+  ? "—" : Math.round(Number(v)).toLocaleString();
+const fmtNum = (v, d = 2) => (v === null || v === undefined || !Number.isFinite(Number(v)))
+  ? "—" : Number(v).toFixed(d);
+
+let latestHealth = null;
+let latestDatasetSummary = null;
+let latestModelSummary = null;
+let latestEvaluation = null;
+let latestK8sStatus = null;
+let latestK8sCluster = null;
+let latestGpus = [];
+let latestWorkloads = [];
+let latestCounts = {};
+let latestJobs = [];
+let latestWorkloadTypes = [];
+let latestExecutions = { available: false, count: 0, records: [] };
+let latestHistory = [];
+let latestTelemetryHistory = null;
+let latestGeneratorStatus = null;
+let latestGeneratorPresets = {};
+let latestOverviewLive = null;
+let focusedWorkloadId = null;
+let userChangedBackend = false;
+let overviewInFlight = false;
+let uploadedImageData = "";
+let activeWlFilter = "all";
+let expandedWlRows = new Set();
+let expandedDecRows = new Set();
+let selectedLogTarget = null;
+let activeSubmittedJob = null;
+
+// ---------- Navigation (6 Pages + Backward-Compatible Hash Mapping) ----------
+const VALID_VIEWS = ["overview", "submit", "workloads", "intelligence", "kubernetes", "workflow"];
+const HASH_ALIAS = {
+  gpus: "kubernetes",
+  queue: "workloads",
+  executions: "workloads",
+  history: "intelligence",
+  analytics: "intelligence"
+};
+let activeView = "overview";
+
+function closeMobileSidebar() {
+  $("sidebar").classList.remove("mobile-open");
+  $("sb-backdrop").classList.remove("open");
+}
+
+window.switchModule = function(viewId, pushHash = true) {
+  const mapped = HASH_ALIAS[viewId] || viewId;
+  const target = VALID_VIEWS.includes(mapped) ? mapped : "overview";
+  activeView = target;
+  document.querySelectorAll(".module-view").forEach(sec => sec.classList.toggle("active", sec.id === "view-" + target));
+  document.querySelectorAll(".nav-item[data-view]").forEach(btn => btn.classList.toggle("active", btn.dataset.view === target));
+  const secEl = $("view-" + target);
+  if (secEl && secEl.dataset.crumb) $("top-crumb").textContent = "· " + secEl.dataset.crumb;
+  if (pushHash && window.location.hash !== "#" + target) {
+    try { history.replaceState(null, "", "#" + target); } catch (_) {}
+  }
+  closeMobileSidebar();
+  if (target === "workflow") drawWorkflowDiagram();
+};
+
+document.querySelectorAll(".nav-item[data-view]").forEach(btn => {
+  btn.addEventListener("click", () => switchModule(btn.dataset.view));
+});
+
+try {
+  if (localStorage.getItem("gsSidebarCollapsed") === "1") $("app-shell").classList.add("collapsed");
+} catch (_) {}
+
+$("sidebar-toggle").addEventListener("click", () => {
+  const collapsed = $("app-shell").classList.toggle("collapsed");
+  try { localStorage.setItem("gsSidebarCollapsed", collapsed ? "1" : "0"); } catch (_) {}
+});
+$("mobile-nav-btn").addEventListener("click", () => {
+  $("sidebar").classList.toggle("mobile-open");
+  $("sb-backdrop").classList.toggle("open");
+});
+$("sb-backdrop").addEventListener("click", closeMobileSidebar);
+
+// ---------- Editorial Palette Switcher (Default: Ivory & Deep Teal) ----------
+const TH = [
+  { name: "Ivory Teal", ac: "#0f5e59", soft: "#e4f1ee", bd: "#b7dad3", ad: "#4fd1c5", adSoft: "#122b29", adBd: "#234e4a" },
+  { name: "Nordic Blue", ac: "#27547a", soft: "#e7eff6", bd: "#bed2e4", ad: "#60a5fa", adSoft: "#142234", adBd: "#264263" },
+  { name: "Sage Moss", ac: "#2d6a4f", soft: "#e8f3ed", bd: "#bddbc9", ad: "#52b788", adSoft: "#13291f", adBd: "#254d3b" },
+  { name: "Terracotta", ac: "#9a4435", soft: "#f8ebe9", bd: "#e5c3bd", ad: "#f08c7d", adSoft: "#2d1714", adBd: "#542a24" },
+  { name: "Charcoal", ac: "#2c3333", soft: "#eceae4", bd: "#cfcbc2", ad: "#cbd5e1", adSoft: "#1e2222", adBd: "#383f3f" }
+];
+let ti = 0, dk = false;
+try {
+  const saved = JSON.parse(localStorage.getItem("gsThemeV3") || "null");
+  if (saved) { ti = Math.abs(Number(saved[0]) || 0) % TH.length; dk = !!saved[1]; }
+} catch (_) {}
+
+function applyTheme() {
+  const t = TH[ti];
+  const R = document.documentElement;
+  const vars = dk ? {
+    bg: "#131616", "bg-grid": "rgba(255,255,255,0.03)",
+    pn: "#1a1e1e", pn2: "#212626", "pn-sb": "#161a1a",
+    bd: "#2c3332", ln: "#272d2c",
+    "sh-card": "0 1px 2px rgba(0,0,0,0.28), 0 8px 22px rgba(0,0,0,0.24)",
+    "sh-hover": "0 2px 8px rgba(0,0,0,0.40), 0 12px 26px rgba(0,0,0,0.34)",
+    tx: "#eef0ec", mu: "#9aa3a0", mu2: "#7c8582",
+    ac: t.ad, "ac-soft": t.adSoft, "ac-bd": t.adBd, bt: "#0e1514",
+    "tint-mint": "#152620", "tint-mint-bd": "#244337",
+    "tint-blue": "#16232d", "tint-blue-bd": "#263d4f",
+    "tint-pink": "#291a1f", "tint-pink-bd": "#4a2e37",
+    "tint-cream": "#272216", "tint-cream-bd": "#473c24",
+    gn: "#52c48c", "gn-bg": "#15291f", "gn-bd": "#254937",
+    am: "#ebb052", "am-bg": "#292013", "am-bd": "#4b391e",
+    rd: "#ea7a7a", "rd-bg": "#2b1717", "rd-bd": "#4e2828",
+    vi: "#b1a6eb", "vi-bg": "#201d30", "vi-bd": "#383354",
+    bl: "#6cb0e0", trk: "#282e2e"
+  } : {
+    bg: "#faf8f4", "bg-grid": "rgba(26,30,30,0.035)",
+    pn: "#ffffff", pn2: "#f3efe7", "pn-sb": "#f6f3ec",
+    bd: "#e3ddd1", ln: "#e7e1d6",
+    "sh-card": "0 1px 2px rgba(26,30,30,0.04), 0 8px 24px rgba(26,30,30,0.035)",
+    "sh-hover": "0 2px 6px rgba(15,94,89,0.08), 0 12px 28px rgba(26,30,30,0.06)",
+    tx: "#1a1e1e", mu: "#5e6563", mu2: "#7b8280",
+    ac: t.ac, "ac-soft": t.soft, "ac-bd": t.bd, bt: "#ffffff",
+    "tint-mint": "#ebf5f0", "tint-mint-bd": "#c8e2d5",
+    "tint-blue": "#ebf2f7", "tint-blue-bd": "#c7d9e8",
+    "tint-pink": "#f7ecef", "tint-pink-bd": "#e5cad2",
+    "tint-cream": "#faf3df", "tint-cream-bd": "#e6d6a6",
+    gn: "#196b42", "gn-bg": "#e6f3ec", "gn-bd": "#badcc8",
+    am: "#9a5b13", "am-bg": "#fdf3e3", "am-bd": "#ebd2a4",
+    rd: "#a32929", "rd-bg": "#fbeaea", "rd-bd": "#e7c0c0",
+    vi: "#4b4376", "vi-bg": "#efedf7", "vi-bd": "#d2cde6",
+    bl: "#2f6690", trk: "#e9e4da"
+  };
+  for (const k in vars) R.style.setProperty("--" + k, vars[k]);
+  R.style.colorScheme = dk ? "dark" : "light";
+  $("thn").textContent = `${t.name} · ${dk ? "Dark" : "Light"}`;
+  $("thp").innerHTML = `<div class="pn">Palette · ${esc(t.name)}</div>
+    <div class="sw">${TH.map((item, i) => `<button type="button" title="${esc(item.name)}" data-i="${i}" class="${i === ti ? 'on' : ''}" style="background:${dk ? item.ad : item.ac}"></button>`).join("")}</div>
+    <div class="md"><button type="button" data-m="0" class="${!dk ? '' : 'g'}">Light</button><button type="button" data-m="1" class="${dk ? '' : 'g'}">Dark</button></div>`;
+  try { localStorage.setItem("gsThemeV3", JSON.stringify([ti, dk])); } catch (_) {}
+}
+$("thb").onclick = e => { e.stopPropagation(); $("thp").hidden = !$("thp").hidden; };
+$("thp").onclick = e => {
+  e.stopPropagation();
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.i !== undefined) ti = Number(b.dataset.i);
+  if (b.dataset.m !== undefined) dk = b.dataset.m === "1";
+  applyTheme();
+};
+document.addEventListener("click", () => { $("thp").hidden = true; });
+applyTheme();
+
+// ---------- Unified Data Helpers ----------
+function getUnifiedLiveWorkloads() {
+  const k8sRows = ((latestK8sCluster && latestK8sCluster.workloads) || []).map(w => ({
+    source: "kubernetes",
+    id: w.pod_name,
+    job_name: w.job_name,
+    workload: w.workload,
+    workload_type: w.workload_type,
+    status: String(w.status || "PENDING").toUpperCase(),
+    node: w.selected_node || null,
+    gpu_slot: w.gpu_slot !== null && w.gpu_slot !== undefined ? w.gpu_slot : null,
+    gpu_uuid: w.allocated_gpu_uuid || null,
+    predicted_p95_ms: w.predicted_p95_ms,
+    interval_lower_ms: w.interval_lower_ms,
+    interval_upper_ms: w.interval_upper_ms,
+    uncertainty_tier: w.uncertainty_tier,
+    actual_p95_ms: w.actual_p95_ms,
+    throughput: w.actual_throughput,
+    throughput_unit: w.throughput_unit,
+    peak_vram_mb: w.peak_vram_mb,
+    requested_vram_mb: w.requested_vram_mb,
+    slo_ms: w.slo_ms,
+    slo_violated: w.slo_violated,
+    policy: w.policy,
+    failure_reason: w.failure_reason,
+    reason: w.decision_reason,
+    created_at: w.created_at || "",
+    can_logs: !!w.selected_node,
+    can_delete: true,
+    can_cancel: false,
+    delete_ref: w.job_name || w.pod_name
+  }));
+  const localRows = (latestWorkloads || []).map(w => {
+    const m = w.metrics || {};
+    const actP95 = m.latency_p95_ms ?? null;
+    const sloViol = (actP95 !== null && w.slo_ms !== null && w.slo_ms !== undefined)
+      ? Number(actP95) > Number(w.slo_ms) : null;
+    return {
+      source: "local",
+      id: w.id,
+      job_name: w.job_id || w.id,
+      workload: w.workload,
+      workload_type: w.workload_type || "matrix",
+      status: String(w.status || "SUBMITTED").toUpperCase(),
+      node: "local-host",
+      gpu_slot: w.gpu_index,
+      gpu_uuid: null,
+      predicted_p95_ms: w.predicted_p95_ms,
+      interval_lower_ms: w.interval_lower_ms,
+      interval_upper_ms: w.interval_upper_ms,
+      uncertainty_tier: w.uncertainty_tier,
+      actual_p95_ms: actP95,
+      throughput: m.throughput ?? null,
+      throughput_unit: m.throughput_unit ?? null,
+      peak_vram_mb: m.peak_allocated_vram_mb ?? null,
+      requested_vram_mb: w.vram_mb,
+      slo_ms: w.slo_ms,
+      slo_violated: sloViol,
+      policy: w.policy,
+      failure_reason: w.error,
+      reason: w.reason,
+      created_at: w.timestamp || "",
+      can_logs: !!w.job_id,
+      can_delete: false,
+      can_cancel: w.status === "RUNNING" || w.status === "QUEUED",
+      delete_ref: null
+    };
+  });
+  return [...k8sRows, ...localRows].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+}
+
+// ---------- PAGE 1: OVERVIEW (LIVE EXECUTION CONTROL CENTER) ----------
+const PIPE_STEPS = [
+  { key: "SUBMITTED", label: "Submitted" },
+  { key: "CHARACTERIZED", label: "Characterized" },
+  { key: "PREDICTED", label: "ML + 90% CI" },
+  { key: "ADMITTED", label: "SLO Admission" },
+  { key: "ALLOCATED", label: "Node / GPU" },
+  { key: "RUNNING", label: "CUDA Running" },
+  { key: "COMPLETED", label: "Result & SLO" }
+];
+
+function renderOverviewLineChart(svgId, legendId, series, valueGetter, maxClamp, yLabelFmt, extraThreshold) {
+  const svg = $(svgId);
+  const leg = $(legendId);
+  if (!svg) return;
+  if (!series || !series.length) {
+    svg.innerHTML = `<text x="210" y="80" text-anchor="middle">Collecting live telemetry samples…</text>`;
+    if (leg) leg.innerHTML = "";
+    return;
+  }
+  const gpuIds = Array.from(new Set(series.flatMap(pt => (pt.gpus || []).map(g => g.index)))).sort((a, b) => a - b);
+  const colors = ["var(--ac)", "var(--bl)", "var(--vi)", "var(--am)"];
+  const allVals = [];
+  series.forEach(pt => (pt.gpus || []).forEach(g => {
+    const v = valueGetter(g);
+    if (v !== null && v !== undefined && Number.isFinite(Number(v))) allVals.push(Number(v));
+  }));
+  if (extraThreshold && Number.isFinite(extraThreshold.value)) allVals.push(extraThreshold.value);
+  const maxY = maxClamp || Math.max(10, ...(allVals.length ? allVals : [10])) * 1.15;
+  const x0 = 44, x1 = 406, y0 = 132, y1 = 14;
+  const toX = i => series.length <= 1 ? (x0 + x1) / 2 : x0 + (i / (series.length - 1)) * (x1 - x0);
+  const toY = v => y0 - (Math.max(0, Math.min(maxY, v)) / Math.max(1e-6, maxY)) * (y0 - y1);
+
+  let html = `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" style="stroke:var(--ln)"/>`
+    + `<line x1="${x0}" y1="${y1}" x2="${x0}" y2="${y0}" style="stroke:var(--ln)"/>`;
+
+  [0, maxY * 0.5, maxY].forEach(v => {
+    const yy = toY(v);
+    html += `<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x1}" y2="${yy.toFixed(1)}" style="stroke:var(--ln)" stroke-dasharray="2 3"/>`;
+    html += `<text x="${x0 - 5}" y="${(yy + 3).toFixed(1)}" text-anchor="end">${esc(yLabelFmt(v))}</text>`;
+  });
+
+  if (extraThreshold && Number.isFinite(extraThreshold.value) && extraThreshold.value <= maxY) {
+    const ty = toY(extraThreshold.value);
+    html += `<line x1="${x0}" y1="${ty.toFixed(1)}" x2="${x1}" y2="${ty.toFixed(1)}" style="stroke:var(--am)" stroke-dasharray="4 3" stroke-width="1.2"/>`;
+  }
+
+  const legItems = [];
+  gpuIds.forEach((gid, idx) => {
+    const col = colors[idx % colors.length];
+    const pts = [];
+    let latestVal = null;
+    series.forEach((pt, i) => {
+      const g = (pt.gpus || []).find(x => Number(x.index) === Number(gid));
+      const v = g ? valueGetter(g) : null;
+      if (v !== null && v !== undefined && Number.isFinite(Number(v))) {
+        latestVal = Number(v);
+        pts.push(`${toX(i).toFixed(1)},${toY(latestVal).toFixed(1)}`);
+      }
+    });
+    if (pts.length === 1) {
+      const [cx, cy] = pts[0].split(",");
+      html += `<circle cx="${cx}" cy="${cy}" r="3" fill="${col}"/>`;
+    } else if (pts.length > 1) {
+      html += `<polyline fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.join(" ")}"/>`;
+      const [lx, ly] = pts[pts.length - 1].split(",");
+      html += `<circle cx="${lx}" cy="${ly}" r="3.2" fill="${col}"/>`;
+    }
+    legItems.push(`<span><i style="background:${col}"></i>GPU ${gid}: <b>${latestVal !== null ? esc(yLabelFmt(latestVal)) : "—"}</b></span>`);
+  });
+
+  const firstLbl = series[0] ? series[0].label : "";
+  const lastLbl = series[series.length - 1] ? series[series.length - 1].label : "";
+  html += `<text x="${x0}" y="148" text-anchor="start">${esc(firstLbl)}</text>`;
+  html += `<text x="${x1}" y="148" text-anchor="end">${esc(lastLbl)}</text>`;
+  svg.innerHTML = html;
+  if (leg) leg.innerHTML = legItems.join("");
+}
+
+function renderOverviewPredVsActualChart(pipeline) {
+  const svg = $("ov-pred-svg");
+  if (!svg) return;
+  const completed = (pipeline || []).filter(w => w.actual_p95_ms !== null && w.actual_p95_ms !== undefined).slice(0, 7).reverse();
+  if (!completed.length) {
+    svg.innerHTML = `<text x="210" y="80" text-anchor="middle">Waiting for completed workloads…</text>`;
+    return;
+  }
+  const vals = completed.flatMap(w => [
+    Number(w.actual_p95_ms) || 0,
+    Number(w.predicted_p95_ms) || 0,
+    Number(w.interval_upper_ms) || 0,
+    Number(w.slo_ms) || 0
+  ]);
+  const maxV = Math.max(0.5, ...vals) * 1.15;
+  const x0 = 42, x1 = 404, y0 = 132, y1 = 14;
+  const toY = v => y0 - (v / maxV) * (y0 - y1);
+  const step = (x1 - x0) / completed.length;
+
+  let html = `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" style="stroke:var(--ln)"/>`
+    + `<line x1="${x0}" y1="${y1}" x2="${x0}" y2="${y0}" style="stroke:var(--ln)"/>`;
+  [0, maxV * 0.5, maxV].forEach(v => {
+    const yy = toY(v);
+    html += `<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x1}" y2="${yy.toFixed(1)}" style="stroke:var(--ln)" stroke-dasharray="2 3"/>`;
+    html += `<text x="${x0 - 4}" y="${(yy + 3).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`;
+  });
+
+  completed.forEach((w, i) => {
+    const cx = x0 + i * step + step * 0.5;
+    const bw = Math.min(15, Math.max(7, step * 0.28));
+    const pred = w.predicted_p95_ms !== null && w.predicted_p95_ms !== undefined ? Number(w.predicted_p95_ms) : null;
+    const act = Number(w.actual_p95_ms) || 0;
+    const lo = w.interval_lower_ms !== null && w.interval_lower_ms !== undefined ? Number(w.interval_lower_ms) : null;
+    const hi = w.interval_upper_ms !== null && w.interval_upper_ms !== undefined ? Number(w.interval_upper_ms) : null;
+    const actCol = w.slo_violated === true ? "var(--rd)" : "var(--gn)";
+
+    if (pred !== null) {
+      html += `<rect x="${(cx - bw - 1).toFixed(1)}" y="${toY(pred).toFixed(1)}" width="${bw}" height="${Math.max(1, y0 - toY(pred)).toFixed(1)}" rx="3" style="fill:var(--ac)"><title>Pred ${pred.toFixed(3)} ms</title></rect>`;
+    }
+    html += `<rect x="${(cx + 1).toFixed(1)}" y="${toY(act).toFixed(1)}" width="${bw}" height="${Math.max(1, y0 - toY(act)).toFixed(1)}" rx="3" style="fill:${actCol}"><title>Actual ${act.toFixed(3)} ms</title></rect>`;
+
+    if (lo !== null && hi !== null) {
+      const px = (cx - bw * 0.5 - 1).toFixed(1);
+      html += `<line x1="${px}" y1="${toY(hi).toFixed(1)}" x2="${px}" y2="${toY(lo).toFixed(1)}" style="stroke:var(--tx)" stroke-width="1.3"/>`;
+      html += `<line x1="${Number(px) - 3}" y1="${toY(hi).toFixed(1)}" x2="${Number(px) + 3}" y2="${toY(hi).toFixed(1)}" style="stroke:var(--tx)" stroke-width="1.3"/>`;
+      html += `<line x1="${Number(px) - 3}" y1="${toY(lo).toFixed(1)}" x2="${Number(px) + 3}" y2="${toY(lo).toFixed(1)}" style="stroke:var(--tx)" stroke-width="1.3"/>`;
+    }
+    if (w.slo_ms !== null && w.slo_ms !== undefined) {
+      const sy = toY(Number(w.slo_ms)).toFixed(1);
+      html += `<line x1="${(cx - bw - 3).toFixed(1)}" y1="${sy}" x2="${(cx + bw + 3).toFixed(1)}" y2="${sy}" style="stroke:var(--am)" stroke-width="1.8" stroke-dasharray="3 2"><title>SLO ${Number(w.slo_ms).toFixed(2)} ms</title></line>`;
+    }
+    const lbl = String(w.workload || w.workload_type || "").slice(0, 9);
+    html += `<text x="${cx.toFixed(1)}" y="148" text-anchor="middle">${esc(lbl)}</text>`;
+  });
+  svg.innerHTML = html;
+}
+
+function renderOverviewPipeline(pipeline, counts, admCounts) {
+  const select = $("ov-focus-select");
+  const stepsEl = $("ov-pipe-steps");
+  const stripEl = $("ov-state-strip");
+  if (!stepsEl || !stripEl) return;
+
+  if (select) {
+    const prev = focusedWorkloadId;
+    if (!pipeline.length) {
+      select.innerHTML = `<option value="">No workloads in session</option>`;
+      focusedWorkloadId = null;
+    } else {
+      select.innerHTML = pipeline.slice(0, 20).map(w =>
+        `<option value="${esc(w.id)}">${esc(w.workload)} · ${esc(w.status)}${w.gpu_slot !== null && w.gpu_slot !== undefined ? ` (GPU ${w.gpu_slot})` : ""}</option>`
+      ).join("");
+      if (prev && pipeline.some(w => w.id === prev)) select.value = prev;
+      else focusedWorkloadId = pipeline[0].id;
+    }
+  }
+
+  const focus = pipeline.find(w => w.id === focusedWorkloadId) || pipeline[0] || null;
+  if (!focus) {
+    $("ov-pipe-meta").textContent = "Submit a workload or run an auto campaign to watch live stage transitions.";
+    $("ov-focus-badge").className = "b CANCELLED";
+    $("ov-focus-badge").textContent = "IDLE";
+    stepsEl.innerHTML = PIPE_STEPS.map((s, idx) =>
+      `<div class="pipe-step"><div class="st-num">Stage ${idx + 1}</div><div class="st-lbl">${esc(s.label)}</div><div class="st-sub">Waiting…</div></div>`
+    ).join("");
+  } else {
+    const st = String(focus.status || "SUBMITTED").toUpperCase();
+    const adm = String(focus.admission_decision || st).toUpperCase();
+    $("ov-focus-badge").className = `b ${esc(st)}`;
+    $("ov-focus-badge").textContent = st;
+    const gpuInfo = focus.gpu_slot !== null && focus.gpu_slot !== undefined
+      ? `${focus.node || "local-host"} · GPU ${focus.gpu_slot}` : "Unassigned";
+    const predInfo = focus.predicted_p95_ms !== null && focus.predicted_p95_ms !== undefined
+      ? `Pred ${fmtNum(focus.predicted_p95_ms, 2)} ms [${fmtNum(focus.interval_lower_ms, 2)}, ${fmtNum(focus.interval_upper_ms, 2)}]` : "—";
+    const actInfo = focus.actual_p95_ms !== null && focus.actual_p95_ms !== undefined
+      ? `Actual ${fmtNum(focus.actual_p95_ms, 3)} ms` : (focus.execution_duration_s ? `${fmtNum(focus.execution_duration_s, 1)}s elapsed` : "Pending");
+    $("ov-pipe-meta").innerHTML = `<b>${esc(focus.workload)}</b> (${esc(focus.source === "kubernetes" ? "K8s" : "Local")}) · ${esc(gpuInfo)} · ${esc(predInfo)} · ${esc(actInfo)}`;
+
+    let curStepIdx = 0;
+    if (st === "REJECTED" || st === "FAILED" || st === "CANCELLED") curStepIdx = st === "REJECTED" ? 3 : 6;
+    else if (st === "QUEUED" || st === "PENDING") curStepIdx = 3;
+    else if (st === "RUNNING") curStepIdx = 5;
+    else if (st === "COMPLETED") curStepIdx = 6;
+    else if (focus.gpu_slot !== null && focus.gpu_slot !== undefined) curStepIdx = 4;
+
+    const subs = [
+      focus.created_at ? String(focus.created_at).slice(11, 19) : "Received",
+      `${fmtInt(focus.requested_vram_mb)} MiB req`,
+      focus.predicted_p95_ms !== null && focus.predicted_p95_ms !== undefined ? `${fmtNum(focus.predicted_p95_ms, 2)} ms (${focus.uncertainty_tier || "—"})` : "Scoring",
+      adm,
+      gpuInfo,
+      st === "RUNNING" ? `${fmtNum(focus.execution_duration_s || 0, 1)}s live` : (st === "COMPLETED" ? `${fmtNum(focus.execution_duration_s || 0, 2)}s` : (st === "QUEUED" ? "Waiting GPU" : "—")),
+      focus.actual_p95_ms !== null && focus.actual_p95_ms !== undefined
+        ? `${fmtNum(focus.actual_p95_ms, 2)} ms${focus.slo_violated === true ? " (SLO Miss)" : (focus.slo_violated === false ? " (SLO OK)" : "")}`
+        : (st === "REJECTED" ? "Denied" : (st === "FAILED" ? "Error" : "Awaiting"))
+    ];
+
+    stepsEl.innerHTML = PIPE_STEPS.map((s, idx) => {
+      let cls = "";
+      if (st === "REJECTED" && idx === 3) cls = "fail";
+      else if (st === "REJECTED" && idx < 3) cls = "done";
+      else if ((st === "FAILED" || st === "CANCELLED") && idx === curStepIdx) cls = "fail";
+      else if ((st === "QUEUED" || st === "PENDING") && idx === 3) cls = "warn";
+      else if ((st === "QUEUED" || st === "PENDING") && idx < 3) cls = "done";
+      else if (idx < curStepIdx || (st === "COMPLETED" && idx === 6)) cls = "done";
+      else if (idx === curStepIdx) cls = "active";
+      return `<div class="pipe-step ${cls}">
+        <div class="st-num">Stage ${idx + 1}</div>
+        <div class="st-lbl">${esc(s.label)}</div>
+        <div class="st-sub" title="${esc(subs[idx])}">${esc(subs[idx])}</div>
+      </div>`;
+    }).join("");
+  }
+
+  const c = counts || {};
+  const a = admCounts || {};
+  stripEl.innerHTML = `
+    <span class="small" style="font-weight:700">Lifecycle:</span>
+    <span class="state-chip"><span class="b SUBMITTED">SUBMITTED</span> ${c.submitted || 0}</span>
+    <span class="state-chip"><span class="b QUEUED">QUEUED</span> ${c.queued || 0}</span>
+    <span class="state-chip"><span class="b RUNNING">RUNNING</span> ${c.running || 0}</span>
+    <span class="state-chip"><span class="b COMPLETED">COMPLETED</span> ${c.completed || 0}</span>
+    <span class="state-chip"><span class="b REJECTED">REJECTED</span> ${c.rejected || 0}</span>
+    <span class="state-chip"><span class="b FAILED">FAILED</span> ${c.failed || 0}</span>
+    <span class="small" style="margin-left:auto;font-weight:700">Decisions:</span>
+    <span class="small mono">ADMIT=${a.ADMIT || 0} · RECONSIDER=${a.RECONSIDER_OTHER_GPU || 0} · QUEUE=${a.QUEUE || 0} · REJECT=${a.REJECT || 0}</span>
+  `;
+}
+
+function renderOverview() {
+  const ovLive = latestOverviewLive;
+  const h = (ovLive && ovLive.health) || {};
+  const gpus = (ovLive && ovLive.gpus) || latestGpus || [];
+  const counts = (ovLive && ovLive.counts) || latestCounts || {};
+  const admCounts = (ovLive && ovLive.admission_counts) || {};
+  const metrics = (ovLive && ovLive.metrics) || {};
+  const pipeline = (ovLive && ovLive.pipeline) || getUnifiedLiveWorkloads();
+  const gen = (ovLive && ovLive.generator) || latestGeneratorStatus;
+
+  const k8sConn = !!h.k8s_connected;
+  const totalRunning = counts.running ?? 0;
+  const totalQueued = counts.queued ?? 0;
+  $("nav-wl-cnt").textContent = totalRunning + totalQueued;
+
+  const totalGpus = gpus.length;
+  const onlineGpus = h.online_gpus ?? gpus.filter(g => g.memory_total_mb !== null).length;
+  $("nav-gpu-cnt").textContent = onlineGpus;
+
+  const modeTitle = k8sConn
+    ? (h.k8s_status_state === "healthy" ? "K8s Healthy" : "K8s Degraded")
+    : (h.telemetry_available ? "Local Host Ready" : "Offline");
+  const modeSub = k8sConn
+    ? `${esc(h.cluster_name)} · scheduler ${h.scheduler_online ? "online" : "offline"}`
+    : `Direct CUDA · K8s cluster offline`;
+  const availSlots = h.available_gpu_slots ?? gpus.filter(g => !g.occupied).length;
+
+  const sloChecked = metrics.slo_checked || 0;
+  const sloViol = metrics.slo_violations || 0;
+  const sloText = sloChecked > 0 ? `${sloViol} / ${sloChecked}` : "0";
+  const sloSub = sloChecked > 0 ? `${(Number(metrics.slo_violation_rate || 0) * 100).toFixed(0)}% live SLO miss rate` : "No SLO misses";
+
+  const accVal = metrics.mean_abs_error_ms !== null && metrics.mean_abs_error_ms !== undefined
+    ? `${fmtNum(metrics.mean_abs_error_ms, 2)} ms`
+    : (metrics.test_mae_ms !== null && metrics.test_mae_ms !== undefined ? `${fmtNum(metrics.test_mae_ms, 2)} ms` : "—");
+  const accSub = metrics.mean_abs_error_ms !== null && metrics.mean_abs_error_ms !== undefined
+    ? `Live p95 MAE (n=${metrics.completed_with_metrics}) · 90% CI ${metrics.ci90_coverage_pct ?? "—"}%`
+    : (metrics.test_mae_ms !== null && metrics.test_mae_ms !== undefined ? `RF held-out test MAE (n=${metrics.test_mae_n})` : "Model loading");
+
+  const kpis = [
+    ["Cluster & Mode", modeTitle, modeSub],
+    ["Physical GPUs", `${onlineGpus} / ${totalGpus}`, `${availSlots} of ${onlineGpus} slots free`],
+    ["Running / Queued", `${totalRunning} / ${totalQueued}`, `${counts.total || 0} session workloads`],
+    ["Completed / Rej.", `${counts.completed || 0} / ${counts.rejected || 0}`, `${counts.failed || 0} failed`],
+    ["Live SLO Misses", sloText, sloSub],
+    ["Prediction MAE", accVal, accSub]
+  ];
+  $("ov-kpis").innerHTML = kpis.map(([t, v, s]) =>
+    `<div class="p k"><div class="small">${esc(t)}</div><div class="v">${esc(v)}</div><div class="s">${s}</div></div>`
+  ).join("");
+
+  // Automatic Workload Campaign Progress Banner
+  const campBox = $("ov-campaign-box");
+  if (campBox && gen && (gen.running || gen.campaign_id)) {
+    const s = gen.summary || {};
+    campBox.style.display = "flex";
+    campBox.innerHTML = `
+      <div>
+        <b>${gen.running ? "▶ Auto Campaign Running" : "✓ Auto Campaign Finished"}</b>
+        <span class="small mono">(${esc(gen.campaign_id || "")})</span>
+        <div class="small mono" style="margin-top:3px">
+          Submitted ${gen.submitted_count || 0}/${gen.planned_total || 0} ·
+          running=${s.running || 0} · queued=${s.queued || 0} · completed=${s.completed || 0} ·
+          rejected=${s.rejected || 0} · slo_viol=${s.slo_violations || 0} ·
+          mean_p95=${s.mean_actual_p95_ms !== null && s.mean_actual_p95_ms !== undefined ? fmtNum(s.mean_actual_p95_ms, 2) + " ms" : "—"}
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        ${gen.running ? `<button type="button" class="danger sm" onclick="stopCampaignFromOverview()">■ Stop</button>` : `<button type="button" class="g sm" onclick="switchModule('submit')">Configure →</button>`}
+      </div>`;
+  } else if (campBox) {
+    campBox.style.display = "none";
+  }
+
+  renderOverviewPipeline(pipeline, counts, admCounts);
+
+  // Physical GPU & Node Allocation Cards
+  if (!gpus.length) {
+    $("ov-gpus").innerHTML = `<div class="p"><div class="empty-msg">No NVIDIA GPUs detected.</div></div>`;
+  } else {
+    $("ov-gpus").innerHTML = gpus.map(g => {
+      const activeList = g.active_workloads || [];
+      const occupied = !!g.occupied || activeList.length > 0;
+      const pctVram = g.memory_total_mb ? Math.min(100, ((g.memory_used_mb || 0) / g.memory_total_mb) * 100) : 0;
+      const util = g.utilization ?? 0;
+      const nodeLabel = g.node || `local-host (GPU ${g.index})`;
+      return `<div class="gpu-card ${occupied ? "busy" : ""}">
+        <div class="gpuh">
+          <div>
+            <b>GPU ${esc(g.index)} · ${esc(g.name)}</b>
+            <div class="small mono">${esc(nodeLabel)}${g.gpu_uuid ? " · " + esc(g.gpu_uuid).slice(0, 14) + "…" : ""} · ${g.power_w !== null && g.power_w !== undefined ? fmtNum(g.power_w, 0) + "W" : "—"} · ${g.temperature_c ?? "—"}°C</div>
+          </div>
+          <span class="b ${occupied ? "RUNNING" : "AVAILABLE"}">${occupied ? "Occupied" : "Available"}</span>
+        </div>
+        <div class="m3">
+          <div><small>Utilization</small><b class="mono">${fmtNum(util, 0)}%</b><div class="bar"><i style="width:${Math.min(100, Math.max(0, util))}%"></i></div></div>
+          <div><small>VRAM Used / Total</small><b class="mono">${fmtInt(g.memory_used_mb)} / ${fmtInt(g.memory_total_mb)} MiB</b><div class="bar"><i style="width:${pctVram.toFixed(1)}%"></i></div></div>
+          <div><small>Active Workload</small><b class="mono">${occupied ? esc(activeList[0]) : "Idle"}</b></div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  // Live Time-Series & Prediction-vs-Actual SVG Charts
+  const series = (ovLive && ovLive.telemetry_series) || [];
+  renderOverviewLineChart("ov-util-svg", "ov-util-legend", series, g => g.utilization, 100, v => `${Math.round(v)}%`, null);
+  const maxTotalVram = Math.max(24576, ...gpus.map(g => Number(g.memory_total_mb) || 0));
+  renderOverviewLineChart("ov-vram-svg", "ov-vram-legend", series, g => g.memory_used_mb, maxTotalVram, v => `${Math.round(v)}M`, { value: 512 });
+  renderOverviewPredVsActualChart(pipeline);
+
+  // Live Workload Lifecycle & Results Table
+  const rows = pipeline.slice(0, 10);
+  if (!rows.length) {
+    $("ov-activity").innerHTML = `<tr><td colspan="8" class="empty-msg">No live workloads submitted in this session yet.</td></tr>`;
+  } else {
+    $("ov-activity").innerHTML = rows.map(w => {
+      const gpuTxt = w.node
+        ? (w.gpu_slot !== null && w.gpu_slot !== undefined ? `${w.node} · GPU ${w.gpu_slot}` : w.node)
+        : (w.gpu_slot !== null && w.gpu_slot !== undefined ? `GPU ${w.gpu_slot}` : "—");
+      const predTxt = w.predicted_p95_ms !== null && w.predicted_p95_ms !== undefined
+        ? `${fmtNum(w.predicted_p95_ms, 2)} ms${w.interval_upper_ms !== null && w.interval_upper_ms !== undefined ? ` [${fmtNum(w.interval_lower_ms, 1)}, ${fmtNum(w.interval_upper_ms, 1)}]` : ""}`
+        : "—";
+      const actTxt = w.actual_p95_ms !== null && w.actual_p95_ms !== undefined
+        ? `${fmtNum(w.actual_p95_ms, 3)} ms`
+        : (w.status === "RUNNING" && w.execution_duration_s ? `${fmtNum(w.execution_duration_s, 1)}s…` : "—");
+      let sloTxt = "—";
+      if (w.slo_ms !== null && w.slo_ms !== undefined) {
+        if (w.slo_violated === true) sloTxt = `<span class="b FAILED">${fmtNum(w.slo_ms, 1)} ms (Miss)</span>`;
+        else if (w.slo_violated === false) sloTxt = `<span class="b COMPLETED">${fmtNum(w.slo_ms, 1)} ms (OK)</span>`;
+        else sloTxt = `<span class="mono">${fmtNum(w.slo_ms, 1)} ms</span>`;
+      }
+      const adm = w.admission_decision || w.status;
+      return `<tr style="cursor:pointer" onclick="focusOverviewWorkload('${esc(w.id)}')">
+        <td><b>${esc(w.workload)}</b><br><span class="small mono">${esc(w.source === "kubernetes" ? "K8s" : "Local")} · ${esc(w.workload_type)}</span></td>
+        <td><span class="b ${esc(w.status)}">${esc(w.stage || w.status)}</span></td>
+        <td><span class="b ${esc(adm)}">${esc(adm)}</span></td>
+        <td class="mono small">${esc(gpuTxt)}</td>
+        <td class="mono small">${esc(predTxt)}</td>
+        <td class="mono"><b>${esc(actTxt)}</b></td>
+        <td>${sloTxt}</td>
+        <td>${w.can_cancel ? `<button type="button" class="danger sm" onclick="event.stopPropagation();cancelLocalWl('${esc(w.id)}')">Cancel</button>` : (w.can_logs ? `<button type="button" class="g sm" onclick="event.stopPropagation();switchModule('workloads');viewWlLogs('${w.source}','${esc(w.id)}')">Logs</button>` : "—")}</td>
+      </tr>`;
+    }).join("");
+  }
+}
+
+window.focusOverviewWorkload = function(id) {
+  focusedWorkloadId = id;
+  renderOverview();
+};
+
+window.stopCampaignFromOverview = async function() {
+  try {
+    await fetch("/api/generator/stop", { method: "POST" });
+    await refreshOverviewLive();
+  } catch (_) {}
+};
+
+if ($("ov-focus-select")) {
+  $("ov-focus-select").addEventListener("change", () => {
+    focusedWorkloadId = $("ov-focus-select").value || null;
+    renderOverview();
+  });
+}
+
+if ($("ov-demo-camp-btn")) {
+  $("ov-demo-camp-btn").addEventListener("click", async () => {
+    $("ov-demo-camp-btn").disabled = true;
+    try {
+      const k8sOn = !!(latestOverviewLive && latestOverviewLive.health && latestOverviewLive.health.k8s_connected);
+      const res = await fetch("/api/generator/start", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          pattern: "bursty",
+          arrival_rate_per_min: 36,
+          total_jobs: 5,
+          slo_mode: "mixed",
+          seed: 42,
+          policy: $("wl-policy") ? $("wl-policy").value : "uncertainty_aware",
+          execution_backend: k8sOn ? "kubernetes" : "local"
+        })
+      });
+      const d = await res.json();
+      if (d.state) latestGeneratorStatus = d.state;
+      await refreshOverviewLive();
+    } catch (_) {}
+    finally {
+      $("ov-demo-camp-btn").disabled = false;
+    }
+  });
+}
+
+// ---------- PAGE 2: SUBMIT WORKLOAD ----------
+function getSelectedWorkloadTypeObj() {
+  const key = $("wl-type").value;
+  return latestWorkloadTypes.find(t => t.workload_type === key) || null;
+}
+
+function renderWorkloadTypeControls() {
+  const select = $("wl-type");
+  const prev = select.value;
+  // Show DistilBERT only when actually available
+  const visibleTypes = latestWorkloadTypes.filter(t => t.workload_type !== "distilbert" || (t.availability && t.availability.available));
+  if (!visibleTypes.length) {
+    select.innerHTML = `<option value="">No workload types available</option>`;
+    return;
+  }
+  select.innerHTML = visibleTypes.map(t =>
+    `<option value="${esc(t.workload_type)}">${esc(t.display_name)}</option>`
+  ).join("");
+  if (prev && visibleTypes.some(t => t.workload_type === prev)) select.value = prev;
+  renderSelectedWorkloadParams();
+}
+
+function renderSelectedWorkloadParams() {
+  const t = getSelectedWorkloadTypeObj();
+  uploadedImageData = "";
+  const paramsBox = $("wl-params");
+  if (!t) { paramsBox.innerHTML = ""; return; }
+  const av = t.availability || {};
+  $("submit-btn").disabled = !av.available;
+  $("wl-avail-inline").textContent = av.available ? "" : `Unavailable: ${(av.missing_dependencies || []).join(", ")}`;
+
+  paramsBox.innerHTML = (t.parameters || []).map(p => {
+    const id = `param-${p.name}`;
+    if (p.type === "select") {
+      return `<div>
+        <label for="${esc(id)}">${esc(p.label)}</label>
+        <select id="${esc(id)}" data-param="${esc(p.name)}">
+          ${(p.options || []).map(opt => `<option value="${esc(opt)}" ${opt === p.default ? "selected" : ""}>${esc(opt)}</option>`).join("")}
+        </select>
+      </div>`;
+    }
+    if (p.type === "textarea") {
+      return `<div style="grid-column:1/-1">
+        <label for="${esc(id)}">${esc(p.label)}</label>
+        <textarea id="${esc(id)}" data-param="${esc(p.name)}" rows="2">${esc(p.default || "")}</textarea>
+      </div>`;
+    }
+    if (p.type === "image_upload") {
+      return `<div>
+        <label for="${esc(id)}">${esc(p.label)}</label>
+        <input id="${esc(id)}" type="file" accept=".bmp,.ppm,image/bmp">
+      </div>`;
+    }
+    return `<div>
+      <label for="${esc(id)}">${esc(p.label)}</label>
+      <input id="${esc(id)}" data-param="${esc(p.name)}" type="number"
+        value="${esc(p.default ?? "")}"
+        ${p.min !== undefined ? `min="${esc(p.min)}"` : ""}
+        ${p.max !== undefined ? `max="${esc(p.max)}"` : ""}
+        ${p.step !== undefined ? `step="${esc(p.step)}"` : ""}>
+    </div>`;
+  }).join("");
+
+  const fileInput = document.getElementById("param-image_data");
+  if (fileInput) {
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files && fileInput.files[0];
+      if (!f) { uploadedImageData = ""; return; }
+      const reader = new FileReader();
+      reader.onload = () => { uploadedImageData = String(reader.result || ""); };
+      reader.readAsDataURL(f);
+    });
+  }
+}
+$("wl-type").addEventListener("change", renderSelectedWorkloadParams);
+
+function collectFormConfig() {
+  const cfg = {};
+  document.querySelectorAll("#wl-params [data-param]").forEach(node => {
+    const key = node.dataset.param;
+    if (node.type === "number") {
+      if (node.value !== "") cfg[key] = Number(node.value);
+    } else {
+      cfg[key] = node.value;
+    }
+  });
+  if (uploadedImageData) cfg.image_data = uploadedImageData;
+  return cfg;
+}
+
+function renderPreviewCandidates(selectedGpuIdx, candidates) {
+  if (!Array.isArray(candidates) || !candidates.length) { $("cand").innerHTML = ""; return; }
+  $("cand").innerHTML = candidates.map(c => {
+    const gIdx = c.gpu_index;
+    const isWin = selectedGpuIdx !== null && Number(selectedGpuIdx) === Number(gIdx);
+    const eligible = c.vram_feasible && c.concurrency_feasible;
+    const statusTxt = isWin ? "Selected" : (!c.vram_feasible ? "Insufficient VRAM" : (!c.concurrency_feasible ? "Occupied" : "Eligible"));
+    return `<div class="${isWin ? "win" : (!eligible ? "ineligible" : "")}">
+      <b>GPU ${esc(gIdx)}</b> · <span class="small">${esc(statusTxt)}</span>
+      <div class="small mono" style="margin-top:4px">util ${fmtNum(c.gpu_utilization_pct, 0)}% · free ${fmtInt(c.vram_free_mb)} MiB</div>
+      ${c.predicted_p95_ms !== undefined && c.predicted_p95_ms !== null
+        ? `<div class="small mono" style="margin-top:3px">Pred p95: <b>${fmtNum(c.predicted_p95_ms, 2)} ms</b> · 90% CI [${fmtNum(c.interval_lower_ms, 2)}, ${fmtNum(c.interval_upper_ms, 2)}] <span class="b ${esc(c.uncertainty_tier || "MODERATE")}">${esc(c.uncertainty_tier || "N/A")}</span></div>`
+        : ""}
+    </div>`;
+  }).join("");
+}
+
+function updateSubmitFeedbackCard(info) {
+  const box = $("submit-feedback");
+  if (!info) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  const outcome = info.admission_outcome || info.status || "SUBMITTED";
+  const nodeGpu = info.selected_node
+    ? `${info.selected_node} (GPU ${info.gpu_slot ?? "?"})`
+    : (info.gpu_index !== null && info.gpu_index !== undefined ? `GPU ${info.gpu_index}` : "Pending");
+  const pred = info.predicted_p95_ms !== null && info.predicted_p95_ms !== undefined
+    ? `${fmtNum(info.predicted_p95_ms, 2)} ms · 90% CI [${fmtNum(info.interval_lower_ms, 2)}, ${fmtNum(info.interval_upper_ms, 2)}] ms`
+    : "—";
+  const actual = info.actual_p95_ms !== null && info.actual_p95_ms !== undefined
+    ? `<span class="mono"><b>${fmtNum(info.actual_p95_ms, 3)} ms</b>${info.slo_violated === true ? ' <span class="b FAILED">SLO VIOLATED</span>' : (info.slo_violated === false ? ' <span class="b COMPLETED">SLO OK</span>' : "")}</span>`
+    : (info.failure_reason ? `<span style="color:var(--rd)">${esc(info.failure_reason)}</span>` : "Running / Pending…");
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <div><b>${esc(info.workload)}</b> <span class="small mono">(${esc(info.ref || "")})</span></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="b ${esc(outcome)}">${esc(outcome)}</span>
+        ${info.lifecycle ? `<span class="b ${esc(info.lifecycle)}">${esc(info.lifecycle)}</span>` : ""}
+      </div>
+    </div>
+    <div class="param-grid">
+      <div><span class="small">Selected Node / GPU</span><div class="mono"><b>${esc(nodeGpu)}</b></div></div>
+      <div><span class="small">Predicted p95 &amp; Interval</span><div class="mono">${pred}</div></div>
+      <div><span class="small">Actual Result</span><div>${actual}</div></div>
+    </div>
+    <div class="small" style="margin-top:8px">${esc(info.reason || "")}</div>
+    <div style="margin-top:10px">
+      <button type="button" class="g sm" onclick="switchModule('workloads')">Open Record in Workloads →</button>
+    </div>`;
+}
+
+function syncActiveSubmissionFeedback() {
+  if (!activeSubmittedJob) return;
+  if (activeSubmittedJob.backend === "kubernetes" && latestK8sCluster && latestK8sCluster.workloads) {
+    const w = latestK8sCluster.workloads.find(x => x.job_name === activeSubmittedJob.job_name || x.job_id === activeSubmittedJob.job_id);
+    if (w) {
+      updateSubmitFeedbackCard({
+        workload: w.workload,
+        ref: w.pod_name,
+        admission_outcome: w.admission_outcome,
+        lifecycle: w.status,
+        selected_node: w.selected_node,
+        gpu_slot: w.gpu_slot,
+        predicted_p95_ms: w.predicted_p95_ms ?? activeSubmittedJob.predicted_p95_ms,
+        interval_lower_ms: w.interval_lower_ms ?? activeSubmittedJob.interval_lower_ms,
+        interval_upper_ms: w.interval_upper_ms ?? activeSubmittedJob.interval_upper_ms,
+        actual_p95_ms: w.actual_p95_ms,
+        slo_violated: w.slo_violated,
+        failure_reason: w.failure_reason,
+        reason: w.decision_reason || activeSubmittedJob.reason
+      });
+    }
+  } else if (activeSubmittedJob.backend === "local") {
+    const w = latestWorkloads.find(x => x.id === activeSubmittedJob.id);
+    if (w) {
+      const m = w.metrics || {};
+      updateSubmitFeedbackCard({
+        workload: w.workload,
+        ref: w.id,
+        admission_outcome: w.admission_decision || w.status,
+        lifecycle: w.status,
+        gpu_index: w.gpu_index,
+        predicted_p95_ms: w.predicted_p95_ms,
+        interval_lower_ms: w.interval_lower_ms,
+        interval_upper_ms: w.interval_upper_ms,
+        actual_p95_ms: m.latency_p95_ms,
+        slo_violated: (m.latency_p95_ms !== undefined && w.slo_ms) ? Number(m.latency_p95_ms) > Number(w.slo_ms) : null,
+        failure_reason: w.error,
+        reason: w.reason
+      });
+    }
+  }
+}
+
+$("predict-btn").addEventListener("click", async () => {
+  const t = getSelectedWorkloadTypeObj();
+  if (!t) return;
+  const label = $("wl-name").value.trim() || t.display_name;
+  const slo = $("wl-slo").value ? Number($("wl-slo").value) : null;
+  const pol = $("wl-policy").value;
+  const cfg = collectFormConfig();
+  const previewColoc = $("preview-coloc").checked;
+
+  $("predict-btn").disabled = true;
+  try {
+    const res = await fetch("/api/predict", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        workload_type: t.workload_type, name: label, config: cfg,
+        latency_slo_ms: slo, policy: pol, allow_colocation_preview: previewColoc
+      })
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || "Prediction failed.");
+    renderPreviewCandidates(d.gpu_index, d.candidates);
+    updateSubmitFeedbackCard({
+      workload: label, ref: "Preview",
+      admission_outcome: d.admission_decision,
+      gpu_index: d.gpu_index,
+      predicted_p95_ms: d.predicted_p95_ms,
+      interval_lower_ms: d.interval_lower_ms,
+      interval_upper_ms: d.interval_upper_ms,
+      reason: d.reason
+    });
+  } catch (err) {
+    updateSubmitFeedbackCard({ workload: label, admission_outcome: "REJECTED", failure_reason: err.message });
+  } finally {
+    $("predict-btn").disabled = false;
+  }
+});
+
+$("submit-btn").addEventListener("click", async () => {
+  const t = getSelectedWorkloadTypeObj();
+  if (!t) return;
+  const label = $("wl-name").value.trim() || t.display_name;
+  const slo = $("wl-slo").value ? Number($("wl-slo").value) : null;
+  const pol = $("wl-policy").value;
+  const backend = $("wl-backend").value;
+  const cfg = collectFormConfig();
+
+  $("submit-btn").disabled = true;
+  $("cand").innerHTML = "";
+  try {
+    const res = await fetch("/api/workloads/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        workload_type: t.workload_type, name: label, config: cfg,
+        latency_slo_ms: slo, policy: pol, execution_backend: backend
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Submission failed.");
+
+    if (data.execution_backend === "kubernetes") {
+      const pf = data.preflight_decision || {};
+      activeSubmittedJob = {
+        backend: "kubernetes", job_id: data.job_id, job_name: data.job_name,
+        predicted_p95_ms: pf.predicted_p95_ms, interval_lower_ms: pf.interval_lower_ms,
+        interval_upper_ms: pf.interval_upper_ms, reason: pf.reason
+      };
+      updateSubmitFeedbackCard({
+        workload: data.workload, ref: data.job_name,
+        admission_outcome: pf.admission_decision || "SUBMITTED",
+        lifecycle: "PENDING",
+        predicted_p95_ms: pf.predicted_p95_ms,
+        interval_lower_ms: pf.interval_lower_ms,
+        interval_upper_ms: pf.interval_upper_ms,
+        reason: pf.reason
+      });
+      await Promise.all([refreshOverviewLive(), refreshHistory()]);
+    } else {
+      activeSubmittedJob = { backend: "local", id: data.id };
+      focusedWorkloadId = data.id;
+      updateSubmitFeedbackCard({
+        workload: data.workload, ref: data.id,
+        admission_outcome: data.admission_decision || data.status,
+        lifecycle: data.status,
+        gpu_index: data.gpu_index,
+        predicted_p95_ms: data.predicted_p95_ms,
+        interval_lower_ms: data.interval_lower_ms,
+        interval_upper_ms: data.interval_upper_ms,
+        failure_reason: data.error,
+        reason: data.reason
+      });
+      await Promise.all([refreshOverviewLive(), refreshHistory()]);
+    }
+  } catch (err) {
+    activeSubmittedJob = null;
+    updateSubmitFeedbackCard({ workload: label, admission_outcome: "REJECTED", failure_reason: err.message });
+  } finally {
+    const cur = getSelectedWorkloadTypeObj();
+    $("submit-btn").disabled = !(cur && cur.availability && cur.availability.available);
+  }
+});
+
+// ---------- PAGE 3: WORKLOADS ----------
+$("wl-filters").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-filter]");
+  if (!btn) return;
+  activeWlFilter = btn.dataset.filter;
+  document.querySelectorAll("#wl-filters .fpill").forEach(b => b.classList.toggle("active", b.dataset.filter === activeWlFilter));
+  renderWorkloadsPage();
+});
+
+window.toggleWlDetail = function(key) {
+  if (expandedWlRows.has(key)) expandedWlRows.delete(key);
+  else expandedWlRows.add(key);
+  renderWorkloadsPage();
+};
+
+window.viewWlLogs = async function(source, targetId) {
+  selectedLogTarget = { source, targetId };
+  $("wl-log-box").style.display = "block";
+  $("wl-log-title").textContent = `Execution Log · ${targetId}`;
+  $("wl-log-pre").textContent = "Fetching logs…";
+  try {
+    const url = source === "kubernetes"
+      ? `/api/k8s/workloads/${encodeURIComponent(targetId)}/logs`
+      : `/api/workloads/${encodeURIComponent(targetId)}/logs`;
+    const res = await fetch(url, { cache: "no-store" });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || "Failed to fetch logs");
+    $("wl-log-pre").textContent = (source === "kubernetes" ? d.log : d.output) || "(no log output yet)";
+  } catch (err) {
+    $("wl-log-pre").textContent = err.message;
+  }
+};
+
+window.closeWlLog = function() {
+  selectedLogTarget = null;
+  $("wl-log-box").style.display = "none";
+};
+
+window.deleteWlJob = async function(jobOrPod) {
+  try {
+    const res = await fetch(`/api/k8s/workloads/${encodeURIComponent(jobOrPod)}/delete`, { method: "POST" });
+    if (!res.ok) { const d = await res.json(); throw new Error(d.error || "Delete failed"); }
+    await refreshK8sCluster();
+  } catch (_) {}
+};
+
+window.cancelLocalWl = async function(id) {
+  try {
+    await fetch(`/api/workloads/${encodeURIComponent(id)}/cancel`, { method: "POST" });
+    await Promise.all([refreshWorkloads(), refreshTelemetry()]);
+  } catch (_) {}
+};
+
+function renderWorkloadsPage() {
+  const tbody = $("workloads-body");
+  if (activeWlFilter === "historical") {
+    const recs = latestExecutions.records || [];
+    $("wl-count-meta").textContent = `${recs.length} historical CSV records`;
+    if (!recs.length) {
+      tbody.innerHTML = `<tr><td colspan="8" class="empty-msg">No historical execution records in results/workload_executions.csv.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = recs.map(r => {
+      const predTxt = r.predicted_p95_ms ? fmtNum(r.predicted_p95_ms, 2) + " ms" : "—";
+      let sloTxt = "—";
+      if (r.slo_ms) {
+        if (r.slo_violated === "true") sloTxt = `<span class="b FAILED">${fmtNum(r.slo_ms, 1)} ms (Miss)</span>`;
+        else if (r.slo_violated === "false") sloTxt = `<span class="b COMPLETED">${fmtNum(r.slo_ms, 1)} ms (OK)</span>`;
+        else sloTxt = `${fmtNum(r.slo_ms, 1)} ms`;
+      }
+      return `<tr>
+      <td><b>${esc(r.workload_name)}</b><br><span class="small mono">${esc(r.backend || "CSV")} · ${esc(r.job_id)}</span></td>
+      <td class="mono">${esc(r.workload_type)}</td>
+      <td><span class="b ${esc(r.final_status)}">${esc(r.final_status)}</span></td>
+      <td class="mono">${r.gpu_id !== "" ? "GPU " + esc(r.gpu_id) : "—"}</td>
+      <td class="mono">${esc(predTxt)}</td>
+      <td class="mono">${r.latency_p95_ms ? fmtNum(r.latency_p95_ms, 3) + " ms" : "—"}</td>
+      <td>${sloTxt}</td>
+      <td class="small mono">${r.throughput ? fmtNum(r.throughput, 1) + " " + esc(r.throughput_unit || "") : "—"}</td>
+    </tr>`;
+    }).join("");
+    return;
+  }
+
+  let rows = getUnifiedLiveWorkloads();
+  if (activeWlFilter === "running") rows = rows.filter(r => r.status === "RUNNING");
+  else if (activeWlFilter === "queued") rows = rows.filter(r => r.status === "QUEUED" || r.status === "PENDING");
+  else if (activeWlFilter === "completed") rows = rows.filter(r => r.status === "COMPLETED");
+  else if (activeWlFilter === "failed") rows = rows.filter(r => r.status === "FAILED" || r.status === "REJECTED" || r.status === "CANCELLED");
+
+  $("wl-count-meta").textContent = `${rows.length} live/session records`;
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="8" class="empty-msg">No workloads match the selected filter.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(w => {
+    const rowKey = `${w.source}:${w.id}`;
+    const nodeGpu = w.node
+      ? (w.gpu_slot !== null && w.gpu_slot !== undefined ? `${w.node} (GPU ${w.gpu_slot})` : w.node)
+      : (w.gpu_slot !== null && w.gpu_slot !== undefined ? `GPU ${w.gpu_slot}` : "—");
+    const predTxt = w.predicted_p95_ms !== null && w.predicted_p95_ms !== undefined ? `${fmtNum(w.predicted_p95_ms, 2)} ms` : "—";
+    const actTxt = w.actual_p95_ms !== null && w.actual_p95_ms !== undefined ? `${fmtNum(w.actual_p95_ms, 3)} ms` : "—";
+    let sloTxt = "—";
+    if (w.slo_ms !== null && w.slo_ms !== undefined) {
+      if (w.slo_violated === true) sloTxt = `<span class="b FAILED">${fmtNum(w.slo_ms, 1)} ms (Miss)</span>`;
+      else if (w.slo_violated === false) sloTxt = `<span class="b COMPLETED">${fmtNum(w.slo_ms, 1)} ms (OK)</span>`;
+      else sloTxt = `<span class="mono">${fmtNum(w.slo_ms, 1)} ms</span>`;
+    }
+    const btns = [];
+    if (w.can_logs) btns.push(`<button type="button" class="g sm" onclick="viewWlLogs('${w.source}','${esc(w.id)}')">Logs</button>`);
+    btns.push(`<button type="button" class="g sm" onclick="toggleWlDetail('${esc(rowKey)}')">Details</button>`);
+    if (w.can_delete && (w.status === "COMPLETED" || w.status === "FAILED" || w.status === "REJECTED")) {
+      btns.push(`<button type="button" class="danger sm" onclick="deleteWlJob('${esc(w.delete_ref)}')">Delete</button>`);
+    }
+    if (w.can_cancel) {
+      btns.push(`<button type="button" class="danger sm" onclick="cancelLocalWl('${esc(w.id)}')">Cancel</button>`);
+    }
+
+    const mainTr = `<tr>
+      <td><b>${esc(w.workload)}</b><br><span class="small mono">${w.source === "kubernetes" ? "K8s" : "Local"} · ${esc(w.id)}</span></td>
+      <td class="mono">${esc(w.workload_type)}</td>
+      <td><span class="b ${esc(w.status)}">${esc(w.status)}</span></td>
+      <td class="mono">${esc(nodeGpu)}</td>
+      <td class="mono">${esc(predTxt)}</td>
+      <td class="mono">${esc(actTxt)}</td>
+      <td>${sloTxt}</td>
+      <td><div style="display:flex;gap:5px;flex-wrap:wrap">${btns.join("")}</div></td>
+    </tr>`;
+
+    if (!expandedWlRows.has(rowKey)) return mainTr;
+    const ciTxt = (w.interval_lower_ms !== null && w.interval_lower_ms !== undefined)
+      ? `[${fmtNum(w.interval_lower_ms, 2)}, ${fmtNum(w.interval_upper_ms, 2)}] ms (${w.uncertainty_tier || "—"})` : "—";
+    const thrTxt = w.throughput !== null && w.throughput !== undefined ? `${fmtNum(w.throughput, 1)} ${w.throughput_unit || ""}` : "—";
+    const vramTxt = w.peak_vram_mb !== null && w.peak_vram_mb !== undefined ? `${fmtNum(w.peak_vram_mb, 1)} MiB peak` : `${fmtInt(w.requested_vram_mb)} MiB req`;
+    return mainTr + `<tr class="detail-row"><td colspan="8">
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <span><b>Policy:</b> <span class="mono">${esc(w.policy || "—")}</span></span>
+        <span><b>90% CI:</b> <span class="mono">${esc(ciTxt)}</span></span>
+        <span><b>Throughput:</b> <span class="mono">${esc(thrTxt)}</span></span>
+        <span><b>VRAM:</b> <span class="mono">${esc(vramTxt)}</span></span>
+        ${w.gpu_uuid ? `<span><b>GPU UUID:</b> <span class="mono">${esc(w.gpu_uuid)}</span></span>` : ""}
+        ${w.failure_reason ? `<span style="color:var(--rd)"><b>Error:</b> ${esc(w.failure_reason)}</span>` : ""}
+      </div>
+    </td></tr>`;
+  }).join("");
+}
+
+// ---------- PAGE 4: SCHEDULING INTELLIGENCE ----------
+window.toggleDecRow = function(idx) {
+  if (expandedDecRows.has(idx)) expandedDecRows.delete(idx);
+  else expandedDecRows.add(idx);
+  renderIntelligence();
+};
+
+function renderIntelligence() {
+  const m = latestModelSummary || {};
+  const rf = m.test_evaluation ? m.test_evaluation.random_forest : null;
+  const cTest = m.conformal_test_eval || {};
+  const ev = latestEvaluation || {};
+  const liveEval = (ev.live_two_gpu_validation && ev.live_two_gpu_validation.summary) || {};
+  const mon = (latestK8sCluster && latestK8sCluster.monitoring) || {};
+  const liveComps = mon.comparisons || [];
+
+  const evalUnc = liveEval.uncertainty_aware || null;
+  const evalBase = liveEval.baseline_heuristic || null;
+
+  const liveMaeTxt = (mon.mean_abs_error_ms !== null && mon.mean_abs_error_ms !== undefined)
+    ? `${fmtNum(mon.mean_abs_error_ms, 3)} ms`
+    : (rf ? `${fmtNum(rf.latency_mae_ms, 3)} ms` : "—");
+  const liveMaeSub = (mon.mean_abs_error_ms !== null && mon.mean_abs_error_ms !== undefined)
+    ? `Live K8s p95 MAE (n=${liveComps.length})`
+    : (rf ? `RF held-out test MAE (n=${rf.count})` : "Model unavailable");
+
+  const rmseTxt = rf ? `${fmtNum(rf.rmse, 4)}×` : "—";
+  const covTxt = (mon.ci90_coverage_pct !== null && mon.ci90_coverage_pct !== undefined)
+    ? `${mon.ci90_coverage_pct}% (live)`
+    : (cTest.empirical_coverage !== undefined ? `${(Number(cTest.empirical_coverage) * 100).toFixed(1)}%` : "—");
+  const covSub = (mon.ci90_coverage_pct !== null && mon.ci90_coverage_pct !== undefined)
+    ? `Test cal: ${cTest.empirical_coverage !== undefined ? (Number(cTest.empirical_coverage) * 100).toFixed(0) + "%" : "—"} (n=${cTest.count || 0})`
+    : `Target 90% · test n=${cTest.count || 0}`;
+
+  const sampleTxt = `${latestDatasetSummary && latestDatasetSummary.count ? latestDatasetSummary.count : 0} + ${liveComps.length}`;
+  const violTxt = evalUnc ? `${(Number(evalUnc.slo_violation_rate || 0) * 100).toFixed(1)}%` : "—";
+  const violSub = evalBase ? `vs ${(Number(evalBase.slo_violation_rate || 0) * 100).toFixed(1)}% baseline` : "Live 2-GPU eval";
+
+  $("intel-kpis").innerHTML = [
+    ["p95 MAE", liveMaeTxt, liveMaeSub],
+    ["Slowdown RMSE", rmseTxt, rf ? `RF test R²=${fmtNum(rf.r2, 3)} (n=${rf.count})` : "—"],
+    ["90% CI Coverage", covTxt, covSub],
+    ["Eval Sample Count", sampleTxt, "Dataset runs + live K8s jobs"],
+    ["SLO Violation Rate", violTxt, violSub],
+    ["Live K8s SLO Misses", `${mon.slo_violations ?? 0}`, `Across ${liveComps.length} completed K8s jobs`]
+  ].map(([t, v, s]) => `<div class="p k"><div class="small">${esc(t)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join("");
+
+  // Historical Model + Policy Table
+  const mRows = [];
+  if (m.test_evaluation) {
+    [
+      ["heuristic_baseline", "Heuristic Baseline"],
+      ["ridge_regression", "Ridge Regression"],
+      ["random_forest", "Random Forest"],
+      ["gradient_boosted_trees", "Gradient Boosted Trees"]
+    ].forEach(([k, lbl]) => {
+      const s = m.test_evaluation[k];
+      if (s) mRows.push([lbl, `Test (n=${s.count})`, `${fmtNum(s.mae, 4)}×`, `${fmtNum(s.rmse, 4)}×`, `${fmtNum(s.mape_pct, 1)}%`, `R²=${fmtNum(s.r2, 3)}`, `${fmtNum(s.latency_mae_ms, 3)} ms`]);
+    });
+  }
+  Object.entries(liveEval).forEach(([pol, st]) => {
+    mRows.push([pol, `Live 2-GPU (${st.admitted}/${st.requests})`, "—", "—", "—", `SLO ${(Number(st.slo_violation_rate || 0) * 100).toFixed(1)}%`, `${fmtNum(st.mean_measured_p95_ms, 3)} ms mean`]);
+  });
+  $("intel-model-body").innerHTML = mRows.length
+    ? mRows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td class="small mono">${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td class="mono">${esc(r[3])}</td><td class="mono">${esc(r[4])}</td><td class="mono">${esc(r[5])}</td><td class="mono">${esc(r[6])}</td></tr>`).join("")
+    : `<tr><td colspan="7" class="empty-msg">Evaluation data unavailable.</td></tr>`;
+
+  // 5-Policy Comparative Benchmark Table & Visual SVG (Trace Replay + Live 2-GPU)
+  const fiveRows = [];
+  const offPols = (ev.offline_policy_replay && ev.offline_policy_replay.policies) || {};
+  const polSvg = $("intel-policy-svg");
+  if (polSvg) {
+    const entries = Object.keys(liveEval).length ? Object.entries(liveEval) : Object.entries(offPols);
+    const isLive = Object.keys(liveEval).length > 0;
+    if (!entries.length) {
+      polSvg.innerHTML = `<text x="420" y="80" text-anchor="middle">Evaluation policy comparison unavailable</text>`;
+    } else {
+      const maxP95 = Math.max(1.0, ...entries.map(([, s]) => Number(isLive ? s.mean_measured_p95_ms : s.p95_latency_ms) || 0)) * 1.15;
+      const step = 760 / entries.length;
+      let pHtml = `<line x1="48" y1="125" x2="812" y2="125" style="stroke:var(--ln)"/>`
+        + `<text x="48" y="13" style="fill:var(--tx);font-weight:700">${isLive ? "Live 2-GPU" : "Offline Replay"}: SLO Violation Rate (%) vs Mean p95 Latency (ms)</text>`;
+      entries.forEach(([pol, st], i) => {
+        const violPct = Number(st.slo_violation_rate || 0) * 100.0;
+        const p95v = Number(isLive ? st.mean_measured_p95_ms : st.p95_latency_ms) || 0;
+        const x0 = 70 + i * step;
+        const hViol = (violPct / 100.0) * 95;
+        const hP95 = (p95v / maxP95) * 95;
+        pHtml += `<rect x="${x0}" y="${(125 - hViol).toFixed(1)}" width="24" height="${Math.max(2, hViol).toFixed(1)}" rx="3" style="fill:var(--rd)"><title>${pol} SLO viol ${violPct.toFixed(1)}%</title></rect>`;
+        pHtml += `<rect x="${x0 + 28}" y="${(125 - hP95).toFixed(1)}" width="24" height="${Math.max(2, hP95).toFixed(1)}" rx="3" style="fill:var(--ac)"><title>${pol} mean p95 ${p95v.toFixed(2)} ms</title></rect>`;
+        pHtml += `<text x="${x0 + 12}" y="${(120 - hViol).toFixed(1)}" text-anchor="middle">${violPct.toFixed(0)}%</text>`;
+        pHtml += `<text x="${x0 + 40}" y="${(120 - hP95).toFixed(1)}" text-anchor="middle">${p95v.toFixed(1)}ms</text>`;
+        pHtml += `<text x="${x0 + 26}" y="142" text-anchor="middle">${esc(pol.replace(/_/g, " ").slice(0, 18))}</text>`;
+      });
+      polSvg.innerHTML = pHtml;
+    }
+  }
+  Object.entries(offPols).forEach(([pol, st]) => {
+    fiveRows.push([
+      pol,
+      `Trace (${st.total_requests})`,
+      `${(Number(st.admission_rate || 0) * 100).toFixed(0)}% (${st.admitted}/${st.total_requests})`,
+      `${fmtNum(st.p50_latency_ms, 2)} / ${fmtNum(st.p95_latency_ms, 2)} / ${fmtNum(st.p99_latency_ms, 2)} ms`,
+      fmtNum(st.mean_throughput, 1),
+      `${fmtNum(st.mean_gpu_util_pct, 0)}% / ${fmtInt(st.mean_vram_mb)}M`,
+      `${(Number(st.slo_violation_rate || 0) * 100).toFixed(1)}%`,
+      `${fmtNum(st.mean_queue_delay_s, 2)}s`,
+      `${fmtNum(st.prediction_mae_ms, 2)} ms / ${st.ci90_coverage_rate !== null && st.ci90_coverage_rate !== undefined ? (Number(st.ci90_coverage_rate) * 100).toFixed(0) + "%" : "—"}`,
+      `${fmtNum(st.scheduling_overhead_ms, 2)} ms`
+    ]);
+  });
+  Object.entries(liveEval).forEach(([pol, st]) => {
+    fiveRows.push([
+      pol,
+      `Live 2-GPU (${st.requests})`,
+      `${(Number(st.admission_rate || 0) * 100).toFixed(0)}% (${st.admitted}/${st.requests})`,
+      `${fmtNum(st.mean_measured_p50_ms, 2)} / ${fmtNum(st.mean_measured_p95_ms, 2)} / ${fmtNum(st.mean_measured_p99_ms, 2)} ms`,
+      fmtNum(st.mean_measured_throughput, 1),
+      `${fmtNum(st.mean_gpu_util_pct, 0)}% / ${fmtInt(st.mean_vram_mb)}M`,
+      `${(Number(st.slo_violation_rate || 0) * 100).toFixed(1)}%`,
+      `${fmtNum(st.mean_queue_delay_s, 2)}s`,
+      `${fmtNum(st.mean_prediction_mae_ms, 2)} ms / ${st.ci90_coverage_rate !== null && st.ci90_coverage_rate !== undefined ? (Number(st.ci90_coverage_rate) * 100).toFixed(0) + "%" : "—"}`,
+      `${fmtNum(st.mean_decision_overhead_ms, 2)} ms`
+    ]);
+  });
+  if ($("intel-5pol-body")) {
+    $("intel-5pol-body").innerHTML = fiveRows.length
+      ? fiveRows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td class="small mono">${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td class="mono small">${esc(r[3])}</td><td class="mono">${esc(r[4])}</td><td class="mono small">${esc(r[5])}</td><td class="mono">${esc(r[6])}</td><td class="mono">${esc(r[7])}</td><td class="mono small">${esc(r[8])}</td><td class="mono">${esc(r[9])}</td></tr>`).join("")
+      : `<tr><td colspan="10" class="empty-msg">5-policy evaluation data unavailable.</td></tr>`;
+  }
+
+  // Historical Telemetry Features (24h / 7d / 30d) + Weight Strategy Comparison
+  if (latestTelemetryHistory && $("intel-hist-body")) {
+    const h = latestTelemetryHistory;
+    const cw = h.configured_weights || {};
+    const we = (h.weight_evaluation && h.weight_evaluation.presets) || {};
+    const bPreset = we.balanced_50_30_20;
+    $("intel-hist-note").innerHTML = `Total ingested: <b>${fmtInt(h.total_telemetry_samples)}</b> telemetry samples · <b>${fmtInt(h.total_run_records)}</b> run records · Weights: <code>24h=${fmtNum(cw.w_24h, 2)}, 7d=${fmtNum(cw.w_7d, 2)}, 30d=${fmtNum(cw.w_30d, 2)}</code>`
+      + (bPreset ? ` · Causal slowdown MAE (50/30/20): <b>${fmtNum(bPreset.prior_slowdown_mae, 4)}×</b>` : "");
+    const gpuEntries = Object.values(h.gpus || {});
+    $("intel-hist-body").innerHTML = gpuEntries.length
+      ? gpuEntries.map(g => {
+          const w = g.weighted || {};
+          const ew = g.effective_weights || {};
+          const miss = (g.missing_windows || []).length ? ` (missing: ${g.missing_windows.join(",")})` : "";
+          const catMap = g.category_distribution || {};
+          const catTxt = Object.entries(catMap).slice(0, 4).map(([k, v]) => `${k}:${v}`).join(", ") || "—";
+          return `<tr>
+            <td><b>GPU ${esc(g.gpu_index)}</b></td>
+            <td class="small mono">${esc(g.history_status)}${esc(miss)}<br>eff ${fmtNum(ew["24h"],2)}/${fmtNum(ew["7d"],2)}/${fmtNum(ew["30d"],2)}</td>
+            <td class="mono">${fmtNum(w.hist_gpu_util_pct, 1)}% · ${fmtNum((w.hist_vram_pressure_ratio || 0) * 100, 1)}% VRAM</td>
+            <td class="mono">${fmtNum(w.hist_power_w, 1)} W · ${fmtNum(w.hist_temp_c, 1)} °C</td>
+            <td class="mono">${fmtNum(w.hist_arrival_rate_hr, 2)}/hr · ${(Number(w.hist_coloc_freq || 0) * 100).toFixed(0)}% coloc</td>
+            <td class="mono"><b>${fmtNum(w.hist_interference_slowdown, 3)}×</b> · ${fmtInt(w.hist_mean_requested_vram_mb)}M req</td>
+            <td class="small mono">${esc(catTxt)}</td>
+          </tr>`;
+        }).join("")
+      : `<tr><td colspan="7" class="empty-msg">No historical GPU records loaded.</td></tr>`;
+
+    if ($("intel-hist-weights-body")) {
+      const wEntries = Object.entries(we);
+      $("intel-hist-weights-body").innerHTML = wEntries.length
+        ? wEntries.map(([name, st]) => {
+            const wt = st.weights || {};
+            return `<tr>
+              <td><b>${esc(name)}</b></td>
+              <td class="mono">${fmtNum(wt.w_24h, 2)} / ${fmtNum(wt.w_7d, 2)} / ${fmtNum(wt.w_30d, 2)}</td>
+              <td class="mono">${st.evaluated_runs ?? 0}</td>
+              <td class="mono">${fmtNum(st.prior_slowdown_mae, 4)}×</td>
+              <td class="mono">${fmtNum(st.prior_slowdown_rmse, 4)}×</td>
+              <td class="mono">${fmtNum(st.mean_risk_score, 4)}</td>
+              <td class="mono">${st.slo_risk_detection_accuracy !== null && st.slo_risk_detection_accuracy !== undefined ? (Number(st.slo_risk_detection_accuracy) * 100).toFixed(1) + "%" : "—"}</td>
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="7" class="empty-msg">Insufficient historical runs for weight evaluation.</td></tr>`;
+    }
+  }
+
+  // Uncertainty calibration summary + multi-alpha + OOD shift tables
+  const cp = m.conformal_params || {};
+  $("intel-uncertainty").innerHTML = m.available
+    ? `Locally-weighted split conformal (<b>target ${(Number(cTest.target_coverage || 0.9) * 100).toFixed(0)}%</b>, calibration <code>n=${cp.n_cal || (m.counts && m.counts.calibration_rows) || "—"}</code>, <code>q_norm=${fmtNum(cp.q_normalized, 3)}</code>, <code>q_std=${fmtNum(cp.q_standard, 3)}</code>): empirical held-out test coverage = <b>${cTest.empirical_coverage !== undefined ? (Number(cTest.empirical_coverage) * 100).toFixed(1) + "%" : "—"}</b> (n=${cTest.count || 0}), adaptive mean interval width = <b>${fmtNum(cTest.mean_width, 3)}×</b> vs standard conformal <b>${fmtNum(cTest.standard_conformal_mean_width, 3)}×</b>.`
+    : "Conformal calibration summary unavailable.";
+
+  const calShift = ev.calibration_and_shift || {};
+  if ($("intel-alpha-body")) {
+    const aCurve = calShift.alpha_calibration_curve || [];
+    $("intel-alpha-body").innerHTML = aCurve.length
+      ? aCurve.map(r => `<tr>
+          <td class="mono"><b>${(Number(r.target_coverage) * 100).toFixed(0)}%</b> (α=${fmtNum(r.alpha, 2)})</td>
+          <td class="mono">${(Number(r.empirical_coverage) * 100).toFixed(1)}%</td>
+          <td class="mono">${fmtNum(r.mean_width, 3)}×</td>
+          <td class="mono">${(Number(r.standard_conformal_coverage) * 100).toFixed(1)}%</td>
+          <td class="mono">${fmtNum(r.standard_conformal_mean_width, 3)}×</td>
+        </tr>`).join("")
+      : `<tr><td colspan="5" class="empty-msg">Alpha curve unavailable.</td></tr>`;
+  }
+  if ($("intel-shift-body")) {
+    const shiftEntries = Object.entries(calShift.workload_shift_eval || {});
+    $("intel-shift-body").innerHTML = shiftEntries.length
+      ? shiftEntries.map(([wt, s]) => `<tr>
+          <td><b>${esc(wt)}</b></td>
+          <td class="mono">${s.ood_count ?? 0}</td>
+          <td class="mono">${fmtNum(s.mae, 3)}×</td>
+          <td class="mono">${fmtNum(s.rmse, 3)}×</td>
+          <td class="mono">${(Number(s.empirical_coverage_at_90) * 100).toFixed(1)}%</td>
+          <td class="mono">${fmtNum(s.mean_width, 3)}×</td>
+        </tr>`).join("")
+      : `<tr><td colspan="6" class="empty-msg">OOD workload shift evaluation unavailable.</td></tr>`;
+  }
+
+  // Live Prediction vs Actual SVG + Table (falls back to held-out model test pairs when K8s cluster offline)
+  const svg = $("pred-actual-svg");
+  const testPairs = (m.actual_vs_predicted_test || []).map(x => ({
+    workload: x.workload_type, pod_name: x.scenario_id,
+    predicted_p95_ms: x.predicted_p95_ms, actual_p95_ms: x.actual_p95_ms, interval_upper_ms: x.predicted_p95_ms
+  }));
+  const chartComps = liveComps.length ? liveComps : testPairs;
+  if (!chartComps.length) {
+    svg.innerHTML = `<text x="210" y="95" text-anchor="middle">No prediction-vs-actual samples yet</text>`;
+    $("pred-actual-note").textContent = "Run an evaluation or submit a workload to populate prediction-vs-actual comparisons.";
+    $("intel-comp-body").innerHTML = `<tr><td colspan="7" class="empty-msg">No live Kubernetes execution observations yet.</td></tr>`;
+  } else {
+    const slice = chartComps.slice(0, 6).reverse();
+    const vals = slice.flatMap(c => [Number(c.predicted_p95_ms) || 0, Number(c.actual_p95_ms) || 0, Number(c.interval_upper_ms) || 0]);
+    const maxV = Math.max(0.5, ...vals) * 1.15;
+    const y = v => 155 - (v / maxV) * 130;
+    const step = 340 / slice.length;
+    const grid = [0, maxV * 0.5, maxV].map(v =>
+      `<line x1="42" y1="${y(v)}" x2="402" y2="${y(v)}" style="stroke:var(--ln)" stroke-dasharray="2 3"/><text x="38" y="${y(v) + 3}" text-anchor="end">${v.toFixed(1)}</text>`
+    ).join("");
+    const bars = slice.map((c, i) => {
+      const p = Number(c.predicted_p95_ms) || 0;
+      const a = Number(c.actual_p95_ms) || 0;
+      const x0 = 52 + i * step;
+      const bw = Math.min(18, Math.max(8, step * 0.3));
+      const lbl = String(c.workload || c.pod_name || "").slice(0, 10);
+      return `<rect x="${x0}" y="${y(p)}" width="${bw}" height="${Math.max(1, 155 - y(p))}" rx="3" style="fill:var(--ac)"><title>Pred ${p.toFixed(3)} ms</title></rect>
+        <rect x="${x0 + bw + 3}" y="${y(a)}" width="${bw}" height="${Math.max(1, 155 - y(a))}" rx="3" style="fill:var(--gn)"><title>Actual ${a.toFixed(3)} ms</title></rect>
+        <text x="${x0 + bw}" y="172" text-anchor="middle">${esc(lbl)}</text>`;
+    }).join("");
+    svg.innerHTML = `<line x1="42" y1="155" x2="402" y2="155" style="stroke:var(--ln)"/><line x1="42" y1="15" x2="42" y2="155" style="stroke:var(--ln)"/>${grid}${bars}`;
+    $("pred-actual-note").innerHTML = liveComps.length
+      ? `<span style="color:var(--ac);font-weight:700">■ Predicted p95</span> &nbsp; <span style="color:var(--gn);font-weight:700">■ Actual p95</span> &nbsp; (Live Kubernetes Pods, n=${liveComps.length})`
+      : `<span style="color:var(--ac);font-weight:700">■ Predicted p95</span> &nbsp; <span style="color:var(--gn);font-weight:700">■ Actual p95</span> &nbsp; (Held-out Test Split, n=${testPairs.length})`;
+    if (!liveComps.length) {
+      $("intel-comp-body").innerHTML = testPairs.slice(0, 12).map(c => {
+        const err = Math.abs(Number(c.actual_p95_ms) - Number(c.predicted_p95_ms));
+        return `<tr>
+          <td><b>${esc(c.workload)}</b><br><span class="small mono">Test · ${esc(c.pod_name)}</span></td>
+          <td class="mono small">Held-out</td>
+          <td class="mono">${fmtNum(c.predicted_p95_ms, 3)} ms</td>
+          <td class="mono"><b>${fmtNum(c.actual_p95_ms, 3)} ms</b></td>
+          <td class="mono small">—</td>
+          <td class="mono">${fmtNum(err, 3)} ms</td>
+          <td>—</td>
+        </tr>`;
+      }).join("");
+    }
+  }
+  if (liveComps.length) {
+    $("intel-comp-body").innerHTML = liveComps.map(c => {
+      const sloBadge = c.slo_violated === true ? `<span class="b FAILED">Miss</span>` : (c.slo_violated === false ? `<span class="b COMPLETED">OK</span>` : "—");
+      return `<tr>
+        <td><b>${esc(c.workload)}</b><br><span class="small mono">${esc(c.pod_name)}</span></td>
+        <td class="mono small">${esc(c.node || "—")}</td>
+        <td class="mono">${fmtNum(c.predicted_p95_ms, 3)} ms</td>
+        <td class="mono"><b>${fmtNum(c.actual_p95_ms, 3)} ms</b></td>
+        <td class="mono small">[${fmtNum(c.interval_lower_ms, 2)}, ${fmtNum(c.interval_upper_ms, 2)}] ${c.in_ci90 === true ? '<span class="b COMPLETED">✓</span>' : (c.in_ci90 === false ? '<span class="b MODERATE">✗</span>' : "")}</td>
+        <td class="mono">${fmtNum(c.abs_error_ms, 3)} ms</td>
+        <td>${sloBadge}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  // Scheduling Decision History (K8s + Local Session)
+  const k8sByPod = new Map(((latestK8sCluster && latestK8sCluster.workloads) || []).map(w => [w.pod_name, w]));
+  const k8sDecs = ((latestK8sCluster && latestK8sCluster.decisions) || []).map(d => {
+    const matched = k8sByPod.get(d.pod);
+    return {
+      workload: d.workload || d.pod,
+      sub: `K8s · ${d.pod}`,
+      decision: d.admission_outcome || "PENDING",
+      gpu: d.selected_node ? `${d.selected_node} (GPU ${d.gpu_slot ?? "?"})` : "—",
+      pred: d.predicted_p95_ms,
+      actual: matched ? matched.actual_p95_ms : null,
+      unc: d.uncertainty_tier || "—",
+      reason: d.reason || ""
+    };
+  });
+  const localDecs = (latestHistory || []).map(h => ({
+    workload: h.workload,
+    sub: `Local · ${h.policy || h.mode || "policy"}`,
+    decision: h.admission_decision || h.status,
+    gpu: h.gpu_index !== null && h.gpu_index !== undefined ? `GPU ${h.gpu_index}` : "—",
+    pred: h.predicted_p95_ms,
+    actual: h.actual_p95_ms ?? null,
+    unc: h.uncertainty_tier || "—",
+    reason: h.reason || ""
+  }));
+  const allDecs = [...k8sDecs, ...localDecs];
+  if (!allDecs.length) {
+    $("intel-decisions-body").innerHTML = `<tr><td colspan="7" class="empty-msg">No scheduling decisions recorded yet.</td></tr>`;
+    return;
+  }
+  $("intel-decisions-body").innerHTML = allDecs.map((d, idx) => {
+    const row = `<tr style="cursor:pointer" onclick="toggleDecRow(${idx})">
+      <td><b>${esc(d.workload)}</b><br><span class="small mono">${esc(d.sub)}</span></td>
+      <td><span class="b ${esc(d.decision)}">${esc(d.decision)}</span></td>
+      <td class="mono">${esc(d.gpu)}</td>
+      <td class="mono">${d.pred !== null && d.pred !== undefined ? fmtNum(d.pred, 2) + " ms" : "—"}</td>
+      <td class="mono">${d.actual !== null && d.actual !== undefined ? fmtNum(d.actual, 3) + " ms" : "—"}</td>
+      <td><span class="b ${esc(d.unc)}">${esc(d.unc)}</span></td>
+      <td class="wrap-cell small">${esc(d.reason).slice(0, 95)}${d.reason && d.reason.length > 95 ? "…" : ""}</td>
+    </tr>`;
+    if (!expandedDecRows.has(idx)) return row;
+    return row + `<tr class="detail-row"><td colspan="7"><b>Full Decision Explanation:</b> ${esc(d.reason || "No additional details.")}</td></tr>`;
+  }).join("");
+}
+
+// ---------- PAGE 5: KUBERNETES ----------
+function renderKubernetesPage() {
+  const c = latestK8sCluster;
+  if (!c) return;
+  const ov = c.overview || {};
+  const sched = c.scheduler || {};
+  const nodes = c.nodes || [];
+  const cpNode = nodes.find(n => n.role === "control-plane");
+  const cpOk = cpNode ? (cpNode.ready ? "Ready" : "NotReady") : (c.connected ? "Online" : "Offline");
+
+  $("k8s-kpis").innerHTML = [
+    ["Cluster Health", c.connected ? String(c.status_state || "healthy").toUpperCase() : "OFFLINE", esc(c.cluster_name || "cc-gpu-cluster")],
+    ["Control Plane", cpOk, esc(cpNode ? cpNode.name : "—")],
+    ["Worker Nodes", `${ov.worker_nodes ?? 0}`, `${ov.healthy_nodes ?? 0} / ${ov.total_nodes ?? 0} nodes Ready`],
+    ["Scheduler Status", sched.online ? "Online" : "Offline", esc(c.scheduler_name || "cc-gpu-scheduler")],
+    ["Physical GPUs", `${ov.physical_gpus_exposed ?? 0}`, `1 exclusive slot / worker`],
+    ["Available GPU Slots", `${ov.available_gpu_slots ?? 0} / ${ov.physical_gpus_exposed ?? 0}`, `${ov.allocated_gpu_workloads ?? 0} occupied`]
+  ].map(([t, v, s]) => `<div class="p k"><div class="small">${esc(t)}</div><div class="v">${esc(v)}</div><div class="s">${s}</div></div>`).join("");
+
+  $("k8s-sched-strip").innerHTML = sched.online
+    ? `<span class="b ONLINE">Online</span> &nbsp; cycles=${sched.cycles ?? 0} · bindings=${sched.bindings_succeeded ?? 0} · active_reservations=${(sched.active_reservations || []).length}`
+    : `<span class="b OFFLINE">Offline</span>`;
+
+  const workers = nodes.filter(n => n.role !== "control-plane");
+  $("k8s-nodes-body").innerHTML = workers.length ? workers.map(n => {
+    const avail = n.ready && !n.unschedulable && n.available_gpu_slots > 0;
+    const activePods = (n.active_gpu_pods && n.active_gpu_pods.length) ? n.active_gpu_pods.join(", ") : "Idle";
+    const pluginNote = n.gpu_allocatable_reported > 1 ? ` · plugin reports ${n.gpu_allocatable_reported} virtual` : "";
+    return `<tr>
+      <td><b>${esc(n.name)}</b></td>
+      <td><span class="b ${n.ready ? "READY" : "FAILED"}">${n.ready ? "Ready" : "NotReady"}</span></td>
+      <td><b>GPU ${esc(n.gpu_slot ?? "?")}</b> · ${esc(n.gpu_model || "RTX 4500 Ada")}<br><span class="small mono">1 exclusive physical slot${esc(pluginNote)}</span></td>
+      <td class="mono">${n.telemetry_available ? fmtNum(n.gpu_utilization_pct, 0) + "%" : "—"}</td>
+      <td class="mono">${n.telemetry_available ? fmtInt(n.vram_used_mb) + " / " + fmtInt(n.vram_total_mb) + " MiB" : "—"}</td>
+      <td class="mono">${esc(activePods)}</td>
+      <td><span class="b ${avail ? "AVAILABLE" : "RUNNING"}">${avail ? "Available" : "Occupied"}</span></td>
+    </tr>`;
+  }).join("") : `<tr><td colspan="7" class="empty-msg">No GPU worker nodes discovered.</td></tr>`;
+
+  const wls = c.workloads || [];
+  const running = wls.filter(w => w.status === "RUNNING");
+  const pending = wls.filter(w => w.status === "PENDING" || w.status === "QUEUED");
+  $("k8s-wl-summary").innerHTML = `<b>${running.length}</b> running · <b>${pending.length}</b> pending/queued · <b>${wls.length}</b> total Pods in <code>${esc(c.namespace || "gpu-cc-scheduler")}</code>`
+    + (running.length ? ` · Running: ${running.map(r => `<span class="b RUNNING">${esc(r.pod_name)}</span>`).join(" ")}` : "");
+}
+
+$("k8s-refresh-btn").addEventListener("click", () => { refreshK8sCluster(); refreshTelemetry(); });
+
+// ---------- PAGE 6: SYSTEM WORKFLOW (ANIMATED 12-STAGE DIAGRAM + TECH REFERENCE) ----------
+const WF_STAGES = [
+  { id: 1,  x: 40,  y: 45,  w: 155, h: 52, title: "1. Submission",       desc: "Workload profile, config, and latency SLO sent to backend API.", payload: "POST /api/workloads/submit (k8s)" },
+  { id: 2,  x: 225, y: 45,  w: 155, h: 52, title: "2. Characterization", desc: "Extract compute, memory-BW, work scale & isolated p95 baseline.", payload: "work_scale=1.0 · iso_p95=1.41 ms" },
+  { id: 3,  x: 410, y: 45,  w: 155, h: 52, title: "3. GPU Feasibility",  desc: "Filter worker nodes by Ready state, VRAM + 512 MiB reserve & exclusivity.", payload: "2 workers · 1 slot/GPU check" },
+  { id: 4,  x: 595, y: 45,  w: 155, h: 52, title: "4. Interference Pred.", desc: "Random Forest (45 trees) predicts slowdown ratio from 36 features.", payload: "pred_slowdown=1.02x · p95=1.44 ms" },
+  { id: 5,  x: 780, y: 45,  w: 155, h: 52, title: "5. Uncertainty Est.", desc: "Locally-weighted split conformal builds 90% prediction interval.", payload: "90% CI=[1.30, 1.51] · tier=LOW" },
+  { id: 6,  x: 945, y: 155, w: 150, h: 56, title: "6. Admission Control", desc: "Compare conformal upper bound against SLO & GPU slot availability.", payload: "upper=1.51 <= SLO 10.0 ms" },
+  { id: 7,  x: 760, y: 270, w: 165, h: 54, title: "7. K8s Node Selection", desc: "cc-gpu-scheduler ranks worker (GPU 0) vs worker2 (GPU 1).", payload: "selected=cc-gpu-cluster-worker2" },
+  { id: 8,  x: 565, y: 270, w: 165, h: 54, title: "8. Pod Bind & GPU",   desc: "Binding API assigns Pod; CDI isolates physical GPU (CUDA_VISIBLE_DEVICES).", payload: "POST /binding -> GPU slot 1" },
+  { id: 9,  x: 370, y: 270, w: 165, h: 54, title: "9. CUDA Execution",   desc: "Container runs workloads.runner on RTX 4500 Ada & prints GPU UUID.", payload: "UUID=bbf9e0bb... · real CUDA" },
+  { id: 10, x: 175, y: 270, w: 165, h: 54, title: "10. Monitoring",      desc: "Backend parses CC_RESULT_JSON (p50, p95, throughput, peak VRAM).", payload: "actual_p95=1.43 ms · 631 ops/s" },
+  { id: 11, x: 40,  y: 165, w: 165, h: 54, title: "11. Pred vs Actual",  desc: "Compute absolute latency error, 90% CI coverage & SLO compliance.", payload: "err=0.01 ms · Inside 90% CI ✓" },
+  { id: 12, x: 245, y: 165, w: 165, h: 54, title: "12. Decision Record", desc: "Persist decision, annotations, Events & telemetry to history.", payload: "Recorded to cluster & UI" }
+];
+
+const WF_BRANCH_PATHS = {
+  admit:  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  queue:  [1, 2, 3, 6, 12],
+  reject: [1, 2, 3, 4, 5, 6, 12]
+};
+let wfBranch = "admit";
+let wfStepIdx = 0;
+let wfPlaying = true;
+let wfTimer = null;
+
+function drawWorkflowDiagram() {
+  const svg = $("wf-svg");
+  if (!svg || typeof WF_STAGES === "undefined") return;
+  const seq = WF_BRANCH_PATHS[wfBranch];
+  const curId = seq[wfStepIdx % seq.length];
+  const stageMap = new Map(WF_STAGES.map(s => [s.id, s]));
+
+  // Connectors
+  const edges = [
+    [1,2],[2,3],[3,4],[4,5],[5,6],
+    [6,7],[7,8],[8,9],[9,10],[10,11],[11,12]
+  ];
+  let html = "";
+  edges.forEach(([a, b]) => {
+    const sa = stageMap.get(a), sb = stageMap.get(b);
+    const x1 = sa.x + sa.w / 2, y1 = sa.y + sa.h / 2;
+    const x2 = sb.x + sb.w / 2, y2 = sb.y + sb.h / 2;
+    const activeEdge = seq.includes(a) && seq.includes(b);
+    html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${activeEdge ? "var(--ac)" : "var(--ln)"}" stroke-width="${activeEdge ? 2.5 : 1.5}" stroke-opacity="${activeEdge ? 0.55 : 0.45}"/>`;
+  });
+
+  // Queue & Reject branch lines to Decision Record (12)
+  const s6 = stageMap.get(6), s12 = stageMap.get(12), s3 = stageMap.get(3);
+  html += `<path d="M ${s6.x} ${s6.y + 18} Q 680 140 ${s12.x + s12.w} ${s12.y + 20}" fill="none" stroke="${wfBranch === "reject" ? "var(--rd)" : "var(--am)"}" stroke-width="2" stroke-dasharray="5 4" stroke-opacity="${wfBranch === "admit" ? 0.25 : 0.85}"/>`;
+  html += `<text x="675" y="148" text-anchor="middle" style="fill:var(--am);font-weight:700">QUEUE (Wait GPU) / REJECT (SLO Miss)</text>`;
+
+  // Worker Nodes Visual Box (bottom center-right)
+  html += `<rect x="470" y="352" width="455" height="62" rx="10" fill="var(--pn)" stroke="var(--ln)"/>`;
+  html += `<text x="488" y="375" style="fill:var(--tx);font-weight:700;font-size:11px">Kubernetes Worker Nodes (1 Active Workload / Physical GPU):</text>`;
+  html += `<text x="488" y="396" style="fill:var(--ac);font-weight:600;font-size:10.5px">cc-gpu-cluster-worker → GPU 0 (5e65e27d…) &nbsp;|&nbsp; cc-gpu-cluster-worker2 → GPU 1 (bbf9e0bb…)</text>`;
+
+  // Draw Stage Boxes
+  WF_STAGES.forEach(s => {
+    const isCur = s.id === curId;
+    const inSeq = seq.includes(s.id);
+    const stroke = isCur ? "var(--ac)" : (inSeq ? "var(--ln)" : "var(--ln)");
+    const fill = isCur ? "color-mix(in srgb, var(--ac) 16%, var(--pn))" : "var(--pn)";
+    const sw = isCur ? 2.5 : 1.2;
+    html += `<g style="cursor:pointer" onclick="jumpWfStage(${s.id})">
+      <rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" opacity="${inSeq ? 1 : 0.45}"/>
+      <text x="${s.x + s.w / 2}" y="${s.y + 30}" text-anchor="middle" style="fill:${isCur ? "var(--ac)" : "var(--tx)"};font-weight:${isCur ? 800 : 650};font-size:11.5px">${esc(s.title)}</text>
+    </g>`;
+  });
+
+  // Animated Workload Token on current stage
+  const curStage = stageMap.get(curId);
+  if (curStage) {
+    const tokenCol = wfBranch === "reject" && curId === 6 ? "var(--rd)" : (wfBranch === "queue" && curId === 6 ? "var(--am)" : "var(--ac)");
+    html += `<circle cx="${curStage.x + curStage.w - 14}" cy="${curStage.y + 13}" r="6" fill="${tokenCol}"/>`;
+    let pText = curStage.payload;
+    if (wfBranch === "queue" && curId === 6) pText = "QUEUE: both physical GPUs occupied (Pod held Pending)";
+    if (wfBranch === "reject" && curId === 6) pText = "REJECT: CI upper=1.51 ms > SLO 0.05 ms";
+    $("wf-step-title").textContent = `Stage ${curStage.title}`;
+    $("wf-step-desc").textContent = curStage.desc;
+    $("wf-step-payload").textContent = pText;
+    $("wf-step-payload").className = `b mono ${wfBranch === "reject" && curId >= 6 ? "REJECTED" : (wfBranch === "queue" && curId >= 6 ? "QUEUED" : "RUNNING")}`;
+  }
+  svg.innerHTML = html;
+}
+
+window.jumpWfStage = function(id) {
+  const seq = WF_BRANCH_PATHS[wfBranch];
+  const idx = seq.indexOf(id);
+  if (idx >= 0) { wfStepIdx = idx; drawWorkflowDiagram(); }
+};
+
+function startWfTimer() {
+  if (wfTimer) clearInterval(wfTimer);
+  wfTimer = setInterval(() => {
+    if (!wfPlaying || activeView !== "workflow") return;
+    const seq = WF_BRANCH_PATHS[wfBranch];
+    wfStepIdx = (wfStepIdx + 1) % seq.length;
+    drawWorkflowDiagram();
+  }, 1400);
+}
+
+$("wf-play-btn").addEventListener("click", () => { wfPlaying = true; drawWorkflowDiagram(); });
+$("wf-pause-btn").addEventListener("click", () => { wfPlaying = false; });
+$("wf-replay-btn").addEventListener("click", () => { wfStepIdx = 0; wfPlaying = true; drawWorkflowDiagram(); });
+document.querySelectorAll("[data-branch]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    wfBranch = btn.dataset.branch;
+    wfStepIdx = 0;
+    document.querySelectorAll("[data-branch]").forEach(b => b.classList.toggle("active", b.dataset.branch === wfBranch));
+    drawWorkflowDiagram();
+  });
+});
+
+function renderWorkflowK8sDiscovery() {
+  const k = latestK8sStatus;
+  if (!k) return;
+  const manifests = (k.manifests || []).filter(m => !m.startsWith(".")).join(", ") || "None";
+  $("wf-k8s-discovery").innerHTML = `
+    <div><b>Integration Mode:</b> <span class="mono">${esc(k.integration_mode)}</span> · <b>Context:</b> <span class="mono">${esc(k.current_context || "N/A")}</span> · <b>API Reachable:</b> <span class="mono">${k.api_reachable ? "Yes" : "No"}</span></div>
+    <div class="small" style="margin-top:4px"><b>Device Plugin:</b> ${k.gpu_device_plugin_verified ? `Verified (${k.gpu_worker_count} workers)` : "Unavailable"} · <b>Manifests:</b> <span class="mono">${esc(manifests)}</span></div>`;
+}
+
+$("k8s-manifest-btn").addEventListener("click", async () => {
+  const t = getSelectedWorkloadTypeObj();
+  try {
+    const res = await fetch("/api/k8s/manifest", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        workload_type: t ? t.workload_type : "matrix",
+        name: "Sample-K8s-Job",
+        config: {},
+        latency_slo_ms: 10.0,
+        policy: "uncertainty_aware"
+      })
+    });
+    const d = await res.json();
+    $("k8s-manifest-box").style.display = "block";
+    $("k8s-manifest-pre").textContent = JSON.stringify(d.manifest || d, null, 2);
+  } catch (err) {
+    $("k8s-manifest-box").style.display = "block";
+    $("k8s-manifest-pre").textContent = err.message;
+  }
+});
+
+// ---------- Consolidated Live Polling ----------
+function syncBackendDefaultsFromHealth(h) {
+  if (!h) return;
+  const note = $("wl-backend-note");
+  if (note) {
+    note.textContent = h.k8s_connected
+      ? `Kubernetes cluster connected (${h.cluster_name || "cc-gpu-cluster"}).`
+      : "Kubernetes cluster offline — Local CUDA Worker active.";
+  }
+  if (!userChangedBackend && $("wl-backend")) {
+    $("wl-backend").value = h.k8s_connected ? "kubernetes" : "local";
+  }
+}
+
+if ($("wl-backend")) {
+  $("wl-backend").addEventListener("change", () => { userChangedBackend = true; });
+}
+
+async function refreshOverviewLive() {
+  if (overviewInFlight) return;
+  overviewInFlight = true;
+  try {
+    const res = await fetch("/api/overview/live", { cache: "no-store" });
+    const data = await res.json();
+    latestOverviewLive = data;
+    latestGpus = data.gpus || [];
+    latestCounts = data.counts || {};
+    latestGeneratorStatus = data.generator || null;
+    latestWorkloads = (data.pipeline || []).filter(w => w.source === "local").map(w => ({
+      ...w,
+      vram_mb: w.requested_vram_mb,
+      gpu_index: w.gpu_slot,
+      timestamp: w.created_at,
+      error: w.failure_reason,
+      metrics: w.actual_p95_ms !== null && w.actual_p95_ms !== undefined ? {
+        latency_p95_ms: w.actual_p95_ms,
+        throughput: w.throughput,
+        throughput_unit: w.throughput_unit,
+        peak_allocated_vram_mb: w.peak_vram_mb
+      } : null
+    }));
+
+    const h = data.health || {};
+    if (h.telemetry_available) {
+      $("sys-dot").className = "dot";
+      $("sys-status").textContent = h.k8s_connected ? "Live K8s + CUDA" : "Live CUDA telemetry";
+    } else {
+      $("sys-dot").className = "dot err";
+      $("sys-status").textContent = "Telemetry error";
+    }
+    $("updated").textContent = "Updated " + new Date().toLocaleTimeString();
+
+    syncBackendDefaultsFromHealth(h);
+    renderOverview();
+    renderGeneratorStatus();
+    if (activeView === "workloads") renderWorkloadsPage();
+    syncActiveSubmissionFeedback();
+  } catch (err) {
+    $("sys-dot").className = "dot err";
+    $("sys-status").textContent = "Telemetry error";
+  } finally {
+    overviewInFlight = false;
+  }
+}
+
+async function refreshTelemetry() { return refreshOverviewLive(); }
+async function refreshWorkloads() { return refreshOverviewLive(); }
+
+async function refreshWorkloadTypes() {
+  try {
+    const res = await fetch("/api/workload-types", { cache: "no-store" });
+    const data = await res.json();
+    latestWorkloadTypes = data.types || [];
+    renderWorkloadTypeControls();
+  } catch (_) {}
+}
+
+async function refreshK8sCluster() {
+  try {
+    const res = await fetch("/api/k8s/cluster", { cache: "no-store" });
+    latestK8sCluster = await res.json();
+    if (activeView === "workloads") renderWorkloadsPage();
+    if (activeView === "intelligence") renderIntelligence();
+    if (activeView === "kubernetes") renderKubernetesPage();
+    syncActiveSubmissionFeedback();
+  } catch (_) {}
+}
+
+async function refreshExecutions() {
+  try {
+    const res = await fetch("/api/workload-executions", { cache: "no-store" });
+    latestExecutions = await res.json();
+    if (activeWlFilter === "historical" && activeView === "workloads") renderWorkloadsPage();
+  } catch (_) {}
+}
+
+async function refreshHistory() {
+  try {
+    const res = await fetch("/api/history", { cache: "no-store" });
+    latestHistory = await res.json();
+    if (activeView === "intelligence") renderIntelligence();
+  } catch (_) {}
+}
+
+async function refreshResearchPanels() {
+  try {
+    const [mRes, evRes, dsRes, kRes] = await Promise.all([
+      fetch("/api/model", { cache: "no-store" }),
+      fetch("/api/evaluation", { cache: "no-store" }),
+      fetch("/api/dataset/summary", { cache: "no-store" }),
+      fetch("/api/k8s/status", { cache: "no-store" })
+    ]);
+    latestModelSummary = await mRes.json();
+    latestEvaluation = await evRes.json();
+    latestDatasetSummary = await dsRes.json();
+    latestK8sStatus = await kRes.json();
+    if (latestModelSummary && latestModelSummary.counts && $("wf-model-detail")) {
+      const mc = latestModelSummary.counts;
+      $("wf-model-detail").textContent = `Trained on ${mc.total_rows} real CUDA runs across isolated, distributed, and co-located scenarios on dual RTX 4500 Ada GPUs using ${mc.num_features} pre-launch features (grouped without scenario leakage: ${mc.train_rows} train / ${mc.calibration_rows} calibration / ${mc.test_rows} held-out test). Random Forest (45 trees) predicts p95 slowdown ratio and converts it to latency using measured isolated baselines.`;
+    }
+    renderIntelligence();
+    renderWorkflowK8sDiscovery();
+  } catch (_) {}
+}
+
+function renderGeneratorStatus() {
+  const g = latestGeneratorStatus;
+  if (!g || !$("gen-status-pill")) return;
+  const s = g.summary || {};
+  $("gen-status-pill").textContent = g.running
+    ? `Running (${g.submitted_count}/${g.planned_total})`
+    : (g.campaign_id ? `Finished (${s.completed || 0}/${s.total || 0} completed)` : "Idle");
+  $("gen-start-btn").disabled = !!g.running;
+  $("gen-stop-btn").disabled = !g.running;
+  if (g.campaign_id) {
+    $("gen-summary-line").textContent = `Campaign ${g.campaign_id} · submitted ${g.submitted_count}/${g.planned_total} · completed=${s.completed || 0}, queued=${s.queued || 0}, rejected=${s.rejected || 0}, slo_viol=${s.slo_violations || 0}, mean_p95=${s.mean_actual_p95_ms !== null && s.mean_actual_p95_ms !== undefined ? fmtNum(s.mean_actual_p95_ms, 2) + " ms" : "—"}`;
+  }
+}
+
+async function refreshGeneratorStatus() {
+  try {
+    const res = await fetch("/api/generator/status", { cache: "no-store" });
+    latestGeneratorStatus = await res.json();
+    renderGeneratorStatus();
+  } catch (_) {}
+}
+
+async function refreshTelemetryHistory() {
+  try {
+    const res = await fetch("/api/history/telemetry", { cache: "no-store" });
+    latestTelemetryHistory = await res.json();
+    if (activeView === "intelligence") renderIntelligence();
+  } catch (_) {}
+}
+
+async function refreshGeneratorPresets() {
+  try {
+    const res = await fetch("/api/generator/presets", { cache: "no-store" });
+    const data = await res.json();
+    latestGeneratorPresets = data.presets || {};
+    const sel = $("gen-preset");
+    if (sel) {
+      sel.innerHTML = `<option value="">Custom configuration</option>` + Object.entries(latestGeneratorPresets).map(([k, p]) =>
+        `<option value="${esc(k)}">${esc(k)} (${esc(p.pattern)}, n=${p.total_jobs})</option>`
+      ).join("");
+    }
+  } catch (_) {}
+}
+
+if ($("gen-preset")) {
+  $("gen-preset").addEventListener("change", () => {
+    const p = latestGeneratorPresets[$("gen-preset").value];
+    if (!p) return;
+    if ($("gen-pattern")) $("gen-pattern").value = p.pattern || "bursty";
+    if ($("gen-rate")) $("gen-rate").value = p.arrival_rate_per_min || 24;
+    if ($("gen-count")) $("gen-count").value = p.total_jobs || 12;
+    if ($("gen-slo-mode")) $("gen-slo-mode").value = p.slo_mode || "mixed";
+    if ($("gen-seed")) $("gen-seed").value = p.seed || 42;
+  });
+}
+
+if ($("gen-start-btn")) {
+  $("gen-start-btn").addEventListener("click", async () => {
+    $("gen-start-btn").disabled = true;
+    try {
+      const presetKey = $("gen-preset") ? $("gen-preset").value : "";
+      const presetObj = presetKey ? latestGeneratorPresets[presetKey] : null;
+      const res = await fetch("/api/generator/start", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          preset: presetKey || undefined,
+          pattern: $("gen-pattern").value,
+          arrival_rate_per_min: Number($("gen-rate").value || 30),
+          total_jobs: Number($("gen-count").value || 6),
+          slo_mode: $("gen-slo-mode").value,
+          seed: Number($("gen-seed").value || 42),
+          workload_types: presetObj ? presetObj.workload_types : undefined,
+          policy: $("wl-policy").value,
+          execution_backend: $("gen-backend").value
+        })
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error || "Failed to start campaign");
+      latestGeneratorStatus = d.state;
+      renderGeneratorStatus();
+      refreshWorkloads();
+    } catch (err) {
+      $("gen-summary-line").textContent = "Error: " + err.message;
+      $("gen-start-btn").disabled = false;
+    }
+  });
+}
+
+if ($("gen-stop-btn")) {
+  $("gen-stop-btn").addEventListener("click", async () => {
+    try {
+      const res = await fetch("/api/generator/stop", { method: "POST" });
+      const d = await res.json();
+      latestGeneratorStatus = d.state;
+      renderGeneratorStatus();
+    } catch (_) {}
+  });
+}
+
+if ($("hw-apply-btn")) {
+  $("hw-apply-btn").addEventListener("click", async () => {
+    try {
+      const res = await fetch("/api/history/weights", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          w_24h: Number($("hw-24").value || 0.5),
+          w_7d: Number($("hw-7d").value || 0.3),
+          w_30d: Number($("hw-30d").value || 0.2)
+        })
+      });
+      const d = await res.json();
+      if (d.history) {
+        latestTelemetryHistory = d.history;
+        renderIntelligence();
+      }
+    } catch (_) {}
+  });
+}
+
+const initialHash = (window.location.hash || "").replace(/^#/, "");
+if (initialHash) switchModule(initialHash, false);
+
+refreshWorkloadTypes();
+refreshGeneratorPresets();
+refreshOverviewLive();
+refreshK8sCluster();
+refreshExecutions();
+refreshHistory();
+refreshTelemetryHistory();
+refreshResearchPanels();
+drawWorkflowDiagram();
+startWfTimer();
+
+setInterval(refreshOverviewLive, 1200);
+setInterval(() => {
+  if (activeView === "kubernetes") refreshK8sCluster();
+  if (activeView === "intelligence") { refreshHistory(); refreshTelemetryHistory(); }
+  if (activeView === "workloads" && activeWlFilter === "historical") refreshExecutions();
+}, 6000);
+</script>
+</body>
+</html>

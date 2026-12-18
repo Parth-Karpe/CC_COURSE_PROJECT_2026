@@ -1,0 +1,62 @@
+# NVIDIA Kubernetes Device Plugin DaemonSet for GPU worker nodes in cc-gpu-cluster.
+# Uses NVML discovery + CDI annotations (containerd cdi_spec_dirs) with host /dev/dxg and
+# WSL driver libraries mounted read-only from the kind worker nodes.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: nvidia-device-plugin-daemonset
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      name: nvidia-device-plugin-ds
+  template:
+    metadata:
+      labels:
+        name: nvidia-device-plugin-ds
+    spec:
+      nodeSelector:
+        cc-gpu/node-role: gpu-worker
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      priorityClassName: "system-node-critical"
+      containers:
+        - image: nvcr.io/nvidia/k8s-device-plugin:v0.17.0
+          imagePullPolicy: IfNotPresent
+          name: nvidia-device-plugin-ctr
+          args:
+            - "--fail-on-init-error=false"
+            - "--device-discovery-strategy=nvml"
+            - "--device-list-strategy=cdi-annotations"
+            - "--pass-device-specs=true"
+          env:
+            - name: LD_LIBRARY_PATH
+              value: "/usr/lib/wsl/drivers/nv_dispig.inf_amd64_b7d016b5c82bc607:/usr/lib/x86_64-linux-gnu"
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: device-plugin
+              mountPath: /var/lib/kubelet/device-plugins
+            - name: dev-dxg
+              mountPath: /dev/dxg
+            - name: wsl-libs
+              mountPath: /usr/lib/wsl
+              readOnly: true
+            - name: libdxcore
+              mountPath: /usr/lib/x86_64-linux-gnu/libdxcore.so
+              readOnly: true
+      volumes:
+        - name: device-plugin
+          hostPath:
+            path: /var/lib/kubelet/device-plugins
+        - name: dev-dxg
+          hostPath:
+            path: /dev/dxg
+        - name: wsl-libs
+          hostPath:
+            path: /usr/lib/wsl
+        - name: libdxcore
+          hostPath:
+            path: /usr/lib/x86_64-linux-gnu/libdxcore.so

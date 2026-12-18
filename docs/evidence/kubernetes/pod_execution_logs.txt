@@ -1,0 +1,106 @@
+=== LOGS: cc-failtest-e2e-h74vt (cc-gpu-cluster-worker2 slot 1) ===
+WORKLOAD FAILED: Unknown workload_type 'nonexistent_profile'. Supported types: matrix, resnet18, mnist_training, distilbert, memory
+Traceback (most recent call last):
+  File "/app/workloads/runner.py", line 30, in main
+    cls = get_workload_class(args.workload_type)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/workloads/registry.py", line 26, in get_workload_class
+    raise ValidationError(
+workloads.base.ValidationError: Unknown workload_type 'nonexistent_profile'. Supported types: matrix, resnet18, mnist_training, distilbert, memory
+
+CC_RESULT_JSON:{"status":"FAILED","job_id":"fail001","workload_type":"nonexistent_profile","error":"Unknown workload_type 'nonexistent_profile'. Supported types: matrix, resnet18, mnist_training, distilbert, memory","metrics":null}
+
+
+=== LOGS: cc-memory-3ee8ab14-wkxzz (cc-gpu-cluster-worker2 slot 1) ===
+/opt/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:307: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+========================================================
+GPU WORKLOAD RUNNER | Job 3ee8ab14 | GPU Memory Benchmark
+Assigned physical GPU (CUDA_VISIBLE_DEVICES): 1
+Process-local CUDA device: cuda:0 (NVIDIA RTX 4500 Ada Generation)
+Physical GPU UUID: bbf9e0bb-4d0d-203e-019a-acc9899cad75
+Estimated VRAM requirement: 1792 MiB
+========================================================
+Allocated tensor 1/3 (512 MiB); free before run: 23233 MiB
+Allocated tensor 2/3 (512 MiB); free before run: 23233 MiB
+Allocated tensor 3/3 (512 MiB); free before run: 23233 MiB
+Sweep 7/30 | Step latency: 11.886 ms
+Sweep 14/30 | Step latency: 11.796 ms
+Sweep 21/30 | Step latency: 11.907 ms
+Sweep 28/30 | Step latency: 11.837 ms
+========================================================
+COMPLETED | Duration: 0.4011s | Throughput: 224.38 GB/sec | Peak VRAM: 1536.0 MiB
+CC_RESULT_JSON:{"status":"COMPLETED","job_id":"3ee8ab14","workload_type":"memory","display_name":"GPU Memory Benchmark","physical_gpu":"1","gpu_uuid":"bbf9e0bb-4d0d-203e-019a-acc9899cad75","gpu_name":"NVIDIA RTX 4500 Ada Generation","metrics":{"execution_duration_s":0.4011,"latency_p50_ms":11.8456,"latency_p95_ms":11.9583,"latency_p99_ms":16.3635,"mean_latency_ms":12.007,"throughput":224.38,"throughput_unit":"GB/sec","peak_allocated_vram_mb":1536.0,"extra":{"post_release_vram_mb":512.0,"tensor_size_mb":512,"num_tensors":3,"iterations":30}},"error":null}
+
+
+=== LOGS: cc-mnist-training-7d9db908-jw62n (cc-gpu-cluster-worker slot 0) ===
+/opt/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:307: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+========================================================
+GPU WORKLOAD RUNNER | Job 7d9db908 | MNIST CNN Training
+Assigned physical GPU (CUDA_VISIBLE_DEVICES): 0
+Process-local CUDA device: cuda:0 (NVIDIA RTX 4500 Ada Generation)
+Physical GPU UUID: 5e65e27d-7008-de49-00ea-d21214f5656d
+Estimated VRAM requirement: 1024 MiB
+========================================================
+Epoch 1/2 | Train loss: 2.30967 | Duration: 1.39s
+Epoch 2/2 | Train loss: 2.30063 | Duration: 1.00s
+========================================================
+COMPLETED | Duration: 2.3894s | Throughput: 3428.43 samples/sec | Peak VRAM: 66.36 MiB
+CC_RESULT_JSON:{"status":"COMPLETED","job_id":"7d9db908","workload_type":"mnist_training","display_name":"MNIST CNN Training","physical_gpu":"0","gpu_uuid":"5e65e27d-7008-de49-00ea-d21214f5656d","gpu_name":"NVIDIA RTX 4500 Ada Generation","metrics":{"execution_duration_s":2.3894,"latency_p50_ms":2.1862,"latency_p95_ms":83.2693,"latency_p99_ms":438.159,"mean_latency_ms":15.6387,"throughput":3428.43,"throughput_unit":"samples/sec","peak_allocated_vram_mb":66.36,"extra":{"epoch_losses":[{"epoch":1,"loss":2.30967,"duration_s":1.391},{"epoch":2,"loss":2.30063,"duration_s":0.998}],"final_loss":2.30063,"test_accuracy_pct":null,"dataset_mode":"synthetic_28x28_training_benchmark","dataset_note":"MNIST dataset not cached locally (auto-download disabled). Executed real PyTorch CUDA training on synthetic 28x28 tensors; test accuracy is N/A.","epochs":2,"batch_size":128}},"error":null}
+
+
+=== LOGS: cc-matrix-5abb7edf-c88qz (cc-gpu-cluster-worker2 slot 1) ===
+/opt/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:307: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+========================================================
+GPU WORKLOAD RUNNER | Job 5abb7edf | Matrix Multiplication
+Assigned physical GPU (CUDA_VISIBLE_DEVICES): 1
+Process-local CUDA device: cuda:0 (NVIDIA RTX 4500 Ada Generation)
+Physical GPU UUID: bbf9e0bb-4d0d-203e-019a-acc9899cad75
+Estimated VRAM requirement: 1024 MiB
+========================================================
+Elapsed: 3.0s | Operations: 1918 | Latest latency: 1.372 ms
+Elapsed: 6.0s | Operations: 3811 | Latest latency: 1.424 ms
+Elapsed: 9.0s | Operations: 5702 | Latest latency: 1.447 ms
+Elapsed: 12.0s | Operations: 7588 | Latest latency: 1.402 ms
+Elapsed: 15.0s | Operations: 9470 | Latest latency: 1.401 ms
+========================================================
+COMPLETED | Duration: 16.0015s | Throughput: 630.755 ops/sec | Peak VRAM: 968.12 MiB
+CC_RESULT_JSON:{"status":"COMPLETED","job_id":"5abb7edf","workload_type":"matrix","display_name":"Matrix Multiplication","physical_gpu":"1","gpu_uuid":"bbf9e0bb-4d0d-203e-019a-acc9899cad75","gpu_name":"NVIDIA RTX 4500 Ada Generation","metrics":{"execution_duration_s":16.0015,"latency_p50_ms":1.3865,"latency_p95_ms":1.43462,"latency_p99_ms":1.46227,"mean_latency_ms":1.38731,"throughput":630.755,"throughput_unit":"ops/sec","peak_allocated_vram_mb":968.12,"extra":{"operations":10093,"matrix_dim":4096}},"error":null}
+
+
+=== LOGS: cc-matrix-e478f0b1-tj5d9 (cc-gpu-cluster-worker slot 0) ===
+/opt/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:307: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+========================================================
+GPU WORKLOAD RUNNER | Job e478f0b1 | Matrix Multiplication
+Assigned physical GPU (CUDA_VISIBLE_DEVICES): 0
+Process-local CUDA device: cuda:0 (NVIDIA RTX 4500 Ada Generation)
+Physical GPU UUID: 5e65e27d-7008-de49-00ea-d21214f5656d
+Estimated VRAM requirement: 1024 MiB
+========================================================
+Elapsed: 3.0s | Operations: 1919 | Latest latency: 1.399 ms
+Elapsed: 6.0s | Operations: 3822 | Latest latency: 1.428 ms
+Elapsed: 9.0s | Operations: 5722 | Latest latency: 1.364 ms
+Elapsed: 12.0s | Operations: 7620 | Latest latency: 1.389 ms
+Elapsed: 15.0s | Operations: 9513 | Latest latency: 1.364 ms
+========================================================
+COMPLETED | Duration: 16.0003s | Throughput: 633.864 ops/sec | Peak VRAM: 968.12 MiB
+CC_RESULT_JSON:{"status":"COMPLETED","job_id":"e478f0b1","workload_type":"matrix","display_name":"Matrix Multiplication","physical_gpu":"0","gpu_uuid":"5e65e27d-7008-de49-00ea-d21214f5656d","gpu_name":"NVIDIA RTX 4500 Ada Generation","metrics":{"execution_duration_s":16.0003,"latency_p50_ms":1.37523,"latency_p95_ms":1.42918,"latency_p99_ms":1.67219,"mean_latency_ms":1.38192,"throughput":633.864,"throughput_unit":"ops/sec","peak_allocated_vram_mb":968.12,"extra":{"operations":10142,"matrix_dim":4096}},"error":null}
+
+
+=== LOGS: cc-resnet18-f2d98576-qcbdd (cc-gpu-cluster-worker2 slot 1) ===
+/opt/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:307: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+========================================================
+GPU WORKLOAD RUNNER | Job f2d98576 | ResNet-18 Inference
+Assigned physical GPU (CUDA_VISIBLE_DEVICES): 1
+Process-local CUDA device: cuda:0 (NVIDIA RTX 4500 Ada Generation)
+Physical GPU UUID: bbf9e0bb-4d0d-203e-019a-acc9899cad75
+Estimated VRAM requirement: 1280 MiB
+========================================================
+ResNet-18 (random_init_benchmark) completed 50 batches (1600 images) in 0.375s | p95=6.253 ms
+========================================================
+COMPLETED | Duration: 0.3754s | Throughput: 4262.57 images/sec | Peak VRAM: 268.32 MiB
+CC_RESULT_JSON:{"status":"COMPLETED","job_id":"f2d98576","workload_type":"resnet18","display_name":"ResNet-18 Inference","physical_gpu":"1","gpu_uuid":"bbf9e0bb-4d0d-203e-019a-acc9899cad75","gpu_name":"NVIDIA RTX 4500 Ada Generation","metrics":{"execution_duration_s":0.3754,"latency_p50_ms":6.0856,"latency_p95_ms":6.2525,"latency_p99_ms":6.2704,"mean_latency_ms":6.1156,"throughput":4262.57,"throughput_unit":"images/sec","peak_allocated_vram_mb":268.32,"extra":{"weight_mode":"random_init_benchmark","weight_note":"Randomly initialized ResNet-18 benchmark mode (pretrained weights not cached). Measures real CUDA CNN inference performance; class scores are random.","input_source":"builtin_sample_224x224","batch_size":32,"total_images":1600,"sample_top_class_idx":null,"sample_top_prob":null}},"error":null}

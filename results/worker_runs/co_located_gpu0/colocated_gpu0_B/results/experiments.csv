@@ -1,0 +1,2 @@
+timestamp,workload,physical_gpu,gpu_name,requested_vram_mb,duration_seconds,operations,average_latency_ms,p50_operation_latency_ms,p95_operation_latency_ms,throughput_ops_sec,peak_allocated_vram_mb
+2026-12-12T11:15:07+00:00,colocated_gpu0_B,0,NVIDIA RTX 4500 Ada Generation,512,15.001,4203,2.96432,2.82522,3.35053,280.174,648.12

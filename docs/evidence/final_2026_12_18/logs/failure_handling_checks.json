@@ -1,0 +1,52 @@
+{
+  "invalid_workload_type": {
+    "http_status": 400,
+    "response": {
+      "error": "Unknown workload_type 'invalid_unknown_workload'. Supported types: matrix, resnet18, mnist_training, transformer_nlp, llm_inference, distilbert, memory"
+    }
+  },
+  "missing_dependency_distilbert": {
+    "http_status": 422,
+    "response": {
+      "error": "DistilBERT Inference is unavailable: transformers Python package, locally cached weights for distilbert-base-uncased-finetuned-sst-2-english.",
+      "availability": {
+        "available": false,
+        "mode": "missing_dependency",
+        "warnings": [
+          "DistilBERT auto-download is disabled by policy. Install transformers and cache weights locally to enable."
+        ],
+        "missing_dependencies": [
+          "transformers Python package",
+          "locally cached weights for distilbert-base-uncased-finetuned-sst-2-english"
+        ],
+        "setup_hint": "Run inside your project virtual environment: pip install transformers && python -c \"from transformers import AutoTokenizer, AutoModelForSequenceClassification; m='distilbert-base-uncased-finetuned-sst-2-english'; AutoTokenizer.from_pretrained(m); AutoModelForSequenceClassification.from_pretrained(m)\""
+      }
+    }
+  },
+  "invalid_negative_slo": {
+    "http_status": 400,
+    "response": {
+      "error": "Latency SLO must be positive."
+    }
+  },
+  "k8s_cluster_offline_submit": {
+    "http_status": 502,
+    "response": {
+      "error": "Kubernetes API submission failed: <urlopen error [Errno 111] Connection refused>"
+    }
+  },
+  "runner_cli_unsupported_type": {
+    "returncode": 1,
+    "stdout": "WORKLOAD FAILED: Unknown workload_type 'unsupported_model_xyz'. Supported types: matrix, resnet18, mnist_training, transformer_nlp, llm_inference, distilbert, memory\nTraceback (most recent call last):\n  File \"CC_COURSE_PROJECT_2026/workloads/runner.py\", line 30, in main\n    cls = get_workload_class(args.workload_type)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"CC_COURSE_PROJECT_2026/workloads/registry.py\", line 30, in get_workload_class\n    raise ValidationError(\nworkloads.base.ValidationError: Unknown workload_type 'unsupported_model_xyz'. Supported types: matrix, resnet18, mnist_training, transformer_nlp, llm_inference, distilbert, memory\n\nCC_RESULT_JSON:{\"status\":\"FAILED\",\"job_id\":\"failtest-01\",\"workload_type\":\"unsupported_model_xyz\",\"error\":\"Unknown workload_type 'unsupported_model_xyz'. Supported types: matrix, resnet18, mnist_training, transformer_nlp, llm_inference, distilbert, memory\",\"metrics\":null}",
+    "stderr": ""
+  },
+  "scheduler_no_telemetry_fallback": {
+    "status": "ERROR",
+    "admission_decision": "REJECT",
+    "policy": "uncertainty_aware",
+    "gpu_index": null,
+    "reason": "GPU telemetry unavailable.",
+    "slo_note": "Admission blocked: telemetry unavailable.",
+    "candidates": []
+  }
+}

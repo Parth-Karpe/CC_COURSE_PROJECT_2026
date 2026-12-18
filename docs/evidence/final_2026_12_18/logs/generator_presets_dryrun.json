@@ -1,0 +1,740 @@
+{
+  "bursty_mixed_ai": {
+    "dry_run": true,
+    "count": 12,
+    "plan": [
+      {
+        "seq_index": 0,
+        "workload_name": "Auto-memory-01-s42",
+        "workload_type": "memory",
+        "config": {
+          "tensor_size_mb": 512,
+          "num_tensors": 2,
+          "iterations": 120,
+          "requested_vram_mb": 1280
+        },
+        "requested_vram_mb": 1280,
+        "slo_ms": 6.74,
+        "slo_multiplier": 0.75,
+        "delay_before_s": 0.0,
+        "scheduled_offset_s": 0.0,
+        "burst_group": null
+      },
+      {
+        "seq_index": 1,
+        "workload_name": "Auto-memory-02-s42",
+        "workload_type": "memory",
+        "config": {
+          "tensor_size_mb": 1024,
+          "num_tensors": 3,
+          "iterations": 90,
+          "requested_vram_mb": 3328
+        },
+        "requested_vram_mb": 3328,
+        "slo_ms": 28.73,
+        "slo_multiplier": 1.2,
+        "delay_before_s": 4.973,
+        "scheduled_offset_s": 4.973,
+        "burst_group": 1
+      },
+      {
+        "seq_index": 2,
+        "workload_name": "Auto-memory-03-s42",
+        "workload_type": "memory",
+        "config": {
+          "tensor_size_mb": 512,
+          "num_tensors": 2,
+          "iterations": 120,
+          "requested_vram_mb": 1280
+        },
+        "requested_vram_mb": 1280,
+        "slo_ms": 20.68,
+        "slo_multiplier": 2.3,
+        "delay_before_s": 0.134,
+        "scheduled_offset_s": 5.107,
+        "burst_group": 1
+      },
+      {
+        "seq_index": 3,
+        "workload_name": "Auto-matrix-04-s42",
+        "workload_type": "matrix",
+        "config": {
+          "matrix_dim": 2048,
+          "iterations": 600,
+          "duration_seconds": 2,
+          "requested_vram_mb": 512
+        },
+        "requested_vram_mb": 512,
+        "slo_ms": 0.23,
+        "slo_multiplier": 1.2,
+        "delay_before_s": 0.097,
+        "scheduled_offset_s": 5.204,
+        "burst_group": 1
+      },
+      {
+        "seq_index": 4,
+        "workload_name": "Auto-llm_inference-05-s42",
+        "workload_type": "llm_inference",
+        "config": {
+          "batch_size": 2,
+          "prompt_length": 64,
+          "gen_tokens": 12,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 20,
+          "requested_vram_mb": 1536
+        },
+        "requested_vram_mb": 1536,
+        "slo_ms": 51.01,
+        "slo_multiplier": 2.3,
+        "delay_before_s": 4.8,
+        "scheduled_offset_s": 10.004,
+        "burst_group": 2
+      },
+      {
+        "seq_index": 5,
+        "workload_name": "Auto-llm_inference-06-s42",
+        "workload_type": "llm_inference",
+        "config": {
+          "batch_size": 4,
+          "prompt_length": 128,
+          "gen_tokens": 16,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 15,
+          "requested_vram_mb": 2560
+        },
+        "requested_vram_mb": 2560,
+        "slo_ms": 37.3,
+        "slo_multiplier": 1.2,
+        "delay_before_s": 0.14,
+        "scheduled_offset_s": 10.144,
+        "burst_group": 2
+      },
+      {
+        "seq_index": 6,
+        "workload_name": "Auto-mnist_training-07-s42",
+        "workload_type": "mnist_training",
+        "config": {
+          "batch_size": 32,
+          "epochs": 6,
+          "learning_rate": 0.001,
+          "requested_vram_mb": 1024
+        },
+        "requested_vram_mb": 1024,
+        "slo_ms": 1.82,
+        "slo_multiplier": 1.2,
+        "delay_before_s": 0.19,
+        "scheduled_offset_s": 10.334,
+        "burst_group": 2
+      },
+      {
+        "seq_index": 7,
+        "workload_name": "Auto-mnist_training-08-s42",
+        "workload_type": "mnist_training",
+        "config": {
+          "batch_size": 64,
+          "epochs": 6,
+          "learning_rate": 0.001,
+          "requested_vram_mb": 1024
+        },
+        "requested_vram_mb": 1024,
+        "slo_ms": 1.86,
+        "slo_multiplier": 1.2,
+        "delay_before_s": 5.027,
+        "scheduled_offset_s": 15.361,
+        "burst_group": 3
+      },
+      {
+        "seq_index": 8,
+        "workload_name": "Auto-matrix-09-s42",
+        "workload_type": "matrix",
+        "config": {
+          "matrix_dim": 2048,
+          "iterations": 600,
+          "duration_seconds": 2,
+          "requested_vram_mb": 512
+        },
+        "requested_vram_mb": 512,
+        "slo_ms": 0.35,
+        "slo_multiplier": 1.85,
+        "delay_before_s": 0.069,
+        "scheduled_offset_s": 15.43,
+        "burst_group": 3
+      },
+      {
+        "seq_index": 9,
+        "workload_name": "Auto-mnist_training-10-s42",
+        "workload_type": "mnist_training",
+        "config": {
+          "batch_size": 64,
+          "epochs": 6,
+          "learning_rate": 0.001,
+          "requested_vram_mb": 1024
+        },
+        "requested_vram_mb": 1024,
+        "slo_ms": 1.16,
+        "slo_multiplier": 0.75,
+        "delay_before_s": 0.196,
+        "scheduled_offset_s": 15.626,
+        "burst_group": 3
+      },
+      {
+        "seq_index": 10,
+        "workload_name": "Auto-llm_inference-11-s42",
+        "workload_type": "llm_inference",
+        "config": {
+          "batch_size": 2,
+          "prompt_length": 64,
+          "gen_tokens": 12,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 20,
+          "requested_vram_mb": 1536
+        },
+        "requested_vram_mb": 1536,
+        "slo_ms": 41.03,
+        "slo_multiplier": 1.85,
+        "delay_before_s": 4.086,
+        "scheduled_offset_s": 19.712,
+        "burst_group": 4
+      },
+      {
+        "seq_index": 11,
+        "workload_name": "Auto-memory-12-s42",
+        "workload_type": "memory",
+        "config": {
+          "tensor_size_mb": 1024,
+          "num_tensors": 3,
+          "iterations": 90,
+          "requested_vram_mb": 3328
+        },
+        "requested_vram_mb": 3328,
+        "slo_ms": 55.06,
+        "slo_multiplier": 2.3,
+        "delay_before_s": 0.088,
+        "scheduled_offset_s": 19.8,
+        "burst_group": 4
+      }
+    ],
+    "preset": "bursty_mixed_ai"
+  },
+  "periodic_balanced": {
+    "dry_run": true,
+    "count": 12,
+    "plan": [
+      {
+        "seq_index": 0,
+        "workload_name": "Auto-matrix-01-s101",
+        "workload_type": "matrix",
+        "config": {
+          "matrix_dim": 2048,
+          "iterations": 600,
+          "duration_seconds": 2,
+          "requested_vram_mb": 512
+        },
+        "requested_vram_mb": 512,
+        "slo_ms": 0.29,
+        "slo_multiplier": 1.5,
+        "delay_before_s": 0.0,
+        "scheduled_offset_s": 0.0,
+        "burst_group": null
+      },
+      {
+        "seq_index": 1,
+        "workload_name": "Auto-resnet18-02-s101",
+        "workload_type": "resnet18",
+        "config": {
+          "batch_size": 24,
+          "iterations": 80,
+          "image_source": "sample",
+          "image_data": "",
+          "requested_vram_mb": 1024
+        },
+        "requested_vram_mb": 1088,
+        "slo_ms": 6.51,
+        "slo_multiplier": 1.35,
+        "delay_before_s": 3.333,
+        "scheduled_offset_s": 3.333,
+        "burst_group": null
+      },
+      {
+        "seq_index": 2,
+        "workload_name": "Auto-mnist_training-03-s101",
+        "workload_type": "mnist_training",
+        "config": {
+          "batch_size": 32,
+          "epochs": 6,
+          "learning_rate": 0.001,
+          "requested_vram_mb": 1024
+        },
+        "requested_vram_mb": 1024,
+        "slo_ms": 2.05,
+        "slo_multiplier": 1.35,
+        "delay_before_s": 3.333,
+        "scheduled_offset_s": 6.666,
+        "burst_group": null
+      },
+      {
+        "seq_index": 3,
+        "workload_name": "Auto-transformer_nlp-04-s101",
+        "workload_type": "transformer_nlp",
+        "config": {
+          "batch_size": 16,
+          "sequence_length": 256,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 80,
+          "requested_vram_mb": 2560
+        },
+        "requested_vram_mb": 2560,
+        "slo_ms": 3.93,
+        "slo_multiplier": 1.5,
+        "delay_before_s": 3.333,
+        "scheduled_offset_s": 9.999,
+        "burst_group": null
+      },
+      {
+        "seq_index": 4,
+        "workload_name": "Auto-llm_inference-05-s101",
+        "workload_type": "llm_inference",
+        "config": {
+          "batch_size": 2,
+          "prompt_length": 64,
+          "gen_tokens": 12,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 20,
+          "requested_vram_mb": 1536
+        },
+        "requested_vram_mb": 1536,
+        "slo_ms": 33.27,
+        "slo_multiplier": 1.5,
+        "delay_before_s": 3.333,
+        "scheduled_offset_s": 13.332,
+        "burst_group": null
+      },
+      {
+        "seq_index": 5,
+        "workload_name": "Auto-memory-06-s101",
+        "workload_type": "memory",
+        "config": {
+          "tensor_size_mb": 1024,
+          "num_tensors": 3,
+          "iterations": 90,
+          "requested_vram_mb": 3328
+        },
+        "requested_vram_mb": 3328,
+        "slo_ms": 32.32,
+        "slo_multiplier": 1.35,
+        "delay_before_s": 3.333,
+        "scheduled_offset_s": 16.665,
+        "burst_group": null
+      },
+      {
+        "seq_index": 6,
+        "workload_name": "Auto-matrix-07-s101",
+        "workload_type": "matrix",
+        "config": {
+          "matrix_dim": 4096,
+          "iterations": 800,
+          "duration_seconds": 3,
+          "requested_vram_mb": 2048
+        },
+        "requested_vram_mb": 2048,
+        "slo_ms": 1.92,
+        "slo_multiplier": 1.35,
+        "delay_before_s": 3.333,
+        "scheduled_offset_s": 19.998,
+        "burst_group": null
+      },
+      {
+        "seq_index": 7,
+        "workload_name": "Auto-resnet18-08-s101",
+        "workload_type": "resnet18",
+        "config": {
+          "batch_size": 16,
+          "iterations": 80,
+          "image_source": "sample",
+          "image_data": "",
+          "requested_vram_mb": 1024
+        },
+        "requested_vram_mb": 1024,
+        "slo_ms": 5.67,
+        "slo_multiplier": 1.35,
+        "delay_before_s": 3.333,
+        "scheduled_offset_s": 23.331,
+        "burst_group": null
+      },
+      {
+        "seq_index": 8,
+        "workload_name": "Auto-mnist_training-09-s101",
+        "workload_type": "mnist_training",
+        "config": {
+          "batch_size": 64,
+          "epochs": 6,
+          "learning_rate": 0.001,
+          "requested_vram_mb": 1024
+        },
+        "requested_vram_mb": 1024,
+        "slo_ms": 2.33,
+        "slo_multiplier": 1.5,
+        "delay_before_s": 3.333,
+        "scheduled_offset_s": 26.664,
+        "burst_group": null
+      },
+      {
+        "seq_index": 9,
+        "workload_name": "Auto-transformer_nlp-10-s101",
+        "workload_type": "transformer_nlp",
+        "config": {
+          "batch_size": 8,
+          "sequence_length": 128,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 100,
+          "requested_vram_mb": 1536
+        },
+        "requested_vram_mb": 1536,
+        "slo_ms": 2.49,
+        "slo_multiplier": 1.5,
+        "delay_before_s": 3.333,
+        "scheduled_offset_s": 29.997,
+        "burst_group": null
+      },
+      {
+        "seq_index": 10,
+        "workload_name": "Auto-llm_inference-11-s101",
+        "workload_type": "llm_inference",
+        "config": {
+          "batch_size": 4,
+          "prompt_length": 128,
+          "gen_tokens": 16,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 15,
+          "requested_vram_mb": 2560
+        },
+        "requested_vram_mb": 2560,
+        "slo_ms": 41.96,
+        "slo_multiplier": 1.35,
+        "delay_before_s": 3.333,
+        "scheduled_offset_s": 33.33,
+        "burst_group": null
+      },
+      {
+        "seq_index": 11,
+        "workload_name": "Auto-memory-12-s101",
+        "workload_type": "memory",
+        "config": {
+          "tensor_size_mb": 1024,
+          "num_tensors": 3,
+          "iterations": 90,
+          "requested_vram_mb": 3328
+        },
+        "requested_vram_mb": 3328,
+        "slo_ms": 35.91,
+        "slo_multiplier": 1.5,
+        "delay_before_s": 3.333,
+        "scheduled_offset_s": 36.663,
+        "burst_group": null
+      }
+    ],
+    "preset": "periodic_balanced"
+  },
+  "random_poisson_stress": {
+    "dry_run": true,
+    "count": 16,
+    "plan": [
+      {
+        "seq_index": 0,
+        "workload_name": "Auto-resnet18-01-s7",
+        "workload_type": "resnet18",
+        "config": {
+          "batch_size": 16,
+          "iterations": 80,
+          "image_source": "sample",
+          "image_data": "",
+          "requested_vram_mb": 1024
+        },
+        "requested_vram_mb": 1024,
+        "slo_ms": 5.25,
+        "slo_multiplier": 1.25,
+        "delay_before_s": 0.0,
+        "scheduled_offset_s": 0.0,
+        "burst_group": null
+      },
+      {
+        "seq_index": 1,
+        "workload_name": "Auto-llm_inference-02-s7",
+        "workload_type": "llm_inference",
+        "config": {
+          "batch_size": 2,
+          "prompt_length": 64,
+          "gen_tokens": 12,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 20,
+          "requested_vram_mb": 1536
+        },
+        "requested_vram_mb": 1536,
+        "slo_ms": 25.51,
+        "slo_multiplier": 1.15,
+        "delay_before_s": 1.677,
+        "scheduled_offset_s": 1.677,
+        "burst_group": null
+      },
+      {
+        "seq_index": 2,
+        "workload_name": "Auto-llm_inference-03-s7",
+        "workload_type": "llm_inference",
+        "config": {
+          "batch_size": 2,
+          "prompt_length": 64,
+          "gen_tokens": 12,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 20,
+          "requested_vram_mb": 1536
+        },
+        "requested_vram_mb": 1536,
+        "slo_ms": 25.51,
+        "slo_multiplier": 1.15,
+        "delay_before_s": 4.09,
+        "scheduled_offset_s": 5.767,
+        "burst_group": null
+      },
+      {
+        "seq_index": 3,
+        "workload_name": "Auto-memory-04-s7",
+        "workload_type": "memory",
+        "config": {
+          "tensor_size_mb": 512,
+          "num_tensors": 2,
+          "iterations": 120,
+          "requested_vram_mb": 1280
+        },
+        "requested_vram_mb": 1280,
+        "slo_ms": 10.34,
+        "slo_multiplier": 1.15,
+        "delay_before_s": 4.0,
+        "scheduled_offset_s": 9.767,
+        "burst_group": null
+      },
+      {
+        "seq_index": 4,
+        "workload_name": "Auto-memory-05-s7",
+        "workload_type": "memory",
+        "config": {
+          "tensor_size_mb": 512,
+          "num_tensors": 2,
+          "iterations": 120,
+          "requested_vram_mb": 1280
+        },
+        "requested_vram_mb": 1280,
+        "slo_ms": 10.34,
+        "slo_multiplier": 1.15,
+        "delay_before_s": 0.09,
+        "scheduled_offset_s": 9.857,
+        "burst_group": null
+      },
+      {
+        "seq_index": 5,
+        "workload_name": "Auto-matrix-06-s7",
+        "workload_type": "matrix",
+        "config": {
+          "matrix_dim": 2048,
+          "iterations": 600,
+          "duration_seconds": 2,
+          "requested_vram_mb": 512
+        },
+        "requested_vram_mb": 512,
+        "slo_ms": 0.24,
+        "slo_multiplier": 1.25,
+        "delay_before_s": 5.0,
+        "scheduled_offset_s": 14.857,
+        "burst_group": null
+      },
+      {
+        "seq_index": 6,
+        "workload_name": "Auto-transformer_nlp-07-s7",
+        "workload_type": "transformer_nlp",
+        "config": {
+          "batch_size": 8,
+          "sequence_length": 128,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 100,
+          "requested_vram_mb": 1536
+        },
+        "requested_vram_mb": 1536,
+        "slo_ms": 1.91,
+        "slo_multiplier": 1.15,
+        "delay_before_s": 2.065,
+        "scheduled_offset_s": 16.922,
+        "burst_group": null
+      },
+      {
+        "seq_index": 7,
+        "workload_name": "Auto-transformer_nlp-08-s7",
+        "workload_type": "transformer_nlp",
+        "config": {
+          "batch_size": 8,
+          "sequence_length": 128,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 100,
+          "requested_vram_mb": 1536
+        },
+        "requested_vram_mb": 1536,
+        "slo_ms": 2.07,
+        "slo_multiplier": 1.25,
+        "delay_before_s": 0.966,
+        "scheduled_offset_s": 17.888,
+        "burst_group": null
+      },
+      {
+        "seq_index": 8,
+        "workload_name": "Auto-transformer_nlp-09-s7",
+        "workload_type": "transformer_nlp",
+        "config": {
+          "batch_size": 8,
+          "sequence_length": 128,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 100,
+          "requested_vram_mb": 1536
+        },
+        "requested_vram_mb": 1536,
+        "slo_ms": 1.91,
+        "slo_multiplier": 1.15,
+        "delay_before_s": 1.646,
+        "scheduled_offset_s": 19.534,
+        "burst_group": null
+      },
+      {
+        "seq_index": 9,
+        "workload_name": "Auto-matrix-10-s7",
+        "workload_type": "matrix",
+        "config": {
+          "matrix_dim": 2048,
+          "iterations": 600,
+          "duration_seconds": 2,
+          "requested_vram_mb": 512
+        },
+        "requested_vram_mb": 512,
+        "slo_ms": 0.22,
+        "slo_multiplier": 1.15,
+        "delay_before_s": 0.799,
+        "scheduled_offset_s": 20.333,
+        "burst_group": null
+      },
+      {
+        "seq_index": 10,
+        "workload_name": "Auto-memory-11-s7",
+        "workload_type": "memory",
+        "config": {
+          "tensor_size_mb": 1024,
+          "num_tensors": 3,
+          "iterations": 90,
+          "requested_vram_mb": 3328
+        },
+        "requested_vram_mb": 3328,
+        "slo_ms": 29.93,
+        "slo_multiplier": 1.25,
+        "delay_before_s": 1.274,
+        "scheduled_offset_s": 21.607,
+        "burst_group": null
+      },
+      {
+        "seq_index": 11,
+        "workload_name": "Auto-memory-12-s7",
+        "workload_type": "memory",
+        "config": {
+          "tensor_size_mb": 1024,
+          "num_tensors": 3,
+          "iterations": 90,
+          "requested_vram_mb": 3328
+        },
+        "requested_vram_mb": 3328,
+        "slo_ms": 29.93,
+        "slo_multiplier": 1.25,
+        "delay_before_s": 2.321,
+        "scheduled_offset_s": 23.928,
+        "burst_group": null
+      },
+      {
+        "seq_index": 12,
+        "workload_name": "Auto-transformer_nlp-13-s7",
+        "workload_type": "transformer_nlp",
+        "config": {
+          "batch_size": 8,
+          "sequence_length": 128,
+          "hidden_dim": 512,
+          "num_layers": 6,
+          "iterations": 100,
+          "requested_vram_mb": 1536
+        },
+        "requested_vram_mb": 1536,
+        "slo_ms": 1.91,
+        "slo_multiplier": 1.15,
+        "delay_before_s": 0.924,
+        "scheduled_offset_s": 24.852,
+        "burst_group": null
+      },
+      {
+        "seq_index": 13,
+        "workload_name": "Auto-matrix-14-s7",
+        "workload_type": "matrix",
+        "config": {
+          "matrix_dim": 4096,
+          "iterations": 800,
+          "duration_seconds": 3,
+          "requested_vram_mb": 2048
+        },
+        "requested_vram_mb": 2048,
+        "slo_ms": 1.77,
+        "slo_multiplier": 1.25,
+        "delay_before_s": 0.526,
+        "scheduled_offset_s": 25.378,
+        "burst_group": null
+      },
+      {
+        "seq_index": 14,
+        "workload_name": "Auto-resnet18-15-s7",
+        "workload_type": "resnet18",
+        "config": {
+          "batch_size": 48,
+          "iterations": 70,
+          "image_source": "sample",
+          "image_data": "",
+          "requested_vram_mb": 2048
+        },
+        "requested_vram_mb": 2048,
+        "slo_ms": 11.93,
+        "slo_multiplier": 1.15,
+        "delay_before_s": 3.561,
+        "scheduled_offset_s": 28.939,
+        "burst_group": null
+      },
+      {
+        "seq_index": 15,
+        "workload_name": "Auto-memory-16-s7",
+        "workload_type": "memory",
+        "config": {
+          "tensor_size_mb": 512,
+          "num_tensors": 2,
+          "iterations": 120,
+          "requested_vram_mb": 1280
+        },
+        "requested_vram_mb": 1280,
+        "slo_ms": 11.24,
+        "slo_multiplier": 1.25,
+        "delay_before_s": 3.14,
+        "scheduled_offset_s": 32.079,
+        "burst_group": null
+      }
+    ],
+    "preset": "random_poisson_stress"
+  }
+}

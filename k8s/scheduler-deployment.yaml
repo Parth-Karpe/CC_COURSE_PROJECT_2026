@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cc-gpu-scheduler
+  namespace: gpu-cc-scheduler
+  labels:
+    app: cc-gpu-scheduler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cc-gpu-scheduler
+  template:
+    metadata:
+      labels:
+        app: cc-gpu-scheduler
+    spec:
+      serviceAccountName: cc-gpu-scheduler
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: Exists
+      containers:
+        - name: cc-gpu-scheduler
+          image: cc-gpu-scheduler:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python3", "-u", "-m", "scheduler.k8s_scheduler"]
+          ports:
+            - containerPort: 8766
+              name: http
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: CC_SCHEDULER_NAME
+              value: "cc-gpu-scheduler"
+            - name: CC_K8S_NAMESPACE
+              value: "gpu-cc-scheduler"
+            - name: CC_SCHEDULER_PORT
+              value: "8766"
+            - name: CC_SCHEDULER_POLL_SECONDS
+              value: "1.0"
+            - name: CC_TELEMETRY_URL
+              value: "http://host.docker.internal:8765/api/gpus"
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8766
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8766
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "150m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cc-gpu-scheduler-svc
+  namespace: gpu-cc-scheduler
+spec:
+  selector:
+    app: cc-gpu-scheduler
+  ports:
+    - name: http
+      port: 8766
+      targetPort: 8766
+  type: ClusterIP
